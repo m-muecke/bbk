@@ -10,16 +10,16 @@
 boc_fx_rates(start_date = NULL, end_date = NULL, limit = NULL, skip = NULL)
 }
 \arguments{
-\item{start_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 Start date of the data. Default \code{NULL}.}
 
-\item{end_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End date of the data. Default \code{NULL}.}
 
-\item{limit}{(\code{NULL} | \code{integer(1)})\cr
+\item{limit}{(\code{integer(1)} | \code{NULL})\cr
 Maximum number of records to return. Default \code{NULL} (all records).}
 
-\item{skip}{(\code{NULL} | \code{integer(1)})\cr
+\item{skip}{(\code{integer(1)} | \code{NULL})\cr
 Number of records to skip. Default \code{NULL} (do not skip any records).}
 }
 \value{

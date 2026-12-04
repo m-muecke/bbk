@@ -2,13 +2,13 @@
 #'
 #' Retrieve time series data from the Bank of Canada Valet API.
 #'
-#' @param group_name (`NULL` | `character(1)`)\cr
+#' @param group_name (`character(1)` | `NULL`)\cr
 #'   Name of the group. Only one of `group_name` or `series_name` can be used.
-#' @param series_name (`NULL` | `character()`)\cr
+#' @param series_name (`character()` | `NULL`)\cr
 #'   Name of the series.
-#' @param start_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   Start date of the data. Default `NULL`.
-#' @param end_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End date of the data. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested data.
 #' @source <https://www.bankofcanada.ca/valet/docs>
@@ -44,7 +44,7 @@ boc_data = function(group_name = NULL, series_name = NULL, start_date = NULL, en
 #' Fetch Bank of Canada (BoC) metadata (details)
 #'
 #' @inheritParams boc_data
-#' @param series_name (`NULL` | `character(1)`)\cr
+#' @param series_name (`character(1)` | `NULL`)\cr
 #'   Name of the series. Only one of `group_name` or `series_name` can be used.
 #' @returns A [data.table::data.table()] with the requested data.
 #' @source <https://www.bankofcanada.ca/valet/docs>

@@ -4,20 +4,20 @@
 #'
 #' @param flow (`character(1)`)\cr
 #'   The dataflow to query. See [boi_metadata()] for available dataflows.
-#' @param key (`NULL` | `character(1)`)\cr
+#' @param key (`character(1)` | `NULL`)\cr
 #'   The series key to query using dot-separated dimension values
 #'   (e.g., `"RER_GBP_ILS"`). Use `+` for multiple values in one dimension. If `NULL`, all data for
 #'   the flow is returned. Default `NULL`.
-#' @param start_period (`NULL` | `character(1)` | `integer(1)`)\cr
+#' @param start_period (`character(1)` | `integer(1)` | `NULL`)\cr
 #'   Start date of the data (e.g., `"2024-01-01"` or `2024`). If `NULL`, no start date restriction
 #'   is applied. Default `NULL`.
-#' @param end_period (`NULL` | `character(1)` | `integer(1)`)\cr
+#' @param end_period (`character(1)` | `integer(1)` | `NULL`)\cr
 #'   End date of the data, in the same format as start_period. If `NULL`, no end date restriction is
 #'   applied. Default `NULL`.
-#' @param first_n (`NULL` | `numeric(1)`)\cr
+#' @param first_n (`numeric(1)` | `NULL`)\cr
 #'   Number of observations to retrieve from the start of the series. If `NULL`, no restriction is
 #'   applied. Default `NULL`.
-#' @param last_n (`NULL` | `numeric(1)`)\cr
+#' @param last_n (`numeric(1)` | `NULL`)\cr
 #'   Number of observations to retrieve from the end of the series. If `NULL`, no restriction is
 #'   applied. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested data.
@@ -67,7 +67,7 @@ boi_data = function(
 #' @param type (`character(1)`)\cr
 #'   The type of metadata to query.
 #'   One of: `"datastructure"`, `"dataflow"`, `"codelist"`, or `"concept"`.
-#' @param id (`NULL` | `character(1)`)\cr
+#' @param id (`character(1)` | `NULL`)\cr
 #'   The id to query. Default `NULL`.
 #' @param lang (`character(1)`)\cr
 #'   Language for names, either `"en"` or `"he"`. Default `"en"`.

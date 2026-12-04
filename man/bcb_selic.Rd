@@ -10,11 +10,11 @@
 bcb_selic(start_date = NULL, end_date = NULL)
 }
 \arguments{
-\item{start_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied.
 Default \code{NULL}.}
 
-\item{end_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is
 applied. Default \code{NULL}.}
 }

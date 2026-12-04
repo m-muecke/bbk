@@ -5,11 +5,11 @@
 #' @param ... (`any`)\cr
 #'   Extra arguments appended to the API request.
 #'   Combined with the default arguments with [modifyList()].
-#' @param key (`NULL` | `character(1)`)\cr
+#' @param key (`character(1)` | `NULL`)\cr
 #'   The series key to query. Default `NULL`.
-#' @param start_date (`NULL` | `character(1)` | `Date(1)`)\cr
+#' @param start_date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   Start date of the data. Default `NULL`.
-#' @param end_date (`NULL` | `character(1)` | `Date(1)`)\cr
+#' @param end_date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   End date of the data. Default `NULL`.
 #' @param lang (`character(1)`)\cr
 #'   Language to query. Default `"en"`.

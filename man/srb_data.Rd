@@ -13,11 +13,11 @@ srb_data(series, start_date = NULL, end_date = NULL)
 \item{series}{(\code{character(1)})\cr
 The series ID to query. See \code{\link[=srb_series]{srb_series()}} for available series.}
 
-\item{start_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned.
 Default \code{NULL}.}
 
-\item{end_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest
 available date is returned. Default \code{NULL}.}
 }

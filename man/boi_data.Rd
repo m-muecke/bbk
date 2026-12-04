@@ -20,24 +20,24 @@ boi_data(
 \item{flow}{(\code{character(1)})\cr
 The dataflow to query. See \code{\link[=boi_metadata]{boi_metadata()}} for available dataflows.}
 
-\item{key}{(\code{NULL} | \code{character(1)})\cr
+\item{key}{(\code{character(1)} | \code{NULL})\cr
 The series key to query using dot-separated dimension values
 (e.g., \code{"RER_GBP_ILS"}). Use \code{+} for multiple values in one dimension. If \code{NULL}, all data for
 the flow is returned. Default \code{NULL}.}
 
-\item{start_period}{(\code{NULL} | \code{character(1)} | \code{integer(1)})\cr
+\item{start_period}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
 Start date of the data (e.g., \code{"2024-01-01"} or \code{2024}). If \code{NULL}, no start date restriction
 is applied. Default \code{NULL}.}
 
-\item{end_period}{(\code{NULL} | \code{character(1)} | \code{integer(1)})\cr
+\item{end_period}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
 End date of the data, in the same format as start_period. If \code{NULL}, no end date restriction is
 applied. Default \code{NULL}.}
 
-\item{first_n}{(\code{NULL} | \code{numeric(1)})\cr
+\item{first_n}{(\code{numeric(1)} | \code{NULL})\cr
 Number of observations to retrieve from the start of the series. If \code{NULL}, no restriction is
 applied. Default \code{NULL}.}
 
-\item{last_n}{(\code{NULL} | \code{numeric(1)})\cr
+\item{last_n}{(\code{numeric(1)} | \code{NULL})\cr
 Number of observations to retrieve from the end of the series. If \code{NULL}, no restriction is
 applied. Default \code{NULL}.}
 }

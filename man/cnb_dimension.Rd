@@ -17,17 +17,17 @@ cnb_dimension(
 )
 }
 \arguments{
-\item{indicator_id}{(\code{NULL} | \code{character()})\cr
+\item{indicator_id}{(\code{character()} | \code{NULL})\cr
 One or more indicator identifiers to retrieve (e.g. \code{"SMV5M603"}). Exactly one of
 \code{indicator_id}, \code{set_id}, \code{base_id}, or \code{selection_id} must be provided.}
 
-\item{set_id}{(\code{NULL} | \code{character(1)})\cr
+\item{set_id}{(\code{character(1)} | \code{NULL})\cr
 A set ("sestava") identifier, returning all of its indicators.}
 
-\item{base_id}{(\code{NULL} | \code{character(1)})\cr
+\item{base_id}{(\code{character(1)} | \code{NULL})\cr
 A base identifier, returning all of its indicators.}
 
-\item{selection_id}{(\code{NULL} | \code{character(1)})\cr
+\item{selection_id}{(\code{character(1)} | \code{NULL})\cr
 The identifier of a named selection ("My selections") created in your ARAD account.}
 
 \item{lang}{(\code{character(1)})\cr

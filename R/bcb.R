@@ -9,10 +9,10 @@
 #' @param series (`integer(1)`)\cr
 #'   The SGS series code to query (e.g., `1` for the USD/BRL exchange rate). Series codes can be
 #'   found on the SGS website.
-#' @param start_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned.
 #'   Default `NULL`.
-#' @param end_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End date of the data, in the same format as start_date. If `NULL`, data up to the latest
 #'   available date is returned. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested data.
@@ -69,7 +69,7 @@ parse_bcb_data = function(json, series) {
 #'   for the available currencies.
 #' @param start_date (`Date(1)` | `character(1)`)\cr
 #'   Start date of the data (e.g., `"2024-01-01"`).
-#' @param end_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End date of the data, in the same format as start_date. If `NULL`, the `start_date` is used.
 #'   Default `NULL`.
 #' @returns A [data.table::data.table()] with columns `date`, `currency`, `bid`, and `ask`.
@@ -134,13 +134,13 @@ parse_bcb_currencies = function(json) {
 #'
 #' @param type (`character(1)`)\cr
 #'   The forecast horizon. One of `"annual"`, `"monthly"`, or `"quarterly"`. Default `"annual"`.
-#' @param indicator (`NULL` | `character(1)`)\cr
+#' @param indicator (`character(1)` | `NULL`)\cr
 #'   The economic indicator to filter on (e.g. `"IPCA"`, `"Selic"`, `"Câmbio"`). If `NULL`, all
 #'   indicators are returned. Default `NULL`.
-#' @param start_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   Start of the survey date range (e.g., `"2024-01-01"`). If `NULL`, no lower bound is applied.
 #'   Default `NULL`.
-#' @param end_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End of the survey date range, in the same format as start_date. If `NULL`, no upper bound is
 #'   applied. Default `NULL`.
 #' @returns A [data.table::data.table()] with columns `date`, `indicator`, `detail`, `reference`,
@@ -360,10 +360,10 @@ parse_bcb_inflation = function(json) {
 #' survey (Relatório Focus) via the Olinda API. Each row summarises the forecasts collected on a
 #' given survey date for a future COPOM meeting.
 #'
-#' @param start_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   Start of the survey date range (e.g., `"2024-01-01"`). If `NULL`, no lower bound is applied.
 #'   Default `NULL`.
-#' @param end_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End of the survey date range, in the same format as start_date. If `NULL`, no upper bound is
 #'   applied. Default `NULL`.
 #' @returns A [data.table::data.table()] with columns `date`, `meeting`, `mean`, `median`, `sd`,

@@ -10,7 +10,7 @@
 bdp_domain(domain_id = NULL, lang = "en")
 }
 \arguments{
-\item{domain_id}{(\code{NULL} | \code{integer(1)})\cr
+\item{domain_id}{(\code{integer(1)} | \code{NULL})\cr
 Optional domain ID. If \code{NULL}, all domains are returned.}
 
 \item{lang}{(\code{character(1)})\cr

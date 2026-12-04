@@ -21,13 +21,13 @@ bdf_data(
 Extra arguments appended to the API request.
 Combined with the default arguments with \code{\link[=modifyList]{modifyList()}}.}
 
-\item{key}{(\code{NULL} | \code{character(1)})\cr
+\item{key}{(\code{character(1)} | \code{NULL})\cr
 The series key to query. Default \code{NULL}.}
 
-\item{start_date}{(\code{NULL} | \code{character(1)} | \code{Date(1)})\cr
+\item{start_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
 Start date of the data. Default \code{NULL}.}
 
-\item{end_date}{(\code{NULL} | \code{character(1)} | \code{Date(1)})\cr
+\item{end_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
 End date of the data. Default \code{NULL}.}
 
 \item{lang}{(\code{character(1)})\cr

@@ -83,13 +83,13 @@ ecb_euro_rates = ecb_fx_rates
 #' retrieved on a daily basis. This retrieval should occur after 7 pm ET to ensure retrieval of the
 #' latest updates.
 #'
-#' @param start_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   Start date of the data. Default `NULL`.
-#' @param end_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End date of the data. Default `NULL`.
-#' @param limit (`NULL` | `integer(1)`)\cr
+#' @param limit (`integer(1)` | `NULL`)\cr
 #'   Maximum number of records to return. Default `NULL` (all records).
-#' @param skip (`NULL` | `integer(1)`)\cr
+#' @param skip (`integer(1)` | `NULL`)\cr
 #'   Number of records to skip. Default `NULL` (do not skip any records).
 #' @returns A [data.table::data.table()] with the exchange rates.
 #' @source <https://www.cbsa-asfc.gc.ca/eservices/api/er-tc-api-eng.html>

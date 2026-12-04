@@ -15,16 +15,16 @@ boc_data(
 )
 }
 \arguments{
-\item{group_name}{(\code{NULL} | \code{character(1)})\cr
+\item{group_name}{(\code{character(1)} | \code{NULL})\cr
 Name of the group. Only one of \code{group_name} or \code{series_name} can be used.}
 
-\item{series_name}{(\code{NULL} | \code{character()})\cr
+\item{series_name}{(\code{character()} | \code{NULL})\cr
 Name of the series.}
 
-\item{start_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 Start date of the data. Default \code{NULL}.}
 
-\item{end_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End date of the data. Default \code{NULL}.}
 }
 \value{

@@ -12,10 +12,10 @@
 #' @param series (`character()`)\cr
 #'   Up to 20 SIE series codes to query (e.g., `"SF43718"` for the FIX peso/US dollar exchange rate).
 #'   Series codes can be found on the SIE website.
-#' @param start_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   Start date of the data (e.g., `"2024-01-01"`). Must be paired with `end_date`. If both are
 #'   `NULL`, the full history is returned. Default `NULL`.
-#' @param end_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End date of the data, in the same format as start_date. Must be paired with `start_date`. If
 #'   both are `NULL`, the full history is returned. Default `NULL`.
 #' @param api_key (`character(1)`)\cr

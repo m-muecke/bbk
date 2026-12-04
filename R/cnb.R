@@ -3,10 +3,10 @@
 #' Retrieve the central bank exchange rate fixing (Czech koruna against foreign currencies) from the
 #' CNB API.
 #'
-#' @param date (`NULL` | `character(1)` | `Date(1)`)\cr
+#' @param date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   The date to query, returning rates for all currencies on that day. If `NULL`, the latest
 #'   available fixing is returned. Mutually exclusive with `year`. Default `NULL`.
-#' @param year (`NULL` | `integer(1)`)\cr
+#' @param year (`integer(1)` | `NULL`)\cr
 #'   A calendar year, returning rates for all currencies on every working day of that year. Mutually
 #'   exclusive with `date`. Default `NULL`.
 #' @param lang (`character(1)`)\cr
@@ -58,10 +58,10 @@ cnb_fx_add_names = function(dt, lang) {
 #' Retrieve the Prague Interbank Offered Rate (PRIBOR) reference rates for all maturities from the
 #' CNB API.
 #'
-#' @param date (`NULL` | `character(1)` | `Date(1)`)\cr
+#' @param date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   The date to query. If `NULL`, the latest available rates are returned. Mutually exclusive with
 #'   `year`. Default `NULL`.
-#' @param year (`NULL` | `integer(1)`)\cr
+#' @param year (`integer(1)` | `NULL`)\cr
 #'   A calendar year, returning rates for every working day of that year. Mutually exclusive with
 #'   `date`. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested rates. The `period` column holds the
@@ -126,10 +126,10 @@ cnb_czeonia = function(date = NULL, year = NULL) {
 #' Retrieve the monthly exchange rate fixing for less commonly traded ("other") currencies from the
 #' CNB API. These currencies are not part of the daily fixing returned by [cnb_fx_rates()].
 #'
-#' @param year_month (`NULL` | `character(1)`)\cr
+#' @param year_month (`character(1)` | `NULL`)\cr
 #'   The month to query in `"YYYY-MM"` format, returning rates for all currencies in that month. The
 #'   fixing for a month is published at its end. Mutually exclusive with `year`. Default `NULL`.
-#' @param year (`NULL` | `integer(1)`)\cr
+#' @param year (`integer(1)` | `NULL`)\cr
 #'   A calendar year, returning rates for all currencies in every month of that year. Mutually
 #'   exclusive with `year_month`. Default `NULL`.
 #' @param lang (`character(1)`)\cr
@@ -239,20 +239,20 @@ cnb_error_body = function(resp) {
 #' statistics. Access requires an API key, which can be generated from a free account at
 #' <https://www.cnb.cz/arad/>.
 #'
-#' @param indicator_id (`NULL` | `character()`)\cr
+#' @param indicator_id (`character()` | `NULL`)\cr
 #'   One or more indicator identifiers to retrieve (e.g. `"SMV5M603"`). Exactly one of
 #'   `indicator_id`, `set_id`, `base_id`, or `selection_id` must be provided.
-#' @param set_id (`NULL` | `character(1)`)\cr
+#' @param set_id (`character(1)` | `NULL`)\cr
 #'   A set ("sestava") identifier, returning all of its indicators.
-#' @param base_id (`NULL` | `character(1)`)\cr
+#' @param base_id (`character(1)` | `NULL`)\cr
 #'   A base identifier, returning all of its indicators.
-#' @param selection_id (`NULL` | `character(1)`)\cr
+#' @param selection_id (`character(1)` | `NULL`)\cr
 #'   The identifier of a named selection ("My selections") created in your ARAD account.
-#' @param start_period (`NULL` | `character(1)` | `Date(1)`)\cr
+#' @param start_period (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   Start of the period to retrieve. If `NULL`, no start restriction is applied. Default `NULL`.
-#' @param end_period (`NULL` | `character(1)` | `Date(1)`)\cr
+#' @param end_period (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   End of the period to retrieve, in the same format as `start_period`. Default `NULL`.
-#' @param snapshot_id (`NULL` | `character()`)\cr
+#' @param snapshot_id (`character()` | `NULL`)\cr
 #'   One or more snapshot ids to retrieve historical vintages, or `"ALL"` for every snapshot. If
 #'   `NULL`, the current (non-snapshot) data is returned. See [cnb_snapshots()]. Default `NULL`.
 #' @param api_key (`character(1)`)\cr

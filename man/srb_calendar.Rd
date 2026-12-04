@@ -13,7 +13,7 @@ srb_calendar(start_date, end_date = NULL)
 \item{start_date}{(\code{Date(1)} | \code{character(1)})\cr
 Start date of the range (e.g., \code{"2024-01-01"}).}
 
-\item{end_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End date of the range. If \code{NULL}, data up to the latest available date is returned.
 Default \code{NULL}.}
 }

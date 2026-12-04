@@ -18,15 +18,15 @@ bcb_expectations(
 \item{type}{(\code{character(1)})\cr
 The forecast horizon. One of \code{"annual"}, \code{"monthly"}, or \code{"quarterly"}. Default \code{"annual"}.}
 
-\item{indicator}{(\code{NULL} | \code{character(1)})\cr
+\item{indicator}{(\code{character(1)} | \code{NULL})\cr
 The economic indicator to filter on (e.g. \code{"IPCA"}, \code{"Selic"}, \code{"Câmbio"}). If \code{NULL}, all
 indicators are returned. Default \code{NULL}.}
 
-\item{start_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied.
 Default \code{NULL}.}
 
-\item{end_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is
 applied. Default \code{NULL}.}
 }

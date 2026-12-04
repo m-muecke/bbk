@@ -17,7 +17,7 @@ for the available currencies.}
 \item{start_date}{(\code{Date(1)} | \code{character(1)})\cr
 Start date of the data (e.g., \code{"2024-01-01"}).}
 
-\item{end_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End date of the data, in the same format as start_date. If \code{NULL}, the \code{start_date} is used.
 Default \code{NULL}.}
 }

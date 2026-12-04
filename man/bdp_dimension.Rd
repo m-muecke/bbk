@@ -13,7 +13,7 @@ bdp_dimension(domain_id, dimension_id = NULL, lang = "en")
 \item{domain_id}{(\code{integer(1)})\cr
 The domain ID. Use \code{\link[=bdp_domain]{bdp_domain()}} to list available domains.}
 
-\item{dimension_id}{(\code{NULL} | \code{integer(1)})\cr
+\item{dimension_id}{(\code{integer(1)} | \code{NULL})\cr
 Optional dimension ID. If \code{NULL}, all dimensions for the domain are returned. If specified,
 the categories within that dimension are returned.}
 

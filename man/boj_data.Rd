@@ -19,12 +19,12 @@ One or more series codes to query (e.g., \code{"FXERD01"} for USD/JPY spot rate)
 codes per request. All codes must have the same frequency. Use \code{\link[=boj_metadata]{boj_metadata()}} to find
 available codes.}
 
-\item{start_date}{(\code{NULL} | \code{character(1)} | \code{integer(1)})\cr
+\item{start_date}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
 Start date of the data. Format depends on frequency: \code{"YYYYMM"} for daily, weekly, and
 monthly data, \code{"YYYYQQ"} for quarterly (where QQ is 01-04), and \code{"YYYY"} for annual.
 If \code{NULL}, all available data is returned. Default \code{NULL}.}
 
-\item{end_date}{(\code{NULL} | \code{character(1)} | \code{integer(1)})\cr
+\item{end_date}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
 End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest
 available date is returned. Default \code{NULL}.}
 

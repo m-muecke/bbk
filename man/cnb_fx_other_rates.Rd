@@ -10,11 +10,11 @@
 cnb_fx_other_rates(year_month = NULL, year = NULL, lang = "EN")
 }
 \arguments{
-\item{year_month}{(\code{NULL} | \code{character(1)})\cr
+\item{year_month}{(\code{character(1)} | \code{NULL})\cr
 The month to query in \code{"YYYY-MM"} format, returning rates for all currencies in that month. The
 fixing for a month is published at its end. Mutually exclusive with \code{year}. Default \code{NULL}.}
 
-\item{year}{(\code{NULL} | \code{integer(1)})\cr
+\item{year}{(\code{integer(1)} | \code{NULL})\cr
 A calendar year, returning rates for all currencies in every month of that year. Mutually
 exclusive with \code{year_month}. Default \code{NULL}.}
 

@@ -25,20 +25,20 @@ The domain ID. Use \code{\link[=bdp_domain]{bdp_domain()}} to list available dom
 \item{dataset_id}{(\code{character(1)})\cr
 The dataset ID within the domain.}
 
-\item{series_ids}{(\code{NULL} | \code{integer()})\cr
+\item{series_ids}{(\code{integer()} | \code{NULL})\cr
 Optional series IDs to filter the dataset. If \code{NULL}, every series in the dataset is
 returned.}
 
-\item{start_date}{(\code{NULL} | \code{character(1)} | \code{Date(1)})\cr
+\item{start_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
 Start date of the data.}
 
-\item{end_date}{(\code{NULL} | \code{character(1)} | \code{Date(1)})\cr
+\item{end_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
 End date of the data.}
 
-\item{last_n}{(\code{NULL} | \code{integer(1)})\cr
+\item{last_n}{(\code{integer(1)} | \code{NULL})\cr
 Return only the last \code{n} observations per series.}
 
-\item{updated_after}{(\code{NULL} | \code{character(1)} | \code{Date(1)} | \code{POSIXct(1)})\cr
+\item{updated_after}{(\code{character(1)} | \code{Date(1)} | \code{POSIXct(1)} | \code{NULL})\cr
 Retrieve only observations published after the given timestamp (e.g.,
 \code{"2024-06-01T00:00:00"}). Useful for incremental retrieval. If \code{NULL}, no restriction is
 applied. Default \code{NULL}.}

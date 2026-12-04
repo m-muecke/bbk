@@ -10,14 +10,14 @@
 nbp_gold(start_date = NULL, end_date = NULL, last_n = NULL)
 }
 \arguments{
-\item{start_date}{(\code{NULL} | \code{character(1)} | \code{Date(1)})\cr
+\item{start_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
 Start date of the data. If \code{end_date} is omitted, only \code{start_date} is returned. The API
 limits the range to 367 days.}
 
-\item{end_date}{(\code{NULL} | \code{character(1)} | \code{Date(1)})\cr
+\item{end_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
 End date of the data. Requires \code{start_date}. If \code{NULL}, defaults to \code{start_date}.}
 
-\item{last_n}{(\code{NULL} | \code{integer(1)})\cr
+\item{last_n}{(\code{integer(1)} | \code{NULL})\cr
 Return only the last \code{n} quotations.}
 }
 \value{

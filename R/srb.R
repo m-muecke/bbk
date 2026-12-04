@@ -4,10 +4,10 @@
 #'
 #' @param series (`character(1)`)\cr
 #'   The series ID to query. See [srb_series()] for available series.
-#' @param start_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned.
 #'   Default `NULL`.
-#' @param end_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End date of the data, in the same format as start_date. If `NULL`, data up to the latest
 #'   available date is returned. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested data.
@@ -142,7 +142,7 @@ srb_cross_rates = function(series1, series2, start_date, end_date = NULL) {
 #'
 #' @param start_date (`Date(1)` | `character(1)`)\cr
 #'   Start date of the range (e.g., `"2024-01-01"`).
-#' @param end_date (`NULL` | `Date(1)` | `character(1)`)\cr
+#' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End date of the range. If `NULL`, data up to the latest available date is returned.
 #'   Default `NULL`.
 #' @returns A [data.table::data.table()] with the calendar day information.

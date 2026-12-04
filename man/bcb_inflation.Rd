@@ -19,15 +19,15 @@ bcb_inflation(
 The forecast horizon, either \code{"12m"} (next 12 months) or \code{"24m"} (next 24 months). Default
 \code{"12m"}.}
 
-\item{indicator}{(\code{NULL} | \code{character(1)})\cr
+\item{indicator}{(\code{character(1)} | \code{NULL})\cr
 The economic indicator to filter on (e.g. \code{"IPCA"}, \code{"Selic"}, \code{"Câmbio"}). If \code{NULL}, all
 indicators are returned. Default \code{NULL}.}
 
-\item{start_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied.
 Default \code{NULL}.}
 
-\item{end_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is
 applied. Default \code{NULL}.}
 }

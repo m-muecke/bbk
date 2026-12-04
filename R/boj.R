@@ -9,11 +9,11 @@
 #'   One or more series codes to query (e.g., `"FXERD01"` for USD/JPY spot rate). Maximum 250
 #'   codes per request. All codes must have the same frequency. Use [boj_metadata()] to find
 #'   available codes.
-#' @param start_date (`NULL` | `character(1)` | `integer(1)`)\cr
+#' @param start_date (`character(1)` | `integer(1)` | `NULL`)\cr
 #'   Start date of the data. Format depends on frequency: `"YYYYMM"` for daily, weekly, and
 #'   monthly data, `"YYYYQQ"` for quarterly (where QQ is 01-04), and `"YYYY"` for annual.
 #'   If `NULL`, all available data is returned. Default `NULL`.
-#' @param end_date (`NULL` | `character(1)` | `integer(1)`)\cr
+#' @param end_date (`character(1)` | `integer(1)` | `NULL`)\cr
 #'   End date of the data, in the same format as start_date. If `NULL`, data up to the latest
 #'   available date is returned. Default `NULL`.
 #' @param lang (`character(1)`)\cr

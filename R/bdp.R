@@ -13,16 +13,16 @@
 #'   The domain ID. Use [bdp_domain()] to list available domains.
 #' @param dataset_id (`character(1)`)\cr
 #'   The dataset ID within the domain.
-#' @param series_ids (`NULL` | `integer()`)\cr
+#' @param series_ids (`integer()` | `NULL`)\cr
 #'   Optional series IDs to filter the dataset. If `NULL`, every series in the dataset is
 #'   returned.
-#' @param start_date (`NULL` | `character(1)` | `Date(1)`)\cr
+#' @param start_date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   Start date of the data.
-#' @param end_date (`NULL` | `character(1)` | `Date(1)`)\cr
+#' @param end_date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   End date of the data.
-#' @param last_n (`NULL` | `integer(1)`)\cr
+#' @param last_n (`integer(1)` | `NULL`)\cr
 #'   Return only the last `n` observations per series.
-#' @param updated_after (`NULL` | `character(1)` | `Date(1)` | `POSIXct(1)`)\cr
+#' @param updated_after (`character(1)` | `Date(1)` | `POSIXct(1)` | `NULL`)\cr
 #'   Retrieve only observations published after the given timestamp (e.g.,
 #'   `"2024-06-01T00:00:00"`). Useful for incremental retrieval. If `NULL`, no restriction is
 #'   applied. Default `NULL`.
@@ -280,7 +280,7 @@ parse_bdp_dataset = function(items) {
 #' Retrieve the list of dimensions for a given domain, or the categories within a single dimension.
 #'
 #' @inheritParams bdp_data
-#' @param dimension_id (`NULL` | `integer(1)`)\cr
+#' @param dimension_id (`integer(1)` | `NULL`)\cr
 #'   Optional dimension ID. If `NULL`, all dimensions for the domain are returned. If specified,
 #'   the categories within that dimension are returned.
 #' @returns A [data.table::data.table()] with dimensions or categories.
@@ -329,7 +329,7 @@ parse_bdp_category = function(json) {
 #' Retrieve the list of available statistical domains from the BPstat API, or details for a single
 #' domain.
 #'
-#' @param domain_id (`NULL` | `integer(1)`)\cr
+#' @param domain_id (`integer(1)` | `NULL`)\cr
 #'   Optional domain ID. If `NULL`, all domains are returned.
 #' @inheritParams bdp_series
 #' @returns A [data.table::data.table()] with available domains.

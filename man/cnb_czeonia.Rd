@@ -10,11 +10,11 @@
 cnb_czeonia(date = NULL, year = NULL)
 }
 \arguments{
-\item{date}{(\code{NULL} | \code{character(1)} | \code{Date(1)})\cr
+\item{date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
 The date to query. If \code{NULL}, the latest available rates are returned. Mutually exclusive with
 \code{year}. Default \code{NULL}.}
 
-\item{year}{(\code{NULL} | \code{integer(1)})\cr
+\item{year}{(\code{integer(1)} | \code{NULL})\cr
 A calendar year, returning rates for every working day of that year. Mutually exclusive with
 \code{date}. Default \code{NULL}.}
 }

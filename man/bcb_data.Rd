@@ -14,11 +14,11 @@ bcb_data(series, start_date = NULL, end_date = NULL)
 The SGS series code to query (e.g., \code{1} for the USD/BRL exchange rate). Series codes can be
 found on the SGS website.}
 
-\item{start_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned.
 Default \code{NULL}.}
 
-\item{end_date}{(\code{NULL} | \code{Date(1)} | \code{character(1)})\cr
+\item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest
 available date is returned. Default \code{NULL}.}
 }

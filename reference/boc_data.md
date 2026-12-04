@@ -21,23 +21,23 @@ boc_data(
 
 - group_name:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   Name of the group. Only one of `group_name` or `series_name` can be
   used.
 
 - series_name:
 
-  (`NULL` \| [`character()`](https://rdrr.io/r/base/character.html))  
+  ([`character()`](https://rdrr.io/r/base/character.html) \| `NULL`)  
   Name of the series.
 
 - start_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   Start date of the data. Default `NULL`.
 
 - end_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   End date of the data. Default `NULL`.
 
 ## Value

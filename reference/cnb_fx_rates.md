@@ -17,14 +17,14 @@ cnb_fx_rates(date = NULL, year = NULL, lang = "EN")
 
 - date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   The date to query, returning rates for all currencies on that day. If
   `NULL`, the latest available fixing is returned. Mutually exclusive
   with `year`. Default `NULL`.
 
 - year:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   A calendar year, returning rates for all currencies on every working
   day of that year. Mutually exclusive with `date`. Default `NULL`.
 
@@ -87,36 +87,36 @@ Other data:
 cnb_fx_rates()
 #>           date currency_code   currency        country amount   rate
 #>         <Date>        <char>     <char>         <char>  <int>  <num>
-#>  1: 2026-11-06           AUD     dollar      Australia      1 14.991
-#>  2: 2026-11-06           BRL       real         Brazil      1  3.964
-#>  3: 2026-11-06           CAD     dollar         Canada      1 15.503
-#>  4: 2026-11-06           CNY   renminbi          China      1  3.268
-#>  5: 2026-11-06           DKK      krone        Denmark      1  3.257
-#>  6: 2026-11-06           EUR       euro            EMU      1 24.345
-#>  7: 2026-11-06           HKD     dollar       Hongkong      1  2.782
-#>  8: 2026-11-06           HUF     forint        Hungary    100  6.693
-#>  9: 2026-11-06           ISK      krona        Iceland    100 17.796
-#> 10: 2026-11-06           XDR        SDR            IMF      1 29.574
-#> 11: 2026-11-06           INR      rupee          India    100 23.218
-#> 12: 2026-11-06           IDR     rupiah      Indonesia   1000  1.206
-#> 13: 2026-11-06           ILS new shekel         Israel      1  6.815
-#> 14: 2026-11-06           JPY        yen          Japan    100 13.772
-#> 15: 2026-11-06           MYR    ringgit       Malaysia      1  5.372
-#> 16: 2026-11-06           MXN       peso         Mexico      1  1.166
-#> 17: 2026-11-06           NZD     dollar    New Zealand      1 12.091
-#> 18: 2026-11-06           NOK      krone         Norway      1  2.314
-#> 19: 2026-11-06           PHP       peso    Philippines    100 34.602
-#> 20: 2026-11-06           PLN      zloty         Poland      1  5.542
-#> 21: 2026-11-06           RON        leu        Romania      1  4.559
-#> 22: 2026-11-06           SGD     dollar      Singapore      1 17.014
-#> 23: 2026-11-06           ZAR       rand   South Africa      1  1.319
-#> 24: 2026-11-06           KRW        won    South Korea    100  1.606
-#> 25: 2026-11-06           SEK      krona         Sweden      1  2.209
-#> 26: 2026-11-06           CHF      franc    Switzerland      1 26.619
-#> 27: 2026-11-06           THB       baht       Thailand    100 64.970
-#> 28: 2026-11-06           TRY       lira         Turkey    100 43.470
-#> 29: 2026-11-06           GBP      pound United Kingdom      1 29.190
-#> 30: 2026-11-06           USD     dollar            USA      1 21.804
+#>  1: 2026-12-04           AUD     dollar      Australia      1 14.836
+#>  2: 2026-12-04           BRL       real         Brazil      1  3.963
+#>  3: 2026-12-04           CAD     dollar         Canada      1 15.834
+#>  4: 2026-12-04           CNY   renminbi          China      1  3.387
+#>  5: 2026-12-04           DKK      krone        Denmark      1  3.265
+#>  6: 2026-12-04           EUR       euro            EMU      1 24.400
+#>  7: 2026-12-04           HKD     dollar       Hongkong      1  2.884
+#>  8: 2026-12-04           HUF     forint        Hungary    100  6.600
+#>  9: 2026-12-04           ISK      krona        Iceland    100 17.810
+#> 10: 2026-12-04           XDR        SDR            IMF      1 30.199
+#> 11: 2026-12-04           INR      rupee          India    100 24.296
+#> 12: 2026-12-04           IDR     rupiah      Indonesia   1000  1.227
+#> 13: 2026-12-04           ILS new shekel         Israel      1  6.875
+#> 14: 2026-12-04           JPY        yen          Japan    100 14.026
+#> 15: 2026-12-04           MYR    ringgit       Malaysia      1  5.394
+#> 16: 2026-12-04           MXN       peso         Mexico      1  1.141
+#> 17: 2026-12-04           NZD     dollar    New Zealand      1 12.128
+#> 18: 2026-12-04           NOK      krone         Norway      1  2.270
+#> 19: 2026-12-04           PHP       peso    Philippines    100 35.267
+#> 20: 2026-12-04           PLN      zloty         Poland      1  5.485
+#> 21: 2026-12-04           RON        leu        Romania      1  4.563
+#> 22: 2026-12-04           SGD     dollar      Singapore      1 17.424
+#> 23: 2026-12-04           ZAR       rand   South Africa      1  1.292
+#> 24: 2026-12-04           KRW        won    South Korea    100  1.712
+#> 25: 2026-12-04           SEK      krona         Sweden      1  2.171
+#> 26: 2026-12-04           CHF      franc    Switzerland      1 26.454
+#> 27: 2026-12-04           THB       baht       Thailand    100 66.323
+#> 28: 2026-12-04           TRY       lira         Turkey    100 44.295
+#> 29: 2026-12-04           GBP      pound United Kingdom      1 29.254
+#> 30: 2026-12-04           USD     dollar            USA      1 22.589
 #>           date currency_code   currency        country amount   rate
 #>         <Date>        <char>     <char>         <char>  <int>  <num>
 

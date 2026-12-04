@@ -29,42 +29,42 @@ cnb_data(
 
 - indicator_id:
 
-  (`NULL` \| [`character()`](https://rdrr.io/r/base/character.html))  
+  ([`character()`](https://rdrr.io/r/base/character.html) \| `NULL`)  
   One or more indicator identifiers to retrieve (e.g. `"SMV5M603"`).
   Exactly one of `indicator_id`, `set_id`, `base_id`, or `selection_id`
   must be provided.
 
 - set_id:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   A set ("sestava") identifier, returning all of its indicators.
 
 - base_id:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   A base identifier, returning all of its indicators.
 
 - selection_id:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The identifier of a named selection ("My selections") created in your
   ARAD account.
 
 - start_period:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   Start of the period to retrieve. If `NULL`, no start restriction is
   applied. Default `NULL`.
 
 - end_period:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   End of the period to retrieve, in the same format as `start_period`.
   Default `NULL`.
 
 - snapshot_id:
 
-  (`NULL` \| [`character()`](https://rdrr.io/r/base/character.html))  
+  ([`character()`](https://rdrr.io/r/base/character.html) \| `NULL`)  
   One or more snapshot ids to retrieve historical vintages, or `"ALL"`
   for every snapshot. If `NULL`, the current (non-snapshot) data is
   returned. See

@@ -37,28 +37,28 @@ bdp_data(
 
 - series_ids:
 
-  (`NULL` \| [`integer()`](https://rdrr.io/r/base/integer.html))  
+  ([`integer()`](https://rdrr.io/r/base/integer.html) \| `NULL`)  
   Optional series IDs to filter the dataset. If `NULL`, every series in
   the dataset is returned.
 
 - start_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   Start date of the data.
 
 - end_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   End date of the data.
 
 - last_n:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   Return only the last `n` observations per series.
 
 - updated_after:
 
-  (`NULL` \| `character(1)` \| `Date(1)` \| `POSIXct(1)`)  
+  (`character(1)` \| `Date(1)` \| `POSIXct(1)` \| `NULL`)  
   Retrieve only observations published after the given timestamp (e.g.,
   `"2024-06-01T00:00:00"`). Useful for incremental retrieval. If `NULL`,
   no restriction is applied. Default `NULL`.
@@ -201,8 +201,8 @@ bdp_data(54L, "ce3e4e50cda325537eff729ef64037cd", series_ids = 12518356L)
 #> 69: 2021-12-31 12518356 216493.745 annual
 #> 70: 2022-12-31 12518356 243957.086 annual
 #> 71: 2023-12-31 12518356 270352.615 annual
-#> 72: 2024-12-31 12518356 289784.317 annual
-#> 73: 2025-12-31 12518356 306765.485 annual
+#> 72: 2024-12-31 12518356 291152.820 annual
+#> 73: 2025-12-31 12518356 308538.234 annual
 #>           date      key      value   freq
 #>         <Date>    <int>      <num> <char>
 #>                                              title status
@@ -293,11 +293,11 @@ bdp_data(19L, "0da378eb4c39011fb7fb371c6623af8f", series_ids = c(12558817L, 1255
 #>   4: 1997-12-31 12558817    -94.0 monthly
 #>   5: 1998-01-31 12558817    -64.0 monthly
 #>  ---                                     
-#> 694: 2026-05-31 12558819 155703.3 monthly
-#> 695: 2026-06-30 12558819 155528.1 monthly
-#> 696: 2026-07-31 12558819 156417.3 monthly
-#> 697: 2026-08-31 12558819 156051.6 monthly
-#> 698: 2026-09-30 12558819 156726.4 monthly
+#> 696: 2026-06-30 12558819 155528.1 monthly
+#> 697: 2026-07-31 12558819 156417.3 monthly
+#> 698: 2026-08-31 12558819 156051.6 monthly
+#> 699: 2026-09-30 12558819 156726.4 monthly
+#> 700: 2026-10-31 12558819 158433.5 monthly
 #>                                                                         title
 #>                                                                        <char>
 #>   1: PRT contribution for M3-Debt securities-Up to 2 years-Euro area-M€ (MFI)
@@ -306,11 +306,11 @@ bdp_data(19L, "0da378eb4c39011fb7fb371c6623af8f", series_ids = c(12558817L, 1255
 #>   4: PRT contribution for M3-Debt securities-Up to 2 years-Euro area-M€ (MFI)
 #>   5: PRT contribution for M3-Debt securities-Up to 2 years-Euro area-M€ (MFI)
 #>  ---                                                                         
-#> 694:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
-#> 695:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
 #> 696:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
 #> 697:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
 #> 698:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
+#> 699:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
+#> 700:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
 #>      status
 #>      <char>
 #>   1:      F
@@ -319,10 +319,10 @@ bdp_data(19L, "0da378eb4c39011fb7fb371c6623af8f", series_ids = c(12558817L, 1255
 #>   4:      F
 #>   5:      F
 #>  ---       
-#> 694:      F
-#> 695:      F
 #> 696:      F
 #> 697:      F
 #> 698:      F
+#> 699:      F
+#> 700:      F
 # }
 ```

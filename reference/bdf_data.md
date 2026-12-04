@@ -30,17 +30,17 @@ bdf_data(
 
 - key:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The series key to query. Default `NULL`.
 
 - start_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   Start date of the data. Default `NULL`.
 
 - end_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   End date of the data. Default `NULL`.
 
 - lang:

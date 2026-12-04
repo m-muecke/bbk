@@ -17,7 +17,7 @@ bdp_domain(domain_id = NULL, lang = "en")
 
 - domain_id:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   Optional domain ID. If `NULL`, all domains are returned.
 
 - lang:
@@ -263,7 +263,7 @@ bdp_domain()
 #> 28:        TSPE-HW       TRUE         11            1
 #> 29:            EAI      FALSE         NA           NA
 #> 30:           Comp       TRUE          6            2
-#> 31:             HP       TRUE          9            2
+#> 31:             HP       TRUE         39            2
 #> 32:              P      FALSE         NA           NA
 #> 33:           HICP       TRUE         79            4
 #> 34:            PLM      FALSE         NA           NA
@@ -298,7 +298,7 @@ bdp_domain()
 #> 63:            BCR       TRUE       6902            2
 #> 64:         NA-ICS       TRUE         60            1
 #> 65:         CN-NAD       TRUE        386            3
-#> 66:                      TRUE         40            4
+#> 66:                      TRUE         49            2
 #> 67:            LOA       TRUE        700            2
 #> 68:            FDI       TRUE         20            1
 #> 69:             RS      FALSE         NA           NA

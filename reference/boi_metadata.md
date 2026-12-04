@@ -22,7 +22,7 @@ boi_metadata(type, id = NULL, lang = "en")
 
 - id:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The id to query. Default `NULL`.
 
 - lang:

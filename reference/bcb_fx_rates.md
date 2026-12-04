@@ -32,7 +32,7 @@ bcb_fx_rates(currency, start_date, end_date = NULL)
 
 - end_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   End date of the data, in the same format as start_date. If `NULL`, the
   `start_date` is used. Default `NULL`.
 

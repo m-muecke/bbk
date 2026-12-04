@@ -30,32 +30,32 @@ boi_data(
 
 - key:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The series key to query using dot-separated dimension values (e.g.,
   `"RER_GBP_ILS"`). Use `+` for multiple values in one dimension. If
   `NULL`, all data for the flow is returned. Default `NULL`.
 
 - start_period:
 
-  (`NULL` \| `character(1)` \| `integer(1)`)  
+  (`character(1)` \| `integer(1)` \| `NULL`)  
   Start date of the data (e.g., `"2024-01-01"` or `2024`). If `NULL`, no
   start date restriction is applied. Default `NULL`.
 
 - end_period:
 
-  (`NULL` \| `character(1)` \| `integer(1)`)  
+  (`character(1)` \| `integer(1)` \| `NULL`)  
   End date of the data, in the same format as start_period. If `NULL`,
   no end date restriction is applied. Default `NULL`.
 
 - first_n:
 
-  (`NULL` \| `numeric(1)`)  
+  (`numeric(1)` \| `NULL`)  
   Number of observations to retrieve from the start of the series. If
   `NULL`, no restriction is applied. Default `NULL`.
 
 - last_n:
 
-  (`NULL` \| `numeric(1)`)  
+  (`numeric(1)` \| `NULL`)  
   Number of observations to retrieve from the end of the series. If
   `NULL`, no restriction is applied. Default `NULL`.
 
@@ -110,11 +110,11 @@ Other data:
 boi_data("EXR", "RER_GBP_ILS", last_n = 5L)
 #>          date                            key  value   freq series_code
 #>        <Date>                         <char>  <num> <char>      <char>
-#> 1: 2026-11-02 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2082  daily RER_GBP_ILS
-#> 2: 2026-11-03 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2350  daily RER_GBP_ILS
-#> 3: 2026-11-04 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2557  daily RER_GBP_ILS
-#> 4: 2026-11-05 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2664  daily RER_GBP_ILS
-#> 5: 2026-11-06 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2789  daily RER_GBP_ILS
+#> 1: 2026-11-30 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3290  daily RER_GBP_ILS
+#> 2: 2026-12-01 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2580  daily RER_GBP_ILS
+#> 3: 2026-12-02 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2450  daily RER_GBP_ILS
+#> 4: 2026-12-03 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2422  daily RER_GBP_ILS
+#> 5: 2026-12-04 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2617  daily RER_GBP_ILS
 #>    base_currency counter_currency unit_measure data_type
 #>           <char>           <char>       <char>    <char>
 #> 1:           GBP              ILS          ILS      OF00

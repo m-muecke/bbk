@@ -23,24 +23,24 @@ cnb_tree(
 
 - indicator_id:
 
-  (`NULL` \| [`character()`](https://rdrr.io/r/base/character.html))  
+  ([`character()`](https://rdrr.io/r/base/character.html) \| `NULL`)  
   One or more indicator identifiers to retrieve (e.g. `"SMV5M603"`).
   Exactly one of `indicator_id`, `set_id`, `base_id`, or `selection_id`
   must be provided.
 
 - set_id:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   A set ("sestava") identifier, returning all of its indicators.
 
 - base_id:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   A base identifier, returning all of its indicators.
 
 - selection_id:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The identifier of a named selection ("My selections") created in your
   ARAD account.
 

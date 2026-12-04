@@ -16,13 +16,13 @@ boc_metadata(group_name = NULL, series_name = NULL)
 
 - group_name:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   Name of the group. Only one of `group_name` or `series_name` can be
   used.
 
 - series_name:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   Name of the series. Only one of `group_name` or `series_name` can be
   used.
 

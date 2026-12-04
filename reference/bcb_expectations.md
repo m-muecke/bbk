@@ -30,19 +30,19 @@ bcb_expectations(
 
 - indicator:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The economic indicator to filter on (e.g. `"IPCA"`, `"Selic"`,
   `"Câmbio"`). If `NULL`, all indicators are returned. Default `NULL`.
 
 - start_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   Start of the survey date range (e.g., `"2024-01-01"`). If `NULL`, no
   lower bound is applied. Default `NULL`.
 
 - end_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   End of the survey date range, in the same format as start_date. If
   `NULL`, no upper bound is applied. Default `NULL`.
 

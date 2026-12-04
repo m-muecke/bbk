@@ -17,13 +17,13 @@ cnb_pribor(date = NULL, year = NULL)
 
 - date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   The date to query. If `NULL`, the latest available rates are returned.
   Mutually exclusive with `year`. Default `NULL`.
 
 - year:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   A calendar year, returning rates for every working day of that year.
   Mutually exclusive with `date`. Default `NULL`.
 
@@ -79,13 +79,13 @@ Other data:
 cnb_pribor()
 #>          date      period pribor
 #>        <Date>      <char>  <num>
-#> 1: 2026-10-30     ONE_DAY   3.75
-#> 2: 2026-10-30    ONE_WEEK   3.77
-#> 3: 2026-10-30   TWO_WEEKS   3.79
-#> 4: 2026-10-30   ONE_MONTH   3.87
-#> 5: 2026-10-30 THREE_MONTH   3.97
-#> 6: 2026-10-30   SIX_MONTH   4.11
-#> 7: 2026-10-30    ONE_YEAR   4.30
+#> 1: 2026-11-27     ONE_DAY   4.00
+#> 2: 2026-11-27    ONE_WEEK   4.02
+#> 3: 2026-11-27   TWO_WEEKS   4.04
+#> 4: 2026-11-27   ONE_MONTH   4.06
+#> 5: 2026-11-27 THREE_MONTH   4.11
+#> 6: 2026-11-27   SIX_MONTH   4.18
+#> 7: 2026-11-27    ONE_YEAR   4.36
 
 # all rates for a given year
 cnb_pribor(year = 2024L)

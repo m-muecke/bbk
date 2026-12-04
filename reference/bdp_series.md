@@ -85,6 +85,6 @@ bdp_series(12518356L)
 #> 1: Gross domestic product (GDP) at market prices - annual values, at current prices, in millions of euros
 #>                          dataset_id domain_id      obs_updated_at
 #>                              <char>     <int>              <POSc>
-#> 1: ce3e4e50cda325537eff729ef64037cd        54 2026-05-15 16:00:00
+#> 1: ce3e4e50cda325537eff729ef64037cd        54 2026-11-16 17:00:00
 # }
 ```

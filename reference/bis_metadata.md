@@ -22,7 +22,7 @@ bis_metadata(type, id = NULL)
 
 - id:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The id to query. Default `NULL`.
 
 ## Value

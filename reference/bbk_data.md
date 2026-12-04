@@ -31,12 +31,12 @@ bbk_data(
 
 - key:
 
-  (`NULL` \| [`character()`](https://rdrr.io/r/base/character.html))  
+  ([`character()`](https://rdrr.io/r/base/character.html) \| `NULL`)  
   The series keys to query.
 
 - start_period:
 
-  (`NULL` \| `character(1)` \| `integer(1)`)  
+  (`character(1)` \| `integer(1)` \| `NULL`)  
   The start date of the data. Supported formats:
 
   - YYYY for annual data (e.g., `2019`)
@@ -56,26 +56,26 @@ bbk_data(
 
 - end_period:
 
-  (`NULL` \| `character(1)` \| `integer(1)`)  
+  (`character(1)` \| `integer(1)` \| `NULL`)  
   The end date of the data, in the same format as start_period. If
   `NULL`, no end date restriction is applied (data retrieved up to the
   most recent available date). Default `NULL`.
 
 - first_n:
 
-  (`NULL` \| `numeric(1)`)  
+  (`numeric(1)` \| `NULL`)  
   Number of observations to retrieve from the start of the series. If
   `NULL`, no restriction is applied. Default `NULL`.
 
 - last_n:
 
-  (`NULL` \| `numeric(1)`)  
+  (`numeric(1)` \| `NULL`)  
   Number of observations to retrieve from the end of the series. If
   `NULL`, no restriction is applied. Default `NULL`.
 
 - updated_after:
 
-  (`NULL` \| `character(1)` \| `Date(1)` \| `POSIXct(1)`)  
+  (`character(1)` \| `Date(1)` \| `POSIXct(1)` \| `NULL`)  
   Retrieve only observations updated after the given timestamp (e.g.,
   `"2024-06-01T00:00:00"`). Useful for incremental retrieval. If `NULL`,
   no restriction is applied. Default `NULL`.

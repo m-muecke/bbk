@@ -30,7 +30,7 @@ nob_data(
 
 - key:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The series key to query using dot-separated dimension values (e.g.,
   `"B.USD.NOK.SP"`). Use `+` for multiple values in one dimension (e.g.,
   `"B.USD+EUR.NOK.SP"`). If `NULL`, all data for the flow is returned.
@@ -38,25 +38,25 @@ nob_data(
 
 - start_period:
 
-  (`NULL` \| `character(1)` \| `integer(1)`)  
+  (`character(1)` \| `integer(1)` \| `NULL`)  
   Start date of the data (e.g., `"2024-01-01"` or `2024`). If `NULL`, no
   start date restriction is applied. Default `NULL`.
 
 - end_period:
 
-  (`NULL` \| `character(1)` \| `integer(1)`)  
+  (`character(1)` \| `integer(1)` \| `NULL`)  
   End date of the data, in the same format as start_period. If `NULL`,
   no end date restriction is applied. Default `NULL`.
 
 - first_n:
 
-  (`NULL` \| `numeric(1)`)  
+  (`numeric(1)` \| `NULL`)  
   Number of observations to retrieve from the start of the series. If
   `NULL`, no restriction is applied. Default `NULL`.
 
 - last_n:
 
-  (`NULL` \| `numeric(1)`)  
+  (`numeric(1)` \| `NULL`)  
   Number of observations to retrieve from the end of the series. If
   `NULL`, no restriction is applied. Default `NULL`.
 
@@ -111,11 +111,11 @@ Other data:
 nob_data("EXR", "B.USD.NOK.SP", last_n = 5L)
 #>          date          key  value   freq base_cur quote_cur  tenor
 #>        <Date>       <char>  <num> <char>   <char>    <char> <char>
-#> 1: 2026-11-02 B.USD.NOK.SP 9.2524  daily      USD       NOK     SP
-#> 2: 2026-11-03 B.USD.NOK.SP 9.2303  daily      USD       NOK     SP
-#> 3: 2026-11-04 B.USD.NOK.SP 9.2278  daily      USD       NOK     SP
-#> 4: 2026-11-05 B.USD.NOK.SP 9.2984  daily      USD       NOK     SP
-#> 5: 2026-11-06 B.USD.NOK.SP 9.4277  daily      USD       NOK     SP
+#> 1: 2026-11-30 B.USD.NOK.SP 9.8343  daily      USD       NOK     SP
+#> 2: 2026-12-01 B.USD.NOK.SP 9.7977  daily      USD       NOK     SP
+#> 3: 2026-12-02 B.USD.NOK.SP 9.8416  daily      USD       NOK     SP
+#> 4: 2026-12-03 B.USD.NOK.SP 9.8615  daily      USD       NOK     SP
+#> 5: 2026-12-04 B.USD.NOK.SP 9.9514  daily      USD       NOK     SP
 
 # fetch multiple exchange rates
 nob_data("EXR", "B.USD+EUR+GBP.NOK.SP", start_period = "2024-01-01")
@@ -127,11 +127,11 @@ nob_data("EXR", "B.USD+EUR+GBP.NOK.SP", start_period = "2024-01-01")
 #>    4: 2024-01-05 B.USD.NOK.SP 10.3553  daily      USD       NOK     SP
 #>    5: 2024-01-08 B.USD.NOK.SP 10.3800  daily      USD       NOK     SP
 #>   ---                                                                 
-#> 2147: 2026-11-02 B.EUR.NOK.SP 10.3775  daily      EUR       NOK     SP
-#> 2148: 2026-11-03 B.EUR.NOK.SP 10.3185  daily      EUR       NOK     SP
-#> 2149: 2026-11-04 B.EUR.NOK.SP 10.3970  daily      EUR       NOK     SP
-#> 2150: 2026-11-05 B.EUR.NOK.SP 10.4365  daily      EUR       NOK     SP
-#> 2151: 2026-11-06 B.EUR.NOK.SP 10.5260  daily      EUR       NOK     SP
+#> 2207: 2026-11-30 B.EUR.NOK.SP 10.7135  daily      EUR       NOK     SP
+#> 2208: 2026-12-01 B.EUR.NOK.SP 10.6863  daily      EUR       NOK     SP
+#> 2209: 2026-12-02 B.EUR.NOK.SP 10.6840  daily      EUR       NOK     SP
+#> 2210: 2026-12-03 B.EUR.NOK.SP 10.6770  daily      EUR       NOK     SP
+#> 2211: 2026-12-04 B.EUR.NOK.SP 10.7485  daily      EUR       NOK     SP
 
 # fetch policy rate
 nob_data("IR", last_n = 5L)
@@ -142,46 +142,46 @@ nob_data("IR", last_n = 5L)
 #>  3: 2023-01-01 A.KPRA.SD.R  3.54  annual            KPRA     SD            R
 #>  4: 2024-01-01 A.KPRA.SD.R  4.50  annual            KPRA     SD            R
 #>  5: 2025-01-01 A.KPRA.SD.R  4.29  annual            KPRA     SD            R
-#>  6: 2026-11-02 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
-#>  7: 2026-11-03 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
-#>  8: 2026-11-04 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
-#>  9: 2026-11-05 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
-#> 10: 2026-11-06 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
-#> 11: 2026-11-02 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
-#> 12: 2026-11-03 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
-#> 13: 2026-11-04 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
-#> 14: 2026-11-05 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
-#> 15: 2026-11-06 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
-#> 16: 2026-11-02 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
-#> 17: 2026-11-03 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
-#> 18: 2026-11-04 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
-#> 19: 2026-11-05 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
-#> 20: 2026-11-06 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
-#> 21: 2026-06-01 M.KPRA.OL.R  5.25 monthly            KPRA     OL            R
-#> 22: 2026-07-01 M.KPRA.OL.R  5.25 monthly            KPRA     OL            R
-#> 23: 2026-08-01 M.KPRA.OL.R  5.25 monthly            KPRA     OL            R
-#> 24: 2026-09-01 M.KPRA.OL.R  5.30 monthly            KPRA     OL            R
-#> 25: 2026-10-01 M.KPRA.OL.R  5.50 monthly            KPRA     OL            R
+#>  6: 2026-11-27 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
+#>  7: 2026-11-30 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
+#>  8: 2026-12-01 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
+#>  9: 2026-12-02 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
+#> 10: 2026-12-03 B.KPRA.OL.R  5.50   daily            KPRA     OL            R
+#> 11: 2026-11-27 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
+#> 12: 2026-11-30 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
+#> 13: 2026-12-01 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
+#> 14: 2026-12-02 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
+#> 15: 2026-12-03 B.KPRA.SD.R  4.50   daily            KPRA     SD            R
+#> 16: 2026-11-27 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
+#> 17: 2026-11-30 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
+#> 18: 2026-12-01 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
+#> 19: 2026-12-02 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
+#> 20: 2026-12-03 B.KPRA.RR.R  3.50   daily            KPRA     RR            R
+#> 21: 2026-07-01 M.KPRA.OL.R  5.25 monthly            KPRA     OL            R
+#> 22: 2026-08-01 M.KPRA.OL.R  5.25 monthly            KPRA     OL            R
+#> 23: 2026-09-01 M.KPRA.OL.R  5.30 monthly            KPRA     OL            R
+#> 24: 2026-10-01 M.KPRA.OL.R  5.50 monthly            KPRA     OL            R
+#> 25: 2026-11-01 M.KPRA.OL.R  5.50 monthly            KPRA     OL            R
 #> 26: 2021-01-01 A.KPRA.OL.R  1.08  annual            KPRA     OL            R
 #> 27: 2022-01-01 A.KPRA.OL.R  2.33  annual            KPRA     OL            R
 #> 28: 2023-01-01 A.KPRA.OL.R  4.54  annual            KPRA     OL            R
 #> 29: 2024-01-01 A.KPRA.OL.R  5.50  annual            KPRA     OL            R
 #> 30: 2025-01-01 A.KPRA.OL.R  5.29  annual            KPRA     OL            R
-#> 31: 2026-06-01 M.KPRA.RR.R  3.25 monthly            KPRA     RR            R
-#> 32: 2026-07-01 M.KPRA.RR.R  3.25 monthly            KPRA     RR            R
-#> 33: 2026-08-01 M.KPRA.RR.R  3.25 monthly            KPRA     RR            R
-#> 34: 2026-09-01 M.KPRA.RR.R  3.30 monthly            KPRA     RR            R
-#> 35: 2026-10-01 M.KPRA.RR.R  3.50 monthly            KPRA     RR            R
+#> 31: 2026-07-01 M.KPRA.RR.R  3.25 monthly            KPRA     RR            R
+#> 32: 2026-08-01 M.KPRA.RR.R  3.25 monthly            KPRA     RR            R
+#> 33: 2026-09-01 M.KPRA.RR.R  3.30 monthly            KPRA     RR            R
+#> 34: 2026-10-01 M.KPRA.RR.R  3.50 monthly            KPRA     RR            R
+#> 35: 2026-11-01 M.KPRA.RR.R  3.50 monthly            KPRA     RR            R
 #> 36: 2021-01-01 A.KPRA.RR.R -0.92  annual            KPRA     RR            R
 #> 37: 2022-01-01 A.KPRA.RR.R  0.33  annual            KPRA     RR            R
 #> 38: 2023-01-01 A.KPRA.RR.R  2.54  annual            KPRA     RR            R
 #> 39: 2024-01-01 A.KPRA.RR.R  3.50  annual            KPRA     RR            R
 #> 40: 2025-01-01 A.KPRA.RR.R  3.29  annual            KPRA     RR            R
-#> 41: 2026-06-01 M.KPRA.SD.R  4.25 monthly            KPRA     SD            R
-#> 42: 2026-07-01 M.KPRA.SD.R  4.25 monthly            KPRA     SD            R
-#> 43: 2026-08-01 M.KPRA.SD.R  4.25 monthly            KPRA     SD            R
-#> 44: 2026-09-01 M.KPRA.SD.R  4.30 monthly            KPRA     SD            R
-#> 45: 2026-10-01 M.KPRA.SD.R  4.50 monthly            KPRA     SD            R
+#> 41: 2026-07-01 M.KPRA.SD.R  4.25 monthly            KPRA     SD            R
+#> 42: 2026-08-01 M.KPRA.SD.R  4.25 monthly            KPRA     SD            R
+#> 43: 2026-09-01 M.KPRA.SD.R  4.30 monthly            KPRA     SD            R
+#> 44: 2026-10-01 M.KPRA.SD.R  4.50 monthly            KPRA     SD            R
+#> 45: 2026-11-01 M.KPRA.SD.R  4.50 monthly            KPRA     SD            R
 #>           date         key value    freq instrument_type  tenor unit_measure
 #>         <Date>      <char> <num>  <char>          <char> <char>       <char>
 # }

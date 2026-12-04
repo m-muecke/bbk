@@ -27,13 +27,13 @@ srb_cross_rates(series1, series2, start_date, end_date = NULL)
 
 - start_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all
   available data is returned. Default `NULL`.
 
 - end_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   End date of the data, in the same format as start_date. If `NULL`,
   data up to the latest available date is returned. Default `NULL`.
 

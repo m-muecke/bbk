@@ -21,12 +21,12 @@ snb_data(key, start_date = NULL, end_date = NULL, lang = "en")
 
 - start_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   Start date of the data.
 
 - end_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   End date of the data.
 
 - lang:

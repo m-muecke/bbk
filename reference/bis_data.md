@@ -31,7 +31,7 @@ bis_data(
 
 - key:
 
-  (`NULL` \| [`character()`](https://rdrr.io/r/base/character.html))  
+  ([`character()`](https://rdrr.io/r/base/character.html) \| `NULL`)  
   The series keys to query using dot-separated dimension values (e.g.,
   `"M.CH"`). Use `+` for multiple values in one dimension (e.g.,
   `"M.CH+US"`). If `NULL`, all data for the flow is returned. Default
@@ -39,7 +39,7 @@ bis_data(
 
 - start_period:
 
-  (`NULL` \| `character(1)` \| `integer(1)`)  
+  (`character(1)` \| `integer(1)` \| `NULL`)  
   Start date of the data. Supported formats:
 
   - YYYY for annual data (e.g., `2019`)
@@ -57,26 +57,26 @@ bis_data(
 
 - end_period:
 
-  (`NULL` \| `character(1)` \| `integer(1)`)  
+  (`character(1)` \| `integer(1)` \| `NULL`)  
   End date of the data, in the same format as start_period. If `NULL`,
   no end date restriction is applied (data retrieved up to the most
   recent available date). Default `NULL`.
 
 - first_n:
 
-  (`NULL` \| `numeric(1)`)  
+  (`numeric(1)` \| `NULL`)  
   Number of observations to retrieve from the start of the series. If
   `NULL`, no restriction is applied. Default `NULL`.
 
 - last_n:
 
-  (`NULL` \| `numeric(1)`)  
+  (`numeric(1)` \| `NULL`)  
   Number of observations to retrieve from the end of the series. If
   `NULL`, no restriction is applied. Default `NULL`.
 
 - updated_after:
 
-  (`NULL` \| `character(1)` \| `Date(1)` \| `POSIXct(1)`)  
+  (`character(1)` \| `Date(1)` \| `POSIXct(1)` \| `NULL`)  
   Retrieve only observations updated after the given timestamp (e.g.,
   `"2024-06-01T00:00:00"`). Useful for incremental retrieval. If `NULL`,
   no restriction is applied. Default `NULL`.
@@ -132,11 +132,11 @@ Other data:
 bis_data("WS_CBPOL", "M.CH", last_n = 5L)
 #>          date    key value    freq
 #>        <Date> <char> <num>  <char>
-#> 1: 2026-06-01   M.CH     0 monthly
-#> 2: 2026-07-01   M.CH     0 monthly
-#> 3: 2026-08-01   M.CH     0 monthly
-#> 4: 2026-09-01   M.CH     0 monthly
-#> 5: 2026-10-01   M.CH     0 monthly
+#> 1: 2026-07-01   M.CH     0 monthly
+#> 2: 2026-08-01   M.CH     0 monthly
+#> 3: 2026-09-01   M.CH     0 monthly
+#> 4: 2026-10-01   M.CH     0 monthly
+#> 5: 2026-11-01   M.CH     0 monthly
 #>                                                                title ref_area
 #>                                                               <char>   <char>
 #> 1: Central bank policy rates - Switzerland - Monthly - End of period       CH
@@ -251,6 +251,7 @@ bis_data("WS_EER", "M.N.B.CH", start_period = "2020-01")
 #> 79: 2026-07-01 M.N.B.CH 121.80 monthly
 #> 80: 2026-08-01 M.N.B.CH 120.88 monthly
 #> 81: 2026-09-01 M.N.B.CH 119.72 monthly
+#> 82: 2026-10-01 M.N.B.CH 120.37 monthly
 #>           date      key  value    freq
 #>         <Date>   <char>  <num>  <char>
 #>                                            title eer_type eer_basket ref_area
@@ -336,6 +337,7 @@ bis_data("WS_EER", "M.N.B.CH", start_period = "2020-01")
 #> 79: Switzerland - Nominal - Broad (64 economies)        N          B       CH
 #> 80: Switzerland - Nominal - Broad (64 economies)        N          B       CH
 #> 81: Switzerland - Nominal - Broad (64 economies)        N          B       CH
+#> 82: Switzerland - Nominal - Broad (64 economies)        N          B       CH
 #>                                            title eer_type eer_basket ref_area
 #>                                           <char>   <char>     <char>   <char>
 #>     collection                                     title_ts
@@ -421,6 +423,7 @@ bis_data("WS_EER", "M.N.B.CH", start_period = "2020-01")
 #> 79:          A Switzerland - Nominal - Broad (64 economies)
 #> 80:          A Switzerland - Nominal - Broad (64 economies)
 #> 81:          A Switzerland - Nominal - Broad (64 economies)
+#> 82:          A Switzerland - Nominal - Broad (64 economies)
 #>     collection                                     title_ts
 #>         <char>                                       <char>
 # }

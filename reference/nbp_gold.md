@@ -16,19 +16,19 @@ nbp_gold(start_date = NULL, end_date = NULL, last_n = NULL)
 
 - start_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   Start date of the data. If `end_date` is omitted, only `start_date` is
   returned. The API limits the range to 367 days.
 
 - end_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   End date of the data. Requires `start_date`. If `NULL`, defaults to
   `start_date`.
 
 - last_n:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   Return only the last `n` quotations.
 
 ## Value
@@ -81,15 +81,15 @@ Other data:
 nbp_gold(last_n = 10L)
 #>           date  price
 #>         <Date>  <num>
-#>  1: 2026-10-27 507.51
-#>  2: 2026-10-28 508.83
-#>  3: 2026-10-29 516.62
-#>  4: 2026-10-30 511.29
-#>  5: 2026-11-02 503.71
-#>  6: 2026-11-03 493.58
-#>  7: 2026-11-04 496.76
-#>  8: 2026-11-05 507.95
-#>  9: 2026-11-06 518.36
-#> 10: 2026-11-09 514.79
+#>  1: 2026-11-23 465.83
+#>  2: 2026-11-24 471.74
+#>  3: 2026-11-25 475.34
+#>  4: 2026-11-26 464.88
+#>  5: 2026-11-27 469.28
+#>  6: 2026-11-30 481.35
+#>  7: 2026-12-01 481.66
+#>  8: 2026-12-02 477.97
+#>  9: 2026-12-03 475.33
+#> 10: 2026-12-04 487.55
 # }
 ```

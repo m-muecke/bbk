@@ -19,14 +19,14 @@ cnb_fx_other_rates(year_month = NULL, year = NULL, lang = "EN")
 
 - year_month:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The month to query in `"YYYY-MM"` format, returning rates for all
   currencies in that month. The fixing for a month is published at its
   end. Mutually exclusive with `year`. Default `NULL`.
 
 - year:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   A calendar year, returning rates for all currencies in every month of
   that year. Mutually exclusive with `year_month`. Default `NULL`.
 

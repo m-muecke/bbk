@@ -22,7 +22,7 @@ nbb_metadata(type, id = NULL, lang = "en")
 
 - id:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   The id to query. Default `NULL`.
 
 - lang:
@@ -86,11 +86,11 @@ nbb_metadata("dataflow")
 #>   4:          DF_AMOLO
 #>   5:        DF_AMPORTS
 #>  ---                  
-#> 191:       DF_TREASURY
-#> 192:       DF_TREASVAR
-#> 193:         DF_UCIDEV
-#> 194:   DF_UNEMPLOYMENT
-#> 195:  DF_UNEMPLOY_RATE
+#> 192:       DF_TREASURY
+#> 193:       DF_TREASVAR
+#> 194:         DF_UCIDEV
+#> 195:   DF_UNEMPLOYMENT
+#> 196:  DF_UNEMPLOY_RATE
 #>                                                                                          name
 #>                                                                                        <char>
 #>   1:                               Quarterly survey on the assessment of financing conditions
@@ -99,11 +99,11 @@ nbb_metadata("dataflow")
 #>   4:                                                       Outstanding amount of linear bonds
 #>   5:                                                                              Ports study
 #>  ---                                                                                         
-#> 191:                                                                                 Treasury
-#> 192:              Nominal variation of the net debt and net financial balance of the Treasury
-#> 193:                                                                     Developments of UCIs
-#> 194:                                         Number of unemployed job-seekers - unemployement
-#> 195:                                                             Harmonised unemployment rate
+#> 192:                                                                                 Treasury
+#> 193:              Nominal variation of the net debt and net financial balance of the Treasury
+#> 194:                                                                     Developments of UCIs
+#> 195:                                         Number of unemployed job-seekers - unemployement
+#> 196:                                                             Harmonised unemployment rate
 nbb_metadata("datastructure", "DSD_EXR")
 #>         id    name
 #>     <char>  <char>

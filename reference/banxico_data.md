@@ -29,14 +29,14 @@ banxico_data(
 
 - start_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   Start date of the data (e.g., `"2024-01-01"`). Must be paired with
   `end_date`. If both are `NULL`, the full history is returned. Default
   `NULL`.
 
 - end_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   End date of the data, in the same format as start_date. Must be paired
   with `start_date`. If both are `NULL`, the full history is returned.
   Default `NULL`.

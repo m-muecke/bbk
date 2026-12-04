@@ -17,22 +17,22 @@ boc_fx_rates(start_date = NULL, end_date = NULL, limit = NULL, skip = NULL)
 
 - start_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   Start date of the data. Default `NULL`.
 
 - end_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   End date of the data. Default `NULL`.
 
 - limit:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   Maximum number of records to return. Default `NULL` (all records).
 
 - skip:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   Number of records to skip. Default `NULL` (do not skip any records).
 
 ## Value
@@ -67,43 +67,43 @@ should occur after 7 pm ET to ensure retrieval of the latest updates.
 boc_fx_rates()
 #>      exchange_rate_id     rate exchange_rate_effective_timestamp
 #>                 <int>    <num>                            <POSc>
-#>   1:          5855223 1.000000                        2026-11-10
-#>   2:          5855224 0.028100                        2026-11-10
-#>   3:          5855225 1.484300                        2026-11-10
-#>   4:          5855226 0.000078                        2026-11-10
-#>   5:          5855227 0.000000                        2026-11-10
+#>   1:          5859297 0.028000                        2026-12-05
+#>   2:          5859298 0.144600                        2026-12-05
+#>   3:          5859299 0.253300                        2026-12-05
+#>   4:          5859300 0.000000                        2026-12-05
+#>   5:          5859301 0.000077                        2026-12-05
 #>  ---                                                            
-#> 148:          5855370 0.005910                        2026-11-10
-#> 149:          5855371 0.034120                        2026-11-10
-#> 150:          5855372 0.780520                        2026-11-10
-#> 151:          5855373 0.030240                        2026-11-10
-#> 152:          5855374 0.012240                        2026-11-10
+#> 151:          5859447 0.012500                        2026-12-05
+#> 152:          5859448 0.390970                        2026-12-05
+#> 153:          5859449 0.034270                        2026-12-05
+#> 154:          5859450 0.000120                        2026-12-05
+#> 155:          5859451 0.006020                        2026-12-05
 #>      exchange_rate_expiry_timestamp exchange_rate_source from_currency
 #>                              <POSc>               <char>        <char>
-#>   1:            2026-11-10 23:59:59                 CBSA           CAD
-#>   2:            2026-11-10 23:59:59                  BoC           TRY
-#>   3:            2026-11-10 23:59:59                 CBSA           LVL
-#>   4:            2026-11-10 23:59:59                  BoC           IDR
-#>   5:            2026-11-10 23:59:59                 CBSA           SYP
+#>   1:            2026-12-05 23:59:59                  BoC           TRY
+#>   2:            2026-12-05 23:59:59                  BoC           NOK
+#>   3:            2026-12-05 23:59:59                  BoC           BRL
+#>   4:            2026-12-05 23:59:59                 CBSA           SYP
+#>   5:            2026-12-05 23:59:59                  BoC           IDR
 #>  ---                                                                  
-#> 148:            2026-11-10 23:59:59                 CBSA           YER
-#> 149:            2026-11-10 23:59:59                 CBSA           UYU
-#> 150:            2026-11-10 23:59:59                 CBSA           XCG
-#> 151:            2026-11-10 23:59:59                 CBSA           UAH
-#> 152:            2026-11-10 23:59:59                 CBSA           VUV
+#> 151:            2026-12-05 23:59:59                 CBSA           VUV
+#> 152:            2026-12-05 23:59:59                 CBSA           TMT
+#> 153:            2026-12-05 23:59:59                 CBSA           UYU
+#> 154:            2026-12-05 23:59:59                 CBSA           UZS
+#> 155:            2026-12-05 23:59:59                 CBSA           YER
 #>      from_currency_csn to_currency to_currency_csn
 #>                  <int>      <char>           <int>
-#>   1:                36         CAD              36
-#>   2:               199         CAD              36
-#>   3:               120         CAD              36
-#>   4:                92         CAD              36
-#>   5:               188         CAD              36
+#>   1:               199         CAD              36
+#>   2:               148         CAD              36
+#>   3:                30         CAD              36
+#>   4:               188         CAD              36
+#>   5:                92         CAD              36
 #>  ---                                              
-#> 148:               225         CAD              36
-#> 149:               209         CAD              36
-#> 150:               252         CAD              36
-#> 151:               203         CAD              36
-#> 152:               216         CAD              36
+#> 151:               216         CAD              36
+#> 152:               195         CAD              36
+#> 153:               209         CAD              36
+#> 154:               211         CAD              36
+#> 155:               225         CAD              36
 
 # fetch historical exchange rates
 boc_fx_rates(start_date = "2021-10-22", end_date = "2021-10-23", limit = 10, skip = 2)

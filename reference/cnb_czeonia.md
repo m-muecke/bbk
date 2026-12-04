@@ -17,13 +17,13 @@ cnb_czeonia(date = NULL, year = NULL)
 
 - date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   The date to query. If `NULL`, the latest available rates are returned.
   Mutually exclusive with `year`. Default `NULL`.
 
 - year:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   A calendar year, returning rates for every working day of that year.
   Mutually exclusive with `date`. Default `NULL`.
 
@@ -79,7 +79,7 @@ Other data:
 cnb_czeonia()
 #>          date czeonia volume
 #>        <Date>   <num>  <int>
-#> 1: 2026-11-06    3.52  10691
+#> 1: 2026-12-03    3.58   9128
 
 # all rates for a given year
 cnb_czeonia(year = 2024L)

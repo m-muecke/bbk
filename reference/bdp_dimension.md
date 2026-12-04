@@ -24,7 +24,7 @@ bdp_dimension(domain_id, dimension_id = NULL, lang = "en")
 
 - dimension_id:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   Optional dimension ID. If `NULL`, all dimensions for the domain are
   returned. If specified, the categories within that dimension are
   returned.

@@ -22,7 +22,7 @@ srb_calendar(start_date, end_date = NULL)
 
 - end_date:
 
-  (`NULL` \| `Date(1)` \| `character(1)`)  
+  (`Date(1)` \| `character(1)` \| `NULL`)  
   End date of the range. If `NULL`, data up to the latest available date
   is returned. Default `NULL`.
 

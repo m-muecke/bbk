@@ -28,25 +28,25 @@ nbp_fx_rates(
 
 - code:
 
-  (`NULL` \| `character(1)`)  
+  (`character(1)` \| `NULL`)  
   ISO 4217 currency code (e.g. `"usd"`, `"eur"`). If `NULL`, returns all
   currencies.
 
 - start_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   Start date of the data. If `end_date` is omitted, only `start_date` is
   returned. The API limits the range to 367 days.
 
 - end_date:
 
-  (`NULL` \| `character(1)` \| `Date(1)`)  
+  (`character(1)` \| `Date(1)` \| `NULL`)  
   End date of the data. Requires `start_date`. If `NULL`, defaults to
   `start_date`.
 
 - last_n:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   Return only the last `n` quotations.
 
 ## Value
@@ -97,8 +97,8 @@ Other data:
 ``` r
 # \donttest{
 nbp_fx_rates("a", "eur")
-#>          date   code currency    mid
-#>        <Date> <char>   <char>  <num>
-#> 1: 2026-11-09    EUR     euro 4.3873
+#>          date   code currency   mid
+#>        <Date> <char>   <char> <num>
+#> 1: 2026-12-04    EUR     euro 4.449
 # }
 ```

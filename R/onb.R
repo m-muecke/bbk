@@ -128,7 +128,8 @@ parse_onb_metadata = function(xml) {
   x = setNames(as.list(xml2::xml_text(meta)), xml2::xml_name(meta))
   dt = setDT(x)
   dt[, names(.SD) := map(.SD, trimws), .SDcols = is.character]
-  dt[, names(.SD) := map(.SD, \(x) replace(x, x == "-", NA_character_)), .SDcols = is.character][]
+  dt[, names(.SD) := map(.SD, \(x) replace(x, x == "-", NA_character_)), .SDcols = is.character]
+  dt[]
 }
 
 #' Fetch Österreichische Nationalbank (OeNB) data frequency
@@ -251,7 +252,8 @@ parse_onb_dimension = function(xml) {
     map(\(x) setDT(as.list(x))) |>
     rbindlist(fill = TRUE)
   nr = NULL
-  dt[, let(nr = as.integer(nr))][]
+  dt[, let(nr = as.integer(nr))]
+  dt[]
 }
 
 onb = function(resource, ...) {

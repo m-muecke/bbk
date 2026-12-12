@@ -145,7 +145,8 @@ bbk_metadata = function(type, id = NULL, lang = "en") {
   meta = sdmx_metadata_type(type, ns_prefix = "structure")
   dt = fetch_bbk_metadata(meta$resource, meta$xpath, id, lang)
   name = NULL
-  dt[!nzchar(name), let(name = NA_character_)][]
+  dt[!nzchar(name), let(name = NA_character_)]
+  dt[]
 }
 
 #' Fetch Deutsche Bundesbank (BBk) dimensions

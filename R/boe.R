@@ -74,7 +74,7 @@ parse_boe_data = function(xml) {
         description = desc,
         freq = freq_name
       ))
-      dt[, (names(attrs)) := attrs]
+      dt[, names(attrs) := attrs]
     }) |>
     rbindlist(fill = TRUE)
 }

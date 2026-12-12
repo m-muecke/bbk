@@ -71,7 +71,7 @@ bdp_data = function(
     obs_last_n = last_n,
     obs_published_since = updated_after
   ) |>
-    req_perform_iterative(next_req = bdp_next_req, max_reqs = Inf, progress = bbk_progress()) |>
+    bdp_pages() |>
     resps_data(\(resp) list(resp_body_json(resp)))
   rbindlist(map(jsons, parse_bdp_data), fill = TRUE)[]
 }
@@ -250,9 +250,13 @@ bdp_dataset = function(domain_id, lang = "en") {
 
   req = bdp_request("domains", domain_id, "datasets", lang = lang)
   items = req |>
-    req_perform_iterative(next_req = bdp_next_req, max_reqs = Inf, progress = bbk_progress()) |>
+    bdp_pages() |>
     resps_data(\(resp) resp_body_json(resp)$link$item)
   parse_bdp_dataset(items)
+}
+
+bdp_pages = function(req) {
+  req_perform_iterative(req, next_req = bdp_next_req, max_reqs = Inf, progress = bbk_progress())
 }
 
 bdp_next_req = function(resp, req) {
@@ -296,7 +300,7 @@ bdp_dimension = function(domain_id, dimension_id = NULL, lang = "en") {
   if (is.null(dimension_id)) {
     req = bdp_request("domains", domain_id, "dimensions", lang = lang)
     items = req |>
-      req_perform_iterative(next_req = bdp_next_req, max_reqs = Inf, progress = bbk_progress()) |>
+      bdp_pages() |>
       resps_data(\(resp) resp_body_json(resp)$link$item)
     parse_bdp_dimension(items)
   } else {
@@ -360,24 +364,8 @@ parse_bdp_domain = function(json) {
   )
 }
 
-bdp = function(
-  ...,
-  lang = "en",
-  series_ids = NULL,
-  obs_since = NULL,
-  obs_to = NULL,
-  obs_last_n = NULL,
-  obs_published_since = NULL
-) {
-  bdp_request(
-    ...,
-    lang = lang,
-    series_ids = series_ids,
-    obs_since = obs_since,
-    obs_to = obs_to,
-    obs_last_n = obs_last_n,
-    obs_published_since = obs_published_since
-  ) |>
+bdp = function(...) {
+  bdp_request(...) |>
     req_perform() |>
     resp_body_json()
 }

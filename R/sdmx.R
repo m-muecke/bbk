@@ -81,18 +81,16 @@ sdmx_dimension = function(xml, ns_prefix = "str") {
   data.table(
     id = xml2::xml_attr(dims, "id"),
     position = as.integer(xml2::xml_attr(dims, "position")),
-    codelist = map_chr(dims, \(x) x |> xml2::xml_find_first(codelist_xpath) |> xml2::xml_attr("id"))
+    codelist = dims |> xml2::xml_find_first(codelist_xpath) |> xml2::xml_attr("id")
   )
 }
 
 sdmx_metadata = function(entries, lang = "en", ns_prefix = "com") {
   xpath = sprintf("./%s:Name[@xml:lang='%s']", ns_prefix, lang)
-  rbindlist(map(entries, function(node) {
-    data.table(
-      id = xml2::xml_attr(node, "id"),
-      name = node |> xml2::xml_find_first(xpath) |> xml2::xml_text()
-    )
-  }))
+  data.table(
+    id = xml2::xml_attr(entries, "id"),
+    name = entries |> xml2::xml_find_first(xpath) |> xml2::xml_text()
+  )
 }
 
 parse_sdmx_data = function(xml) {

@@ -142,14 +142,8 @@ bbk_series = function(key) {
 #' }
 bbk_metadata = function(type, id = NULL, lang = "en") {
   assert_choice(type, c("datastructure", "dataflow", "codelist", "concept"))
-  args = switch(
-    type,
-    datastructure = list("datastructure/BBK", "//structure:DataStructure"),
-    dataflow = list("dataflow/BBK", "//structure:Dataflow"),
-    codelist = list("codelist/BBK", "//structure:Codelist"),
-    concept = list("conceptscheme/BBK", "//structure:ConceptScheme")
-  )
-  dt = do.call(fetch_bbk_metadata, c(args, list(id, lang)))
+  meta = sdmx_metadata_type(type, ns_prefix = "structure")
+  dt = fetch_bbk_metadata(meta$resource, meta$xpath, id, lang)
   name = NULL
   dt[!nzchar(name), name := NA_character_][]
 }
@@ -306,10 +300,7 @@ fetch_bbk_metadata = function(resource, xpath, id = NULL, lang = "en") {
   assert_choice(lang, c("en", "de"))
   assert_string(id, min.chars = 1L, null.ok = TRUE)
 
-  resource = paste("metadata", resource, sep = "/")
-  if (!is.null(id)) {
-    resource = paste(resource, toupper(id), sep = "/")
-  }
+  resource = paste(c("metadata", resource, "BBK", toupper(id)), collapse = "/")
   xml = bbk_make_request(resource)
   entries = xml2::xml_find_all(xml, xpath)
   sdmx_metadata(entries, lang, ns_prefix = "common")

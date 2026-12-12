@@ -127,9 +127,7 @@ banxico_freq = function(x) {
     Semestral = "semi-annual",
     Anual = "annual"
   )
-  out = unname(freq[x])
-  out[is.na(out)] = x[is.na(out)]
-  out
+  fcoalesce(unname(freq[x]), x)
 }
 
 banxico_as_numeric = function(x) {

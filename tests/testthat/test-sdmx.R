@@ -113,7 +113,7 @@ test_that("sdmx_metadata ignores names of nested codes", {
       <str:Code id="B"><com:Name xml:lang="en">Beta</com:Name></str:Code>
     </str:Codelist>'
   )
-  actual = sdmx_metadata(list(xml))
+  actual = sdmx_metadata(xml)
   expect_identical(actual, data.table(id = "CL_TEST", name = "Test codelist"))
 })
 

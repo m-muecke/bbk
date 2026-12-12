@@ -159,16 +159,8 @@ parse_bdf_data = function(dt) {
   if ("observations_attributes_and_values" %in% cols) {
     observations_attributes_and_values = NULL # nolint
     dt[,
-      observations_attributes_and_values := gsub(
-        '""',
-        '"',
-        observations_attributes_and_values,
-        fixed = TRUE
-      )
-    ]
-    dt[,
       observations_attributes_and_values := map(
-        observations_attributes_and_values,
+        gsub('""', '"', observations_attributes_and_values, fixed = TRUE),
         jsonlite::fromJSON
       )
     ]

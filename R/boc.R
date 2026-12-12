@@ -102,8 +102,7 @@ boc_details_group = function(name) {
   series[, "name" := names(grp$groupSeries)]
   setnames(series, \(x) paste("series", x, sep = "_"))
   series[, names(meta) := meta]
-  cols = names(series)
-  setcolorder(series, cols[startsWith(cols, "group_")])
+  setcolorder(series, names(meta))
   series[]
 }
 

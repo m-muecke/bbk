@@ -87,11 +87,7 @@ boi_metadata = function(type, id = NULL, lang = "en") {
   assert_choice(lang, c("en", "he"))
 
   meta = sdmx_metadata_type(type)
-  resource = if (is.null(id)) {
-    paste(meta$resource, "BOI.STATISTICS", sep = "/")
-  } else {
-    paste(meta$resource, "BOI.STATISTICS", toupper(id), sep = "/")
-  }
+  resource = paste(c(meta$resource, "BOI.STATISTICS", toupper(id)), collapse = "/")
   xml = boi(resource)
   entries = xml2::xml_find_all(xml, meta$xpath)
   sdmx_metadata(entries, lang)

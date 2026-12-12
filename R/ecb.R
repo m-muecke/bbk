@@ -191,13 +191,9 @@ parse_ecb_data = function(xml) {
 
 parse_ecb_metadata = function(entries) {
   agency = NULL
-  dt = entries |>
-    map(function(node) {
-      dt = sdmx_metadata(list(node))
-      dt[, agency := xml2::xml_attr(node, "agencyID")]
-    }) |>
-    rbindlist() |>
-    setcolorder(c("agency", "id", "name"))
+  dt = sdmx_metadata(entries)
+  dt[, agency := xml2::xml_attr(entries, "agencyID")]
+  setcolorder(dt, c("agency", "id", "name"))
   dt[]
 }
 

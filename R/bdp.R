@@ -220,18 +220,15 @@ bdp_series = function(series_ids, lang = "en") {
 }
 
 parse_bdp_series = function(json) {
-  dt = data.table(
+  data.table(
     id = map_int(json, "id"),
     label = map_chr(json, "label"),
     short_label = map_chr(json, "short_label"),
     description = map_chr(json, "description"),
     dataset_id = map_chr(json, "dataset_id"),
     domain_id = map_int(json, \(x) x$domain_ids[[1L]]),
-    obs_updated_at = map_chr(json, "obs_updated_at")
+    obs_updated_at = parse_timestamp(map_chr(json, "obs_updated_at"))
   )
-  obs_updated_at = NULL
-  dt[, obs_updated_at := parse_timestamp(obs_updated_at)]
-  dt[]
 }
 
 #' Fetch Banco de Portugal (BdP) datasets

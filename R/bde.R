@@ -89,7 +89,7 @@ parse_bde_data = function(json) {
     rbindlist(fill = TRUE) |>
     setnames(old_cols, new_cols)
 
-  date = value = NULL
+  value = NULL
   dt[, let(date = unlist(date, use.names = FALSE), value = unlist(value, use.names = FALSE))]
   dt[, names(.SD) := map(.SD, parse_timestamp), .SDcols = patterns("date")]
   setcolorder(dt, col_order, skip_absent = TRUE)
@@ -138,7 +138,6 @@ parse_bde_latest = function(json) {
   )
   new_cols = c("key", "title", "freq", "decimals", "symbol", "trend", "date", "value")
   dt = setnames(rbindlist(json), old_cols, new_cols)
-  date = NULL
   dt[, date := parse_timestamp(date)]
   setcolorder(dt, col_order, skip_absent = TRUE)
   dt[]

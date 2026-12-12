@@ -140,7 +140,7 @@ banxico_as_numeric = function(x) {
 banxico = function(resource, ..., api_key = banxico_key()) {
   base_request("https://www.banxico.org.mx/SieAPIRest/service/v1") |>
     req_url_path_append(resource) |>
-    req_headers(`Bmx-Token` = api_key, Accept = "application/json") |>
+    req_headers(`Bmx-Token` = api_key, Accept = "application/json", .redact = "Bmx-Token") |>
     req_url_query(...) |>
     req_error(body = banxico_error_body) |>
     req_perform() |>

@@ -174,7 +174,7 @@ parse_srb_calendar = function(json) {
   }
   dt = setnames(rbindlist(json), convert_camel_case)
   calendar_date = NULL
-  dt[, calendar_date := as.Date(calendar_date)]
+  dt[, let(calendar_date = as.Date(calendar_date))]
   dt[]
 }
 
@@ -257,9 +257,9 @@ parse_srb_swestr = function(json, series) {
   if (series == "SWESTR") {
     dt[, names(.SD) := map(.SD, as.numeric), .SDcols = patterns("^pctl")]
     dt[, names(.SD) := map(.SD, as.integer), .SDcols = patterns("^(volume|number_of)")]
-    dt[, alternative_calculation_reason := as.character(alternative_calculation_reason)]
+    dt[, let(alternative_calculation_reason = as.character(alternative_calculation_reason))]
   } else if (series != "SWESTRINDEX") {
-    dt[, start_date := as.Date(start_date)]
+    dt[, let(start_date = as.Date(start_date))]
   }
   setcolorder(dt, names(srb_swestr_empty(series)))
   dt[]

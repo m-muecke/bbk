@@ -145,7 +145,7 @@ bbk_metadata = function(type, id = NULL, lang = "en") {
   meta = sdmx_metadata_type(type, ns_prefix = "structure")
   dt = fetch_bbk_metadata(meta$resource, meta$xpath, id, lang)
   name = NULL
-  dt[!nzchar(name), name := NA_character_][]
+  dt[!nzchar(name), let(name = NA_character_)][]
 }
 
 #' Fetch Deutsche Bundesbank (BBk) dimensions
@@ -193,7 +193,7 @@ parse_bbk_series = function(body, key) {
     setnames(dt, c("date", "value"))
   }
   value = NULL
-  dt[value %in% c(".", "-"), value := NA_character_]
+  dt[value %in% c(".", "-"), let(value = NA_character_)]
   dt = na.omit(dt)
 
   metadata = lines[seq_len(data_start - 1L)]
@@ -291,7 +291,7 @@ parse_bbk_data = function(xml) {
   }) |>
     rbindlist(fill = TRUE)
   decimals = NULL
-  dt[, decimals := as.integer(decimals)]
+  dt[, let(decimals = as.integer(decimals))]
   setcolorder(dt, col_order, skip_absent = TRUE)
   dt[]
 }

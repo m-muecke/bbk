@@ -251,7 +251,7 @@ parse_onb_dimension = function(xml) {
     map(\(x) setDT(as.list(x))) |>
     rbindlist(fill = TRUE)
   nr = NULL
-  dt[, nr := as.integer(nr)][]
+  dt[, let(nr = as.integer(nr))][]
 }
 
 onb = function(resource, ...) {

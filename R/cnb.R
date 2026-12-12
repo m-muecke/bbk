@@ -178,7 +178,7 @@ parse_cnb_czeonia = function(json) {
       c("date", "czeonia", "volume"),
       skip_absent = TRUE
     )
-  dt[, "date" := as.Date(date)]
+  dt[, let(date = as.Date(date))]
   dt[, intersect(c("date", "czeonia", "volume"), names(dt)), with = FALSE]
 }
 
@@ -199,7 +199,7 @@ parse_cnb_fx_rates = function(json) {
     rbindlist(fill = TRUE) |>
     setnames(convert_camel_case) |>
     setnames("valid_for", "date")
-  dt[, "date" := as.Date(date)]
+  dt[, let(date = as.Date(date))]
   cols = c("date", "currency_code", "currency", "country", "amount", "rate")
   dt[, intersect(cols, names(dt)), with = FALSE]
 }
@@ -215,7 +215,7 @@ parse_cnb_pribor = function(json) {
     rbindlist(fill = TRUE) |>
     setnames(convert_camel_case) |>
     setnames("valid_for", "date")
-  dt[, "date" := as.Date(date)]
+  dt[, let(date = as.Date(date))]
   dt[, c("date", "period", "pribor")]
 }
 
@@ -468,7 +468,7 @@ parse_cnb_data = function(dt) {
 parse_cnb_dimension = function(dt) {
   if (nrow(dt) > 0L && "dim_rank" %in% names(dt)) {
     dim_rank = NULL
-    dt[, dim_rank := as.integer(dim_rank)]
+    dt[, let(dim_rank = as.integer(dim_rank))]
   }
   dt[]
 }

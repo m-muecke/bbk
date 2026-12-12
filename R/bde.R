@@ -69,9 +69,9 @@ parse_bde_data = function(json) {
       dt = as.data.table(x[names(x) != "informacion"])
       meta = setnames(rbindlist(x$informacion), c("name", "value"))
       name = NULL
-      meta[, name := chartr(" ", "_", tolower(name))]
-      meta[, name := gsub("[()]", "", name)]
-      meta[name %chin% names(bde_translations), name := bde_translations[name]]
+      meta[, let(name = chartr(" ", "_", tolower(name)))]
+      meta[, let(name = gsub("[()]", "", name))]
+      meta[name %chin% names(bde_translations), let(name = bde_translations[name])]
       exclude = c(
         "name",
         "decimals",
@@ -138,7 +138,7 @@ parse_bde_latest = function(json) {
   )
   new_cols = c("key", "title", "freq", "decimals", "symbol", "trend", "date", "value")
   dt = setnames(rbindlist(json), old_cols, new_cols)
-  dt[, date := parse_timestamp(date)]
+  dt[, let(date = parse_timestamp(date))]
   setcolorder(dt, col_order, skip_absent = TRUE)
   dt[]
 }

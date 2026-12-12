@@ -49,9 +49,9 @@ parse_snb_data = function(json) {
   }))
 
   duration = scale = NULL
-  dt[!nzchar(scale), scale := NA_character_]
+  dt[!nzchar(scale), let(scale = NA_character_)]
   setnames(dt, "frequency", "duration")
-  dt[, duration := substring(duration, 1L, 3L)]
+  dt[, let(duration = substring(duration, 1L, 3L))]
   freq = sdmx_freq(dt[1L, duration])
   dt[, let(date = parse_date(date, freq), freq = freq)]
   setcolorder(dt, col_order, skip_absent = TRUE)

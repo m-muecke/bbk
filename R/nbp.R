@@ -99,7 +99,7 @@ parse_nbp_tables = function(json) {
   tables = if (is.null(first$table)) list(json) else json # nolint
   rbindlist(map(tables, function(tbl) {
     dt = rbindlist(tbl$rates)
-    dt[, "date" := as.Date(tbl$effectiveDate)]
+    dt[, let(date = as.Date(tbl$effectiveDate))]
   }))
 }
 

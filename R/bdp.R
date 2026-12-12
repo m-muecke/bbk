@@ -103,7 +103,7 @@ parse_bdp_data = function(json) {
     freq = bdp_freq(dates)
   ))
   if (!is.null(json$status)) {
-    dt[, "status" := bdp_cell_values(json$status, cells, "character")]
+    dt[, let(status = bdp_cell_values(json$status, cells, "character"))]
   }
   # sparse responses omit the cells of series without an observation on a date
   if (!is.null(names(json$value))) {

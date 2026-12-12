@@ -36,7 +36,7 @@ ecb_fx_rates = function(x = "latest") {
   curl::curl_download(url, tf)
   dt = fread(file = tf, sep = ",", na.strings = c("NA", "N/A"))
   Date = NULL
-  dt[, Date := parse_ecb_fx_date(Date)]
+  dt[, let(Date = parse_ecb_fx_date(Date))]
   dt[, names(.SD) := map(.SD, as.numeric), .SDcols = !"Date"]
   dt = dt |>
     melt(
@@ -131,7 +131,7 @@ boc_fx_rates = function(start_date = NULL, end_date = NULL, limit = NULL, skip =
   dt = setnames(rbindlist(json$ForeignExchangeRates), convert_camel_case)
   dt[, names(.SD) := map(.SD, \(x) unlist(x, use.names = FALSE)), .SDcols = is.list]
   rate = NULL
-  dt[, rate := as.numeric(rate)]
+  dt[, let(rate = as.numeric(rate))]
   dt[, names(.SD) := map(.SD, parse_timestamp), .SDcols = patterns("_timestamp$")]
   dt[]
 }

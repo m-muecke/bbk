@@ -84,7 +84,7 @@ boc_catalog = function(type = "groups") {
   json = boc("lists", type)
   lst = json[[type]]
   dt = rbindlist(lst)
-  dt[, "name" := names(lst)]
+  dt[, let(name = names(lst))]
   dt[]
 }
 
@@ -99,7 +99,7 @@ boc_details_group = function(name) {
   meta = setDT(boc_scalars(grp))
   setnames(meta, \(x) paste("group", x, sep = "_"))
   series = rbindlist(grp$groupSeries)
-  series[, "name" := names(grp$groupSeries)]
+  series[, let(name = names(grp$groupSeries))]
   setnames(series, \(x) paste("series", x, sep = "_"))
   series[, names(meta) := meta]
   setcolorder(series, names(meta))
@@ -134,7 +134,7 @@ boc_series_obs = function(name, start_date, end_date) {
   json = boc("observations", name, start_date = start_date, end_date = end_date)
 
   meta = rbindlist(map(json$seriesDetail, \(x) setDT(boc_scalars(x))))
-  meta[, "name" := names(json$seriesDetail)]
+  meta[, let(name = names(json$seriesDetail))]
 
   obs = boc_obs(json$observations)
   obs = meta[obs, on = "name"]
@@ -148,7 +148,7 @@ boc_group_obs = function(name = "FX_RATES_DAILY", start_date = NULL, end_date = 
   grp = setDT(boc_scalars(map(json$groupDetail, \(x) x %||% NA_character_)))
   setnames(grp, \(x) paste("group", x, sep = "_"))
   meta = rbindlist(map(json$seriesDetail, \(x) setDT(boc_scalars(x))))
-  meta[, "name" := names(json$seriesDetail)]
+  meta[, let(name = names(json$seriesDetail))]
   setnames(meta, \(x) paste("series", x, sep = "_"))
 
   obs = boc_obs(json$observations)

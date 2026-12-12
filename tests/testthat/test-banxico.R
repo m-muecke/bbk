@@ -53,9 +53,10 @@ test_that("parse_banxico_metadata works", {
 })
 
 test_that("parse_banxico_metadata handles empty response", {
+  json = jsonlite::fromJSON(test_path("fixtures", "banxico-metadata.json"), simplifyVector = FALSE)
   actual = parse_banxico_metadata(list(bmx = list(series = list())))
   expect_data_table(actual, nrows = 0L)
-  expect_names(names(actual), permutation.of = c("id", "title", "freq", "unit", "start", "end"))
+  expect_identical(lapply(actual, class), lapply(parse_banxico_metadata(json), class))
 })
 
 test_that("banxico_freq maps known and unknown codes", {

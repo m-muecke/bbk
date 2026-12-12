@@ -96,16 +96,6 @@ banxico_metadata = function(series, api_key = banxico_key()) {
 
 parse_banxico_metadata = function(json) {
   series = json$bmx$series
-  if (length(series) == 0L) {
-    return(data.table(
-      id = character(),
-      title = character(),
-      freq = character(),
-      unit = character(),
-      start = as.Date(character()),
-      end = as.Date(character())
-    ))
-  }
   data.table(
     id = map_chr(series, "idSerie"),
     title = trimws(gsub("\\s+", " ", map_chr(series, "titulo"))),

@@ -176,21 +176,6 @@ bcb_expectations = function(type = "annual", indicator = NULL, start_date = NULL
 
 parse_bcb_expectations = function(json) {
   value = json$value
-  if (length(value) == 0L) {
-    return(data.table(
-      date = as.Date(character()),
-      indicator = character(),
-      detail = character(),
-      reference = character(),
-      mean = numeric(),
-      median = numeric(),
-      sd = numeric(),
-      min = numeric(),
-      max = numeric(),
-      respondents = integer(),
-      base = integer()
-    ))
-  }
   data.table(
     date = as.Date(map_chr(value, "Data")),
     indicator = map_chr(value, "Indicador"),
@@ -257,19 +242,6 @@ bcb_top5 = function(type = "annual", indicator = NULL, start_date = NULL, end_da
 
 parse_bcb_top5 = function(json) {
   value = json$value
-  if (length(value) == 0L) {
-    return(data.table(
-      date = as.Date(character()),
-      indicator = character(),
-      type_calc = character(),
-      reference = character(),
-      mean = numeric(),
-      median = numeric(),
-      sd = numeric(),
-      min = numeric(),
-      max = numeric()
-    ))
-  }
   # the Selic Top-5 resource uses lower-case field names and `reuniao` for the reference
   data.table(
     date = as.Date(map_chr(value, "Data")),
@@ -326,20 +298,6 @@ bcb_inflation = function(horizon = "12m", indicator = NULL, start_date = NULL, e
 
 parse_bcb_inflation = function(json) {
   value = json$value
-  if (length(value) == 0L) {
-    return(data.table(
-      date = as.Date(character()),
-      indicator = character(),
-      smoothed = logical(),
-      mean = numeric(),
-      median = numeric(),
-      sd = numeric(),
-      min = numeric(),
-      max = numeric(),
-      respondents = integer(),
-      base = integer()
-    ))
-  }
   data.table(
     date = as.Date(map_chr(value, "Data")),
     indicator = map_chr(value, "Indicador"),
@@ -395,19 +353,6 @@ bcb_selic = function(start_date = NULL, end_date = NULL) {
 
 parse_bcb_selic = function(json) {
   value = json$value
-  if (length(value) == 0L) {
-    return(data.table(
-      date = as.Date(character()),
-      meeting = character(),
-      mean = numeric(),
-      median = numeric(),
-      sd = numeric(),
-      min = numeric(),
-      max = numeric(),
-      respondents = integer(),
-      base = integer()
-    ))
-  }
   data.table(
     date = as.Date(map_chr(value, "Data")),
     meeting = map_chr(value, \(x) x$Reuniao %||% NA_character_),
@@ -428,14 +373,6 @@ bcb_odata_filter = function(...) {
 
 parse_bcb_fx_rates = function(json, currency) {
   value = json$value
-  if (length(value) == 0L) {
-    return(data.table(
-      date = as.Date(character()),
-      currency = character(),
-      bid = numeric(),
-      ask = numeric()
-    ))
-  }
   data.table(
     date = as.Date(map_chr(value, "dataHoraCotacao")),
     currency = currency,

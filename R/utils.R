@@ -34,9 +34,9 @@ parse_timestamp = function(x) {
   as.POSIXct(x, format = "%Y-%m-%dT%H:%M:%OSZ", tz = "UTC")
 }
 
-parse_period = function(date, months) {
+parse_period = function(date, months, start = 1L) {
   n = as.integer(sub("^\\d{4}\\D*", "", date))
-  month = (n - 1L) * months + 1L
+  month = (n - 1L) * months + start
   as.Date(sprintf("%s-%02d-01", substr(date, 1L, 4L), month), format = "%Y-%m-%d")
 }
 

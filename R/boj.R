@@ -156,29 +156,11 @@ parse_boj_date = function(dates, freq) {
     `weekly(sunday)` = {
       as.Date(as.character(dates), format = "%Y%m%d")
     },
-    monthly = as.Date(paste0(dates, "01"), format = "%Y%m%d"),
-    quarterly = {
-      dates_chr = as.character(dates)
-      year = substr(dates_chr, 1L, 4L)
-      quarter = as.integer(substr(dates_chr, 5L, 6L))
-      month = sprintf("%02d", (quarter - 1L) * 3L + 1L)
-      as.Date(paste0(year, month, "01"), format = "%Y%m%d")
-    },
-    semiannual = {
-      dates_chr = as.character(dates)
-      year = substr(dates_chr, 1L, 4L)
-      half = as.integer(substr(dates_chr, 5L, 6L))
-      month = sprintf("%02d", (half - 1L) * 6L + 1L)
-      as.Date(paste0(year, month, "01"), format = "%Y%m%d")
-    },
+    monthly = parse_period(dates, 1L),
+    quarterly = parse_period(dates, 3L),
+    semiannual = parse_period(dates, 6L),
     # the fiscal half-year starts in April: 01 = April-September, 02 = October-March
-    `semiannual(sep)` = {
-      dates_chr = as.character(dates)
-      year = substr(dates_chr, 1L, 4L)
-      half = as.integer(substr(dates_chr, 5L, 6L))
-      month = sprintf("%02d", (half - 1L) * 6L + 4L)
-      as.Date(paste0(year, month, "01"), format = "%Y%m%d")
-    },
+    `semiannual(sep)` = parse_period(dates, 6L, start = 4L),
     annual = as.Date(sprintf("%s-01-01", dates), format = "%Y-%m-%d"),
     # the fiscal year starts in April
     `annual(mar)` = as.Date(sprintf("%s-04-01", dates), format = "%Y-%m-%d"),

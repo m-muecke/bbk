@@ -178,6 +178,129 @@ parse_srb_calendar = function(json) {
   dt[]
 }
 
+#' Fetch Sveriges Riksbank (SRb) SWESTR rates
+#'
+#' Retrieve the Swedish krona Short Term Rate (SWESTR), its compounded averages, or its index from
+#' the Sveriges Riksbank SWESTR API.
+#'
+#' @param series (`character(1)`)\cr
+#'   The series to query. One of `"SWESTR"` for the rate, `"SWESTRAVG1W"`, `"SWESTRAVG1M"`,
+#'   `"SWESTRAVG2M"`, `"SWESTRAVG3M"`, or `"SWESTRAVG6M"` for a compounded average, or
+#'   `"SWESTRINDEX"` for the index. Default `"SWESTR"`.
+#' @inheritParams srb_data
+#' @returns A [data.table::data.table()] with the requested data. The `value` column holds the rate
+#'   or average in percent, or the index value. `"SWESTR"` also returns the trimmed `pctl12_5` and
+#'   `pctl87_5` percentiles, the `volume` in millions of Swedish kronor, and the number of
+#'   transactions and reporting agents, which are `NA` on days when the Riksbank used an
+#'   alternative calculation. The compounded averages also return the `start_date` of the
+#'   averaging period.
+#' @source <https://developer.api.riksbank.se/>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' # fetch the SWESTR rate
+#' srb_swestr(start_date = "2024-01-01", end_date = "2024-01-31")
+#'
+#' # fetch the 3-month compounded average
+#' srb_swestr("SWESTRAVG3M", start_date = "2024-01-01", end_date = "2024-01-31")
+#'
+#' # fetch the index
+#' srb_swestr("SWESTRINDEX", start_date = "2024-01-01", end_date = "2024-01-31")
+#' }
+srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL) {
+  assert_choice(series, srb_swestr_series)
+  start_date = assert_dateish(start_date, null.ok = TRUE)
+  end_date = assert_dateish(end_date, null.ok = TRUE)
+
+  start_date = start_date %||% as.Date("1900-01-01")
+  path = switch(
+    series,
+    SWESTR = "all/SWESTR",
+    SWESTRINDEX = "index/SWESTRINDEX",
+    file.path("avg", series)
+  )
+  json = srb_swestr_request(
+    path,
+    fromDate = format(start_date),
+    toDate = end_date %&&% format(end_date)
+  )
+  parse_srb_swestr(json, series)
+}
+
+srb_swestr_series = c(
+  "SWESTR",
+  "SWESTRAVG1W",
+  "SWESTRAVG1M",
+  "SWESTRAVG2M",
+  "SWESTRAVG3M",
+  "SWESTRAVG6M",
+  "SWESTRINDEX"
+)
+
+parse_srb_swestr = function(json, series) {
+  if (length(json) == 0L) {
+    return(srb_swestr_empty(series))
+  }
+  value = publication_time = alternative_calculation_reason = start_date = NULL
+  dt = json |>
+    map(\(x) setDT(map(x, \(v) v %||% NA))) |>
+    rbindlist() |>
+    setnames(convert_camel_case) |>
+    setnames("rate", "value", skip_absent = TRUE)
+  dt[, let(
+    date = as.Date(date),
+    key = series,
+    value = as.numeric(value),
+    publication_time = parse_timestamp(publication_time)
+  )]
+  if (series == "SWESTR") {
+    dt[, names(.SD) := map(.SD, as.numeric), .SDcols = patterns("^pctl")]
+    dt[, names(.SD) := map(.SD, as.integer), .SDcols = patterns("^(volume|number_of)")]
+    dt[, alternative_calculation_reason := as.character(alternative_calculation_reason)]
+  } else if (series != "SWESTRINDEX") {
+    dt[, start_date := as.Date(start_date)]
+  }
+  setcolorder(dt, names(srb_swestr_empty(series)))
+  dt[]
+}
+
+srb_swestr_empty = function(series) {
+  dt = as.data.table(list(date = as.Date(character()), key = character(), value = numeric()))
+  if (series == "SWESTR") {
+    dt[, let(
+      pctl12_5 = numeric(),
+      pctl87_5 = numeric(),
+      volume = integer(),
+      number_of_transactions = integer(),
+      number_of_agents = integer(),
+      alternative_calculation = logical(),
+      alternative_calculation_reason = character()
+    )]
+  } else if (series != "SWESTRINDEX") {
+    dt[, let(start_date = as.Date(character()))]
+  }
+  dt[, let(publication_time = parse_timestamp(character()), republication = logical())]
+  dt[]
+}
+
+srb_swestr_request = function(path, ...) {
+  resp = base_request("https://api.riksbank.se/swestr/v1") |>
+    req_url_path_append(path) |>
+    req_url_query(...) |>
+    req_error(is_error = srb_swestr_is_error, body = srb_error_body) |>
+    req_perform()
+  if (!resp_has_body(resp)) {
+    return(list())
+  }
+  resp_body_json(resp)
+}
+
+srb_swestr_is_error = function(resp) {
+  status = resp_status(resp)
+  status >= 400L && !(status == 404L && !resp_has_body(resp))
+}
+
 srb = function(...) {
   resp = base_request("https://api.riksbank.se/swea/v1") |>
     req_url_path_append(...) |>

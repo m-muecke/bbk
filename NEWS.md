@@ -1,5 +1,7 @@
 # bbk (development version)
 
+* `srb_swestr()` returns the Swedish krona Short Term Rate (SWESTR), its compounded averages, and its index from the Sveriges Riksbank SWESTR API.
+
 # bbk 0.14.0
 
 * Date arguments such as `start_date` and `end_date` now reject impossible dates like `"2024-02-30"` with an informative error that names the argument, instead of failing inside `as.Date()`.

@@ -124,6 +124,7 @@ reference:
     contents:
       - srb_data
       - srb_series
+      - srb_swestr
       - srb_cross_rates
       - srb_calendar
 

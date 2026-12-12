@@ -75,6 +75,7 @@ export(srb_calendar)
 export(srb_cross_rates)
 export(srb_data)
 export(srb_series)
+export(srb_swestr)
 import(checkmate)
 import(data.table)
 importFrom(httr2,

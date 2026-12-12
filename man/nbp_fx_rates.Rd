@@ -80,6 +80,7 @@ Other data:
 \code{\link[=onb_data]{onb_data()}},
 \code{\link[=snb_data]{snb_data()}},
 \code{\link[=srb_cross_rates]{srb_cross_rates()}},
-\code{\link[=srb_data]{srb_data()}}
+\code{\link[=srb_data]{srb_data()}},
+\code{\link[=srb_swestr]{srb_swestr()}}
 }
 \concept{data}

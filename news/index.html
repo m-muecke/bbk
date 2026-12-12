@@ -44,7 +44,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="bbk-development-version">bbk (development version)<a class="anchor" aria-label="anchor" href="#bbk-development-version"></a></h2>
-</div>
+<ul><li>
+<code><a href="../reference/banxico_data.html">banxico_data()</a></code>, <code><a href="../reference/banxico_metadata.html">banxico_metadata()</a></code>, <code><a href="../reference/bdf_data.html">bdf_data()</a></code>, <code><a href="../reference/bdf_dataset.html">bdf_dataset()</a></code>, <code><a href="../reference/bdf_codelist.html">bdf_codelist()</a></code>, and <code><a href="../reference/bdf_dimension.html">bdf_dimension()</a></code> now mark the API key header as redacted, so it is no longer shown when the request is printed, for example by <code><a href="https://httr2.r-lib.org/reference/last_response.html" class="external-link">httr2::last_request()</a></code>.</li>
+<li>
+<code><a href="../reference/srb_swestr.html">srb_swestr()</a></code> returns the Swedish krona Short Term Rate (SWESTR), its compounded averages, and its index from the Sveriges Riksbank SWESTR API.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.14.0" id="bbk-0140">bbk 0.14.0<a class="anchor" aria-label="anchor" href="#bbk-0140"></a></h2><p class="text-muted">CRAN release: 2026-10-21</p>
 <ul><li>Date arguments such as <code>start_date</code> and <code>end_date</code> now reject impossible dates like <code>"2024-02-30"</code> with an informative error that names the argument, instead of failing inside <code><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date()</a></code>.</li>

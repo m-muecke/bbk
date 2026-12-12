@@ -121,7 +121,8 @@ of Czech koruna per <code>amount</code> units of the foreign currency.</p>
 <code><a href="onb_data.html">onb_data()</a></code>,
 <code><a href="snb_data.html">snb_data()</a></code>,
 <code><a href="srb_cross_rates.html">srb_cross_rates()</a></code>,
-<code><a href="srb_data.html">srb_data()</a></code></p></div>
+<code><a href="srb_data.html">srb_data()</a></code>,
+<code><a href="srb_swestr.html">srb_swestr()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -131,36 +132,36 @@ of Czech koruna per <code>amount</code> units of the foreign currency.</p>
 <span class="r-in"><span><span class="fu">cnb_fx_rates</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           date currency_code   currency        country amount   rate</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;Date&gt;        &lt;char&gt;     &lt;char&gt;         &lt;char&gt;  &lt;int&gt;  &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1: 2026-12-04           AUD     dollar      Australia      1 14.836</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2: 2026-12-04           BRL       real         Brazil      1  3.963</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3: 2026-12-04           CAD     dollar         Canada      1 15.834</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4: 2026-12-04           CNY   renminbi          China      1  3.387</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5: 2026-12-04           DKK      krone        Denmark      1  3.265</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6: 2026-12-04           EUR       euro            EMU      1 24.400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7: 2026-12-04           HKD     dollar       Hongkong      1  2.884</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8: 2026-12-04           HUF     forint        Hungary    100  6.600</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9: 2026-12-04           ISK      krona        Iceland    100 17.810</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10: 2026-12-04           XDR        SDR            IMF      1 30.199</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11: 2026-12-04           INR      rupee          India    100 24.296</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12: 2026-12-04           IDR     rupiah      Indonesia   1000  1.227</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13: 2026-12-04           ILS new shekel         Israel      1  6.875</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14: 2026-12-04           JPY        yen          Japan    100 14.026</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15: 2026-12-04           MYR    ringgit       Malaysia      1  5.394</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16: 2026-12-04           MXN       peso         Mexico      1  1.141</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17: 2026-12-04           NZD     dollar    New Zealand      1 12.128</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18: 2026-12-04           NOK      krone         Norway      1  2.270</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19: 2026-12-04           PHP       peso    Philippines    100 35.267</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20: 2026-12-04           PLN      zloty         Poland      1  5.485</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21: 2026-12-04           RON        leu        Romania      1  4.563</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22: 2026-12-04           SGD     dollar      Singapore      1 17.424</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23: 2026-12-04           ZAR       rand   South Africa      1  1.292</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24: 2026-12-04           KRW        won    South Korea    100  1.712</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25: 2026-12-04           SEK      krona         Sweden      1  2.171</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26: 2026-12-04           CHF      franc    Switzerland      1 26.454</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27: 2026-12-04           THB       baht       Thailand    100 66.323</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28: 2026-12-04           TRY       lira         Turkey    100 44.295</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29: 2026-12-04           GBP      pound United Kingdom      1 29.254</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30: 2026-12-04           USD     dollar            USA      1 22.589</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1: 2026-12-11           AUD     dollar      Australia      1 14.793</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2: 2026-12-11           BRL       real         Brazil      1  3.948</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3: 2026-12-11           CAD     dollar         Canada      1 15.779</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4: 2026-12-11           CNY   renminbi          China      1  3.390</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5: 2026-12-11           DKK      krone        Denmark      1  3.277</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6: 2026-12-11           EUR       euro            EMU      1 24.495</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7: 2026-12-11           HKD     dollar       Hongkong      1  2.891</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8: 2026-12-11           HUF     forint        Hungary    100  6.651</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9: 2026-12-11           ISK      krona        Iceland    100 17.906</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10: 2026-12-11           XDR        SDR            IMF      1 30.292</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11: 2026-12-11           INR      rupee          India    100 24.503</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12: 2026-12-11           IDR     rupiah      Indonesia   1000  1.231</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13: 2026-12-11           ILS new shekel         Israel      1  6.814</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14: 2026-12-11           JPY        yen          Japan    100 14.048</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15: 2026-12-11           MYR    ringgit       Malaysia      1  5.427</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16: 2026-12-11           MXN       peso         Mexico      1  1.138</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17: 2026-12-11           NZD     dollar    New Zealand      1 12.206</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18: 2026-12-11           NOK      krone         Norway      1  2.282</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19: 2026-12-11           PHP       peso    Philippines    100 35.364</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20: 2026-12-11           PLN      zloty         Poland      1  5.483</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21: 2026-12-11           RON        leu        Romania      1  4.578</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22: 2026-12-11           SGD     dollar      Singapore      1 17.470</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23: 2026-12-11           ZAR       rand   South Africa      1  1.296</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24: 2026-12-11           KRW        won    South Korea    100  1.709</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25: 2026-12-11           SEK      krona         Sweden      1  2.172</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26: 2026-12-11           CHF      franc    Switzerland      1 26.344</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27: 2026-12-11           THB       baht       Thailand    100 66.695</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28: 2026-12-11           TRY       lira         Turkey    100 44.226</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29: 2026-12-11           GBP      pound United Kingdom      1 29.336</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30: 2026-12-11           USD     dollar            USA      1 22.647</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           date currency_code   currency        country amount   rate</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;Date&gt;        &lt;char&gt;     &lt;char&gt;         &lt;char&gt;  &lt;int&gt;  &lt;num&gt;</span>
 <span class="r-in"><span></span></span>

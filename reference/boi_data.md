@@ -100,7 +100,8 @@ Other data:
 [`onb_data()`](https://m-muecke.github.io/bbk/reference/onb_data.md),
 [`snb_data()`](https://m-muecke.github.io/bbk/reference/snb_data.md),
 [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md),
-[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md)
+[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md),
+[`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
 
 ## Examples
 
@@ -110,11 +111,11 @@ Other data:
 boi_data("EXR", "RER_GBP_ILS", last_n = 5L)
 #>          date                            key  value   freq series_code
 #>        <Date>                         <char>  <num> <char>      <char>
-#> 1: 2026-11-30 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3290  daily RER_GBP_ILS
-#> 2: 2026-12-01 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2580  daily RER_GBP_ILS
-#> 3: 2026-12-02 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2450  daily RER_GBP_ILS
-#> 4: 2026-12-03 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2422  daily RER_GBP_ILS
-#> 5: 2026-12-04 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2617  daily RER_GBP_ILS
+#> 1: 2026-12-07 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2775  daily RER_GBP_ILS
+#> 2: 2026-12-08 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2509  daily RER_GBP_ILS
+#> 3: 2026-12-09 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2846  daily RER_GBP_ILS
+#> 4: 2026-12-10 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2773  daily RER_GBP_ILS
+#> 5: 2026-12-11 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3126  daily RER_GBP_ILS
 #>    base_currency counter_currency unit_measure data_type
 #>           <char>           <char>       <char>    <char>
 #> 1:           GBP              ILS          ILS      OF00

@@ -2,6 +2,20 @@
 
 ## bbk (development version)
 
+- [`banxico_data()`](https://m-muecke.github.io/bbk/reference/banxico_data.md),
+  [`banxico_metadata()`](https://m-muecke.github.io/bbk/reference/banxico_metadata.md),
+  [`bdf_data()`](https://m-muecke.github.io/bbk/reference/bdf_data.md),
+  [`bdf_dataset()`](https://m-muecke.github.io/bbk/reference/bdf_dataset.md),
+  [`bdf_codelist()`](https://m-muecke.github.io/bbk/reference/bdf_codelist.md),
+  and
+  [`bdf_dimension()`](https://m-muecke.github.io/bbk/reference/bdf_dimension.md)
+  now mark the API key header as redacted, so it is no longer shown when
+  the request is printed, for example by
+  [`httr2::last_request()`](https://httr2.r-lib.org/reference/last_response.html).
+- [`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
+  returns the Swedish krona Short Term Rate (SWESTR), its compounded
+  averages, and its index from the Sveriges Riksbank SWESTR API.
+
 ## bbk 0.14.0
 
 CRAN release: 2026-10-21

@@ -74,7 +74,8 @@ Other data:
 [`nob_data()`](https://m-muecke.github.io/bbk/reference/nob_data.md),
 [`onb_data()`](https://m-muecke.github.io/bbk/reference/onb_data.md),
 [`snb_data()`](https://m-muecke.github.io/bbk/reference/snb_data.md),
-[`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md)
+[`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md),
+[`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
 
 ## Examples
 
@@ -90,24 +91,24 @@ srb_data("SEKUSDPMI", start_date = "2024-01-01")
 #>   4: 2024-01-05 SEKUSDPMI 10.28752
 #>   5: 2024-01-08 SEKUSDPMI 10.24073
 #>  ---                              
-#> 731: 2026-11-30 SEKUSDPMI 10.31026
-#> 732: 2026-12-01 SEKUSDPMI 10.26497
-#> 733: 2026-12-02 SEKUSDPMI 10.34267
-#> 734: 2026-12-03 SEKUSDPMI 10.36529
-#> 735: 2026-12-04 SEKUSDPMI 10.40274
+#> 736: 2026-12-07 SEKUSDPMI 10.32121
+#> 737: 2026-12-08 SEKUSDPMI 10.35543
+#> 738: 2026-12-09 SEKUSDPMI 10.33364
+#> 739: 2026-12-10 SEKUSDPMI 10.38646
+#> 740: 2026-12-11 SEKUSDPMI 10.42375
 
 # fetch EUR/SEK exchange rate
 srb_data("SEKEURPMI", start_date = "2024-01-01")
 #> Waiting 59s for retry backoff ■                               
 #> Waiting 59s for retry backoff ■■                              
 #> Waiting 59s for retry backoff ■■■■                            
-#> Waiting 59s for retry backoff ■■■■■■                          
+#> Waiting 59s for retry backoff ■■■■■                           
 #> Waiting 59s for retry backoff ■■■■■■■                         
-#> Waiting 59s for retry backoff ■■■■■■■■■                       
+#> Waiting 59s for retry backoff ■■■■■■■■                        
 #> Waiting 59s for retry backoff ■■■■■■■■■■                      
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■                    
+#> Waiting 59s for retry backoff ■■■■■■■■■■■                     
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■                   
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■                 
+#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■                  
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■                
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■              
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■             
@@ -127,10 +128,10 @@ srb_data("SEKEURPMI", start_date = "2024-01-01")
 #>   4: 2024-01-05 SEKEURPMI 11.2350
 #>   5: 2024-01-08 SEKEURPMI 11.2095
 #>  ---                             
-#> 731: 2026-11-30 SEKEURPMI 11.2320
-#> 732: 2026-12-01 SEKEURPMI 11.1960
-#> 733: 2026-12-02 SEKEURPMI 11.2280
-#> 734: 2026-12-03 SEKEURPMI 11.2225
-#> 735: 2026-12-04 SEKEURPMI 11.2360
+#> 736: 2026-12-07 SEKEURPMI 11.2140
+#> 737: 2026-12-08 SEKEURPMI 11.2315
+#> 738: 2026-12-09 SEKEURPMI 11.2430
+#> 739: 2026-12-10 SEKEURPMI 11.2745
+#> 740: 2026-12-11 SEKEURPMI 11.2785
 # }
 ```

@@ -143,7 +143,8 @@ applied. Default <code>NULL</code>.</p></dd>
 <code><a href="onb_data.html">onb_data()</a></code>,
 <code><a href="snb_data.html">snb_data()</a></code>,
 <code><a href="srb_cross_rates.html">srb_cross_rates()</a></code>,
-<code><a href="srb_data.html">srb_data()</a></code></p></div>
+<code><a href="srb_data.html">srb_data()</a></code>,
+<code><a href="srb_swestr.html">srb_swestr()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -153,11 +154,11 @@ applied. Default <code>NULL</code>.</p></dd>
 <span class="r-in"><span><span class="fu">nbb_data</span><span class="op">(</span><span class="st">"DF_EXR"</span>, <span class="st">"D.USD"</span>, last_n <span class="op">=</span> <span class="fl">5L</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          date    key  value   freq exr_currency</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;Date&gt; &lt;char&gt;  &lt;num&gt; &lt;char&gt;       &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 2026-11-30  D.USD 1.0894  daily          USD</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 2026-12-01  D.USD 1.0907  daily          USD</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 2026-12-02  D.USD 1.0856  daily          USD</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 2026-12-03  D.USD 1.0827  daily          USD</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 2026-12-04  D.USD 1.0801  daily          USD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 2026-12-07  D.USD 1.0865  daily          USD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 2026-12-08  D.USD 1.0846  daily          USD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 2026-12-09  D.USD 1.0880  daily          USD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 2026-12-10  D.USD 1.0855  daily          USD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 2026-12-11  D.USD 1.0820  daily          USD</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># fetch multiple monthly average exchange rates</span></span></span>
 <span class="r-in"><span><span class="fu">nbb_data</span><span class="op">(</span><span class="st">"DF_EXR"</span>, <span class="st">"M.USD+GBP"</span>, start_period <span class="op">=</span> <span class="st">"2024-01"</span><span class="op">)</span></span></span>

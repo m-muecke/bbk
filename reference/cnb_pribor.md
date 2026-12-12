@@ -69,7 +69,8 @@ Other data:
 [`onb_data()`](https://m-muecke.github.io/bbk/reference/onb_data.md),
 [`snb_data()`](https://m-muecke.github.io/bbk/reference/snb_data.md),
 [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md),
-[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md)
+[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md),
+[`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
 
 ## Examples
 
@@ -79,13 +80,13 @@ Other data:
 cnb_pribor()
 #>          date      period pribor
 #>        <Date>      <char>  <num>
-#> 1: 2026-11-27     ONE_DAY   4.00
-#> 2: 2026-11-27    ONE_WEEK   4.02
-#> 3: 2026-11-27   TWO_WEEKS   4.04
-#> 4: 2026-11-27   ONE_MONTH   4.06
-#> 5: 2026-11-27 THREE_MONTH   4.11
-#> 6: 2026-11-27   SIX_MONTH   4.18
-#> 7: 2026-11-27    ONE_YEAR   4.36
+#> 1: 2026-12-04     ONE_DAY   4.00
+#> 2: 2026-12-04    ONE_WEEK   4.02
+#> 3: 2026-12-04   TWO_WEEKS   4.04
+#> 4: 2026-12-04   ONE_MONTH   4.06
+#> 5: 2026-12-04 THREE_MONTH   4.11
+#> 6: 2026-12-04   SIX_MONTH   4.18
+#> 7: 2026-12-04    ONE_YEAR   4.36
 
 # all rates for a given year
 cnb_pribor(year = 2024L)

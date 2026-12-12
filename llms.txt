@@ -308,6 +308,8 @@ yield_curve = bbk_data(
   Fetch Sveriges Riksbank (SRb) data
 - [`srb_series()`](https://m-muecke.github.io/bbk/reference/srb_series.md)
   : Fetch Sveriges Riksbank (SRb) series metadata
+- [`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
+  : Fetch Sveriges Riksbank (SRb) SWESTR rates
 - [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md)
   : Fetch Sveriges Riksbank (SRb) cross rates
 - [`srb_calendar()`](https://m-muecke.github.io/bbk/reference/srb_calendar.md)

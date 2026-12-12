@@ -90,15 +90,16 @@ Other data:
 [`onb_data()`](https://m-muecke.github.io/bbk/reference/onb_data.md),
 [`snb_data()`](https://m-muecke.github.io/bbk/reference/snb_data.md),
 [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md),
-[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md)
+[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md),
+[`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
 
 ## Examples
 
 ``` r
 # \donttest{
 nbp_fx_rates("a", "eur")
-#>          date   code currency   mid
-#>        <Date> <char>   <char> <num>
-#> 1: 2026-12-04    EUR     euro 4.449
+#>          date   code currency    mid
+#>        <Date> <char>   <char>  <num>
+#> 1: 2026-12-11    EUR     euro 4.4788
 # }
 ```

@@ -116,7 +116,8 @@ available date is returned. Default <code>NULL</code>.</p></dd>
 <code><a href="nob_data.html">nob_data()</a></code>,
 <code><a href="onb_data.html">onb_data()</a></code>,
 <code><a href="snb_data.html">snb_data()</a></code>,
-<code><a href="srb_cross_rates.html">srb_cross_rates()</a></code></p></div>
+<code><a href="srb_cross_rates.html">srb_cross_rates()</a></code>,
+<code><a href="srb_swestr.html">srb_swestr()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -132,24 +133,24 @@ available date is returned. Default <code>NULL</code>.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4: 2024-01-05 SEKUSDPMI 10.28752</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5: 2024-01-08 SEKUSDPMI 10.24073</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 731: 2026-11-30 SEKUSDPMI 10.31026</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 732: 2026-12-01 SEKUSDPMI 10.26497</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 733: 2026-12-02 SEKUSDPMI 10.34267</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 734: 2026-12-03 SEKUSDPMI 10.36529</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 735: 2026-12-04 SEKUSDPMI 10.40274</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 736: 2026-12-07 SEKUSDPMI 10.32121</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 737: 2026-12-08 SEKUSDPMI 10.35543</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 738: 2026-12-09 SEKUSDPMI 10.33364</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 739: 2026-12-10 SEKUSDPMI 10.38646</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 740: 2026-12-11 SEKUSDPMI 10.42375</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># fetch EUR/SEK exchange rate</span></span></span>
 <span class="r-in"><span><span class="fu">srb_data</span><span class="op">(</span><span class="st">"SEKEURPMI"</span>, start_date <span class="op">=</span> <span class="st">"2024-01-01"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■                               </span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■                              </span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■                            </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■                          </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■                           </span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■                         </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■                       </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■                        </span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■                      </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■                    </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■                     </span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■                   </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■                 </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■                  </span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■              </span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 59s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■             </span></span>
@@ -169,11 +170,11 @@ available date is returned. Default <code>NULL</code>.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4: 2024-01-05 SEKEURPMI 11.2350</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5: 2024-01-08 SEKEURPMI 11.2095</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 731: 2026-11-30 SEKEURPMI 11.2320</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 732: 2026-12-01 SEKEURPMI 11.1960</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 733: 2026-12-02 SEKEURPMI 11.2280</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 734: 2026-12-03 SEKEURPMI 11.2225</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 735: 2026-12-04 SEKEURPMI 11.2360</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 736: 2026-12-07 SEKEURPMI 11.2140</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 737: 2026-12-08 SEKEURPMI 11.2315</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 738: 2026-12-09 SEKEURPMI 11.2430</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 739: 2026-12-10 SEKEURPMI 11.2745</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 740: 2026-12-11 SEKEURPMI 11.2785</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

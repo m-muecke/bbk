@@ -114,9 +114,9 @@ boi_metadata("dataflow")
 #> 32:        MASAV                                                  ACH-MASAV
 #> 33:           MF                                               Mutual Funds
 #> 34:          MNF                                                   Industry
-#> 35:           NA                                          National Accounts
+#> 35:           NA                                                       <NA>
 #> 36:          PRI                                                       <NA>
-#> 37:           PS                                              Public Sector
+#> 37:           PS                                                       <NA>
 #> 38:   REAL_ES_DF                                                Real estate
 #> 39:          REV                                                       <NA>
 #> 40:       SECDWH                                            Securities TASE

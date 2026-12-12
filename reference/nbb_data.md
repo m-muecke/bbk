@@ -102,7 +102,8 @@ Other data:
 [`onb_data()`](https://m-muecke.github.io/bbk/reference/onb_data.md),
 [`snb_data()`](https://m-muecke.github.io/bbk/reference/snb_data.md),
 [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md),
-[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md)
+[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md),
+[`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
 
 ## Examples
 
@@ -112,11 +113,11 @@ Other data:
 nbb_data("DF_EXR", "D.USD", last_n = 5L)
 #>          date    key  value   freq exr_currency
 #>        <Date> <char>  <num> <char>       <char>
-#> 1: 2026-11-30  D.USD 1.0894  daily          USD
-#> 2: 2026-12-01  D.USD 1.0907  daily          USD
-#> 3: 2026-12-02  D.USD 1.0856  daily          USD
-#> 4: 2026-12-03  D.USD 1.0827  daily          USD
-#> 5: 2026-12-04  D.USD 1.0801  daily          USD
+#> 1: 2026-12-07  D.USD 1.0865  daily          USD
+#> 2: 2026-12-08  D.USD 1.0846  daily          USD
+#> 3: 2026-12-09  D.USD 1.0880  daily          USD
+#> 4: 2026-12-10  D.USD 1.0855  daily          USD
+#> 5: 2026-12-11  D.USD 1.0820  daily          USD
 
 # fetch multiple monthly average exchange rates
 nbb_data("DF_EXR", "M.USD+GBP", start_period = "2024-01")

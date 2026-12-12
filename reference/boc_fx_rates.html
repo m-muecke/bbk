@@ -103,45 +103,45 @@ latest updates.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># fetch latest exchange rates</span></span></span>
 <span class="r-in"><span><span class="fu">boc_fx_rates</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      exchange_rate_id     rate exchange_rate_effective_timestamp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                 &lt;int&gt;    &lt;num&gt;                            &lt;POSc&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1:          5859297 0.028000                        2026-12-05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2:          5859298 0.144600                        2026-12-05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3:          5859299 0.253300                        2026-12-05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4:          5859300 0.000000                        2026-12-05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5:          5859301 0.000077                        2026-12-05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 151:          5859447 0.012500                        2026-12-05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 152:          5859448 0.390970                        2026-12-05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 153:          5859449 0.034270                        2026-12-05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 154:          5859450 0.000120                        2026-12-05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 155:          5859451 0.006020                        2026-12-05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      exchange_rate_id    rate exchange_rate_effective_timestamp</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                 &lt;int&gt;   &lt;num&gt;                            &lt;POSc&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:          5860593 1.00000                        2026-12-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:          5860594 0.00000                        2026-12-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:          5860595 0.93760                        2026-12-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:          5860596 0.14420                        2026-12-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:          5860597 0.21510                        2026-12-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 151:          5860743 0.00235                        2026-12-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 152:          5860744 0.03792                        2026-12-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 153:          5860745 0.20581                        2026-12-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 154:          5860746 0.00053                        2026-12-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 155:          5860747 0.06646                        2026-12-13</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      exchange_rate_expiry_timestamp exchange_rate_source from_currency</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                              &lt;POSc&gt;               &lt;char&gt;        &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1:            2026-12-05 23:59:59                  BoC           TRY</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2:            2026-12-05 23:59:59                  BoC           NOK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3:            2026-12-05 23:59:59                  BoC           BRL</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4:            2026-12-05 23:59:59                 CBSA           SYP</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5:            2026-12-05 23:59:59                  BoC           IDR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:            2026-12-13 23:59:59                 CBSA           CAD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:            2026-12-13 23:59:59                 CBSA           SYP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:            2026-12-13 23:59:59                  BoC           AUD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:            2026-12-13 23:59:59                  BoC           NOK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:            2026-12-13 23:59:59                  BoC           CNY</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 151:            2026-12-05 23:59:59                 CBSA           VUV</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 152:            2026-12-05 23:59:59                 CBSA           TMT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 153:            2026-12-05 23:59:59                 CBSA           UYU</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 154:            2026-12-05 23:59:59                 CBSA           UZS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 155:            2026-12-05 23:59:59                 CBSA           YER</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 151:            2026-12-13 23:59:59                 CBSA           SDG</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 152:            2026-12-13 23:59:59                 CBSA           SRD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 153:            2026-12-13 23:59:59                 CBSA           TTD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 154:            2026-12-13 23:59:59                 CBSA           TZS</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 155:            2026-12-13 23:59:59                 CBSA           ZMW</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      from_currency_csn to_currency to_currency_csn</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  &lt;int&gt;      &lt;char&gt;           &lt;int&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1:               199         CAD              36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2:               148         CAD              36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3:                30         CAD              36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4:               188         CAD              36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5:                92         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:                36         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:               188         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:                12         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:               148         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:                42         CAD              36</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 151:               216         CAD              36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 152:               195         CAD              36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 153:               209         CAD              36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 154:               211         CAD              36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 155:               225         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 151:               173         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 152:               183         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 153:               200         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 154:               202         CAD              36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 155:               229         CAD              36</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># fetch historical exchange rates</span></span></span>
 <span class="r-in"><span><span class="fu">boc_fx_rates</span><span class="op">(</span>start_date <span class="op">=</span> <span class="st">"2021-10-22"</span>, end_date <span class="op">=</span> <span class="st">"2021-10-23"</span>, limit <span class="op">=</span> <span class="fl">10</span>, skip <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>

@@ -72,7 +72,8 @@ Other data:
 [`onb_data()`](https://m-muecke.github.io/bbk/reference/onb_data.md),
 [`snb_data()`](https://m-muecke.github.io/bbk/reference/snb_data.md),
 [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md),
-[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md)
+[`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md),
+[`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
 
 ## Examples
 
@@ -81,15 +82,15 @@ Other data:
 nbp_gold(last_n = 10L)
 #>           date  price
 #>         <Date>  <num>
-#>  1: 2026-11-23 465.83
-#>  2: 2026-11-24 471.74
-#>  3: 2026-11-25 475.34
-#>  4: 2026-11-26 464.88
-#>  5: 2026-11-27 469.28
-#>  6: 2026-11-30 481.35
-#>  7: 2026-12-01 481.66
-#>  8: 2026-12-02 477.97
-#>  9: 2026-12-03 475.33
-#> 10: 2026-12-04 487.55
+#>  1: 2026-11-30 481.35
+#>  2: 2026-12-01 481.66
+#>  3: 2026-12-02 477.97
+#>  4: 2026-12-03 475.33
+#>  5: 2026-12-04 487.55
+#>  6: 2026-12-07 481.91
+#>  7: 2026-12-08 496.80
+#>  8: 2026-12-09 497.01
+#>  9: 2026-12-10 498.17
+#> 10: 2026-12-11 495.35
 # }
 ```

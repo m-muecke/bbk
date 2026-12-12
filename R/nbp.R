@@ -28,20 +28,14 @@ nbp_fx_rates = function(table, code = NULL, start_date = NULL, end_date = NULL, 
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
   last_n = assert_count(last_n, positive = TRUE, null.ok = TRUE, coerce = TRUE)
-  assert_exclusive(last_n, start_date)
-  assert_exclusive(last_n, end_date)
-  if (is.null(start_date) && !is.null(end_date)) {
-    stop("`end_date` requires `start_date`.", call. = FALSE)
-  }
-  end_date = end_date %||% start_date
 
   resource = if (is.null(code)) "exchangerates/tables" else "exchangerates/rates"
   path = nbp_path(
     resource,
     table = table,
     code = code,
-    start_date = start_date %&&% format(start_date),
-    end_date = end_date %&&% format(end_date),
+    start_date = start_date,
+    end_date = end_date,
     last_n = last_n
   )
   json = nbp(path)
@@ -71,17 +65,11 @@ nbp_gold = function(start_date = NULL, end_date = NULL, last_n = NULL) {
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
   last_n = assert_count(last_n, positive = TRUE, null.ok = TRUE, coerce = TRUE)
-  assert_exclusive(last_n, start_date)
-  assert_exclusive(last_n, end_date)
-  if (is.null(start_date) && !is.null(end_date)) {
-    stop("`end_date` requires `start_date`.", call. = FALSE)
-  }
-  end_date = end_date %||% start_date
 
   path = nbp_path(
     "cenyzlota",
-    start_date = start_date %&&% format(start_date),
-    end_date = end_date %&&% format(end_date),
+    start_date = start_date,
+    end_date = end_date,
     last_n = last_n
   )
   json = nbp(path)
@@ -124,11 +112,16 @@ nbp_path = function(
   end_date = NULL,
   last_n = NULL
 ) {
+  assert_exclusive(last_n, start_date)
+  assert_exclusive(last_n, end_date)
+  if (is.null(start_date) && !is.null(end_date)) {
+    stop("`end_date` requires `start_date`.", call. = FALSE)
+  }
   parts = c(resource, table, code)
   if (!is.null(last_n)) {
     parts = c(parts, "last", last_n)
-  } else if (!is.null(start_date) && !is.null(end_date)) {
-    parts = c(parts, start_date, end_date)
+  } else if (!is.null(start_date)) {
+    parts = c(parts, format(start_date), format(end_date %||% start_date))
   }
   paste(parts, collapse = "/")
 }

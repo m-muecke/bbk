@@ -305,14 +305,27 @@ cnb_omo = function(date = NULL, year = NULL) {
 }
 
 parse_cnb_omo = function(json) {
+  empty = data.table(
+    date = as.Date(character()),
+    operation_type = character(),
+    liquidity_impact = character(),
+    settlement_date = as.Date(character()),
+    maturity_date = as.Date(character()),
+    marginal_rate = numeric(),
+    total_bid_volume = numeric(),
+    total_number_of_bids = integer(),
+    minimum_bid_rate = numeric(),
+    average_bid_rate = numeric(),
+    maximum_bid_rate = numeric(),
+    total_alloted_volume = numeric(),
+    total_number_of_alloted_bids = integer(),
+    minimum_alloted_rate = numeric(),
+    average_alloted_rate = numeric(),
+    maximum_alloted_rate = numeric(),
+    allotment_percentage = numeric()
+  )
   if (length(json$operations) == 0L) {
-    return(data.table(
-      date = as.Date(character()),
-      operation_type = character(),
-      liquidity_impact = character(),
-      settlement_date = as.Date(character()),
-      maturity_date = as.Date(character())
-    ))
+    return(empty)
   }
   dt = json$operations |>
     map_dtr(\(x) x[lengths(x) == 1L], .fill = TRUE) |>
@@ -320,8 +333,7 @@ parse_cnb_omo = function(json) {
     setnames("trade_date", "date")
   dt[, names(.SD) := map(.SD, as.Date, "%Y-%m-%d"), .SDcols = patterns("date$")]
   dt[, names(.SD) := map(.SD, as.numeric), .SDcols = patterns("rate$|volume$|percentage$")]
-  setcolorder(dt, c("date", "operation_type", "liquidity_impact"))
-  dt[]
+  fill_schema(dt, empty)
 }
 
 #' Fetch Czech National Bank (CNB) short-term bond prices

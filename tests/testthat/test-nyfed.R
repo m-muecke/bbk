@@ -69,11 +69,50 @@ test_that("parse_nyfed_rates reads the \"NA\" strings of the API as missing", {
 })
 
 test_that("parse_nyfed_rates handles empty response", {
+  json = jsonlite::fromJSON(test_path("fixtures", "nyfed-rates.json"), simplifyVector = FALSE)
   actual = parse_nyfed_rates(list(refRates = list()))
   expect_data_table(actual, nrows = 0L)
-  expect_identical(
-    map_chr(actual, \(x) class(x)[[1L]]),
-    c(date = "Date", key = "character", value = "numeric")
+  expect_identical(lapply(actual, class), lapply(parse_nyfed_rates(json), class))
+})
+
+test_that("parse_nyfed_rates returns the columns of the rate", {
+  rec = list(effectiveDate = "2024-01-02", type = "EFFR", percentRate = 5.33)
+  actual = parse_nyfed_rates(list(refRates = list(rec)), "EFFR")
+  expect_data_table(actual, nrows = 1L)
+  expect_identical(lapply(actual, class), lapply(nyfed_rates_empty("EFFR"), class))
+  expect_identical(actual$target_rate_from, NA_real_)
+
+  expect_names(
+    names(nyfed_rates_empty("SOFR")),
+    identical.to = c(
+      "date",
+      "key",
+      "value",
+      "percentile1",
+      "percentile25",
+      "percentile75",
+      "percentile99",
+      "volume",
+      "revision_indicator",
+      "footnote_id"
+    )
+  )
+  expect_names(
+    names(nyfed_rates_empty("SOFRAI")),
+    identical.to = c(
+      "date",
+      "key",
+      "average30day",
+      "average90day",
+      "average180day",
+      "index",
+      "revision_indicator"
+    )
+  )
+  expect_names(
+    names(nyfed_rates_empty("EFFR")),
+    must.include = c("value", "target_rate_from", "std_deviation"),
+    disjunct.from = "index"
   )
 })
 
@@ -157,10 +196,10 @@ test_that("parse_nyfed_repo works", {
 })
 
 test_that("parse_nyfed_repo handles empty response", {
+  json = jsonlite::fromJSON(test_path("fixtures", "nyfed-repo.json"), simplifyVector = FALSE)
   actual = parse_nyfed_repo(list(repo = list(operations = list())))
   expect_data_table(actual, nrows = 0L)
-  expect_date(actual$date)
-  expect_names(names(actual), must.include = c("date", "operation_id", "operation_type"))
+  expect_identical(lapply(actual, class), lapply(parse_nyfed_repo(json), class))
 })
 
 test_that("nyfed_repo requests the date range", {
@@ -191,7 +230,7 @@ test_that("parse_nyfed_soma works for the summary", {
     test_path("fixtures", "nyfed-soma-summary.json"),
     simplifyVector = FALSE
   )
-  actual = parse_nyfed_soma(json$soma$summary)
+  actual = parse_nyfed_soma(json$soma$summary, "summary")
   expect_names(
     names(actual),
     identical.to = c(
@@ -218,7 +257,7 @@ test_that("parse_nyfed_soma works for Treasury holdings", {
     test_path("fixtures", "nyfed-soma-treasury.json"),
     simplifyVector = FALSE
   )
-  actual = parse_nyfed_soma(json$soma$holdings)
+  actual = parse_nyfed_soma(json$soma$holdings, "treasury")
   expect_data_table(actual, nrows = 2L)
   expect_set_equal(actual$date, as.Date("2026-12-09"))
   expect_identical(actual$cusip, c("912797VG9", "912810US5"))
@@ -230,7 +269,7 @@ test_that("parse_nyfed_soma works for Treasury holdings", {
 
 test_that("parse_nyfed_soma works for agency holdings", {
   json = jsonlite::fromJSON(test_path("fixtures", "nyfed-soma-agency.json"), simplifyVector = FALSE)
-  actual = parse_nyfed_soma(json$soma$holdings)
+  actual = parse_nyfed_soma(json$soma$holdings, "agency")
   expect_data_table(actual, nrows = 4L)
   expect_identical(actual$security_type, c("Agency Debts", "MBS", "MBS", "CMBS"))
   expect_identical(actual$maturity_date, as.Date(c("2029-05-15", NA, NA, NA)))
@@ -241,9 +280,24 @@ test_that("parse_nyfed_soma works for agency holdings", {
 })
 
 test_that("parse_nyfed_soma handles empty response", {
-  actual = parse_nyfed_soma(list())
-  expect_data_table(actual, nrows = 0L)
-  expect_date(actual$date)
+  fixtures = c(summary = "summary", treasury = "holdings", agency = "holdings")
+  for (type in names(fixtures)) {
+    file = sprintf("nyfed-soma-%s.json", type)
+    json = jsonlite::fromJSON(test_path("fixtures", file), simplifyVector = FALSE)
+    actual = parse_nyfed_soma(list(), type)
+    expect_data_table(actual, nrows = 0L)
+    expect_identical(
+      lapply(actual, class),
+      lapply(parse_nyfed_soma(json$soma[[fixtures[[type]]]], type), class)
+    )
+  }
+})
+
+test_that("parse_nyfed_soma returns the agency columns for agency debt alone", {
+  rec = list(asOfDate = "2003-07-09", cusip = "31359MEY5", parValue = "10000000")
+  actual = parse_nyfed_soma(list(rec), "agency")
+  expect_identical(lapply(actual, class), lapply(nyfed_soma_empty("agency"), class))
+  expect_identical(actual$is_aggregated, NA)
 })
 
 test_that("nyfed_soma requests the resource for each type", {

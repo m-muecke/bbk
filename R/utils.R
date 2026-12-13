@@ -90,3 +90,7 @@ get_api_key = function(env_var) {
 is_testing = function() {
   identical(Sys.getenv("TESTTHAT"), "true")
 }
+
+fill_schema = function(dt, empty) {
+  rbindlist(list(empty, dt), use.names = TRUE, fill = TRUE)
+}

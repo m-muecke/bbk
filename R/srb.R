@@ -67,15 +67,24 @@ srb_series = function(type = "series") {
 }
 
 parse_srb_forecast_series = function(json) {
+  empty = data.table(
+    series_id = character(),
+    decimals = integer(),
+    start_date = as.Date(character()),
+    description = character(),
+    source_agency = character(),
+    unit = character(),
+    note = character()
+  )
   start_date = NULL
   dt = map_dtr(json$data, function(x) {
     setDT(c(list(series_id = x$series_id), map(x$metadata, \(v) v %||% NA_character_)))
   })
   if (nrow(dt) == 0L) {
-    return(data.table(series_id = character()))
+    return(empty)
   }
   dt[, let(start_date = as.Date(start_date))]
-  dt[]
+  fill_schema(dt, empty)
 }
 
 parse_srb_data = function(json, series) {

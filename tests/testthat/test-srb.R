@@ -131,9 +131,13 @@ test_that("parse_srb_forecast_series works", {
 })
 
 test_that("parse_srb_forecast_series handles empty response", {
+  json = jsonlite::fromJSON(
+    test_path("fixtures", "srb-forecast-series.json"),
+    simplifyVector = FALSE
+  )
   actual = parse_srb_forecast_series(list())
   expect_data_table(actual, nrows = 0L)
-  expect_names(names(actual), must.include = "series_id")
+  expect_identical(lapply(actual, class), lapply(parse_srb_forecast_series(json), class))
 })
 
 test_that("parse_srb_groups handles a single root group and nested children", {

@@ -332,10 +332,10 @@ test_that("parse_cnb_omo works", {
 })
 
 test_that("parse_cnb_omo handles empty response", {
+  json = jsonlite::fromJSON(test_path("fixtures", "cnb-omo.json"), simplifyVector = FALSE)
   actual = parse_cnb_omo(list(operations = list()))
   expect_data_table(actual, nrows = 0L)
-  expect_date(actual$date)
-  expect_names(names(actual), must.include = c("date", "operation_type", "liquidity_impact"))
+  expect_identical(lapply(actual, class), lapply(parse_cnb_omo(json), class))
 })
 
 test_that("parse_cnb_skd works", {

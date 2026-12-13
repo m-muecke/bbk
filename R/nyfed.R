@@ -45,12 +45,13 @@ nyfed_rates = function(rate = NULL, start_date = NULL, end_date = NULL) {
     startDate = format(start_date %||% as.Date("1900-01-01")),
     endDate = end_date %&&% format(end_date)
   )
-  parse_nyfed_rates(json)
+  parse_nyfed_rates(json, rate)
 }
 
-parse_nyfed_rates = function(json) {
+parse_nyfed_rates = function(json, rate = NULL) {
+  empty = nyfed_rates_empty(rate)
   if (length(json$refRates) == 0L) {
-    return(as.data.table(list(date = as.Date(character()), key = character(), value = numeric())))
+    return(empty)
   }
   date = NULL
   dt = json$refRates |>
@@ -64,11 +65,43 @@ parse_nyfed_rates = function(json) {
   dt[, let(date = as.Date(date, "%Y-%m-%d"))]
   cols = setdiff(names(dt), c("date", "key", "revision_indicator", "footnote_id"))
   dt[, (cols) := map(.SD, nyfed_as_numeric), .SDcols = cols]
-  first = c("date", "key", "value", grepv("^percentile", names(dt)), "volume")
-  setcolorder(dt, intersect(first, names(dt)))
-  setcolorder(dt, intersect(c("revision_indicator", "footnote_id"), names(dt)), after = ncol(dt))
+  dt = fill_schema(dt, empty)
   setorderv(dt, c("date", "key"))
   dt[]
+}
+
+nyfed_rates_empty = function(rate = NULL) {
+  dt = as.data.table(list(
+    date = as.Date(character()),
+    key = character(),
+    value = numeric(),
+    percentile1 = numeric(),
+    percentile25 = numeric(),
+    percentile75 = numeric(),
+    percentile99 = numeric(),
+    volume = numeric(),
+    average30day = numeric(),
+    average90day = numeric(),
+    average180day = numeric(),
+    index = numeric(),
+    target_rate_from = numeric(),
+    target_rate_to = numeric(),
+    intra_day_low = numeric(),
+    intra_day_high = numeric(),
+    std_deviation = numeric(),
+    revision_indicator = character(),
+    footnote_id = integer()
+  ))
+  averages = c("average30day", "average90day", "average180day", "index")
+  effr = c("target_rate_from", "target_rate_to", "intra_day_low", "intra_day_high", "std_deviation")
+  cols = switch(
+    rate %||% "all",
+    all = names(dt),
+    SOFRAI = c("date", "key", averages, "revision_indicator"),
+    EFFR = setdiff(names(dt), averages),
+    setdiff(names(dt), c(averages, effr))
+  )
+  dt[, cols, with = FALSE]
 }
 
 #' Fetch Federal Reserve Bank of New York (NY Fed) repo operations
@@ -104,15 +137,9 @@ parse_nyfed_repo = function(json) {
   ops = json$repo$operations
   details = map(ops, "details")
   n = lengths(details)
+  empty = nyfed_repo_empty()
   if (sum(n) == 0L) {
-    return(data.table(
-      date = as.Date(character()),
-      operation_id = character(),
-      operation_type = character(),
-      security_type = character(),
-      amt_submitted = numeric(),
-      amt_accepted = numeric()
-    ))
+    return(empty)
   }
   last_updated = NULL
   ops = ops |>
@@ -127,9 +154,45 @@ parse_nyfed_repo = function(json) {
   dt[, let(
     last_updated = as.POSIXct(last_updated, tz = "America/New_York", format = "%Y-%m-%d %H:%M:%S")
   )]
-  setcolorder(dt, c("date", "operation_id", "operation_type"))
+  dt = fill_schema(dt, empty)
   setorderv(dt, c("date", "operation_id"))
   dt[]
+}
+
+nyfed_repo_empty = function() {
+  data.table(
+    date = as.Date(character()),
+    operation_id = character(),
+    operation_type = character(),
+    auction_status = character(),
+    settlement_date = as.Date(character()),
+    maturity_date = as.Date(character()),
+    operation_method = character(),
+    settlement_type = character(),
+    term_days = integer(),
+    term = character(),
+    release_time = character(),
+    close_time = character(),
+    note = character(),
+    last_updated = as.POSIXct(character(), tz = "America/New_York"),
+    participating_cpty = integer(),
+    accepted_cpty = integer(),
+    total_amt_submitted = numeric(),
+    total_amt_accepted = numeric(),
+    operation_limit = numeric(),
+    security_type = character(),
+    amt_submitted = numeric(),
+    amt_accepted = numeric(),
+    offering_rate = numeric(),
+    award_rate = numeric(),
+    minimum_bid_rate = numeric(),
+    maximum_bid_rate = numeric(),
+    high_rate = numeric(),
+    low_rate = numeric(),
+    stop_out_rate = numeric(),
+    weighted_average_rate = numeric(),
+    percent_amt_at_stop_out = numeric()
+  )
 }
 
 #' Fetch Federal Reserve Bank of New York (NY Fed) SOMA holdings
@@ -168,17 +231,18 @@ nyfed_soma = function(type = "summary", date = NULL) {
     if (!is.null(date)) {
       stop("`date` is only supported for `type` \"treasury\" and \"agency\".", call. = FALSE)
     }
-    return(parse_nyfed_soma(nyfed("soma/summary.json")$soma$summary))
+    return(parse_nyfed_soma(nyfed("soma/summary.json")$soma$summary, type))
   }
   date = date %||% as.Date(nyfed("soma/asofdates/latest.json")$soma$asOfDates[[1L]])
   resource = if (type == "treasury") "tsy" else "agency"
   json = nyfed(c("soma", resource, "get/asof", sprintf("%s.json", format(date))))
-  parse_nyfed_soma(json$soma$holdings)
+  parse_nyfed_soma(json$soma$holdings, type)
 }
 
-parse_nyfed_soma = function(json) {
+parse_nyfed_soma = function(json, type) {
+  empty = nyfed_soma_empty(type)
   if (length(json) == 0L) {
-    return(data.table(date = as.Date(character())))
+    return(empty)
   }
   dt = json |>
     rbindlist(fill = TRUE) |>
@@ -192,7 +256,48 @@ parse_nyfed_soma = function(json) {
     is_aggregated = NULL
     dt[, let(is_aggregated = is_aggregated %in% "Y")]
   }
+  dt = fill_schema(dt, empty)
   setorderv(dt, "date")
+  dt[]
+}
+
+nyfed_soma_empty = function(type) {
+  if (type == "summary") {
+    return(data.table(
+      date = as.Date(character()),
+      mbs = numeric(),
+      cmbs = numeric(),
+      tips = numeric(),
+      frn = numeric(),
+      tips_inflation_compensation = numeric(),
+      notesbonds = numeric(),
+      bills = numeric(),
+      agencies = numeric(),
+      total = numeric()
+    ))
+  }
+  dt = data.table(
+    date = as.Date(character()),
+    cusip = character(),
+    maturity_date = as.Date(character()),
+    issuer = character(),
+    spread = numeric(),
+    coupon = numeric(),
+    par_value = numeric(),
+    inflation_compensation = numeric(),
+    percent_outstanding = numeric(),
+    change_from_prior_week = numeric(),
+    change_from_prior_year = numeric(),
+    security_type = character()
+  )
+  if (type == "agency") {
+    dt[, let(
+      security_description = character(),
+      term = character(),
+      current_face_value = numeric(),
+      is_aggregated = logical()
+    )]
+  }
   dt[]
 }
 

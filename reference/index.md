@@ -23,6 +23,17 @@
 - [`ecb_metadata()`](https://m-muecke.github.io/bbk/reference/ecb_metadata.md)
   : Fetch European Central Bank (ECB) metadata
 
+### Banco Central de la República Argentina (BCRA)
+
+- [`bcra_data()`](https://m-muecke.github.io/bbk/reference/bcra_data.md)
+  : Fetch Banco Central de la República Argentina (BCRA) data
+- [`bcra_fx_rates()`](https://m-muecke.github.io/bbk/reference/bcra_fx_rates.md)
+  : Fetch Banco Central de la República Argentina (BCRA) exchange rates
+- [`bcra_series()`](https://m-muecke.github.io/bbk/reference/bcra_series.md)
+  : Fetch Banco Central de la República Argentina (BCRA) series
+- [`bcra_currencies()`](https://m-muecke.github.io/bbk/reference/bcra_currencies.md)
+  : Fetch Banco Central de la República Argentina (BCRA) currencies
+
 ### Banco Central do Brasil (BCB)
 
 - [`bcb_data()`](https://m-muecke.github.io/bbk/reference/bcb_data.md) :
@@ -127,10 +138,18 @@
   : Fetch Czech National Bank (CNB) exchange rates
 - [`cnb_fx_other_rates()`](https://m-muecke.github.io/bbk/reference/cnb_fx_other_rates.md)
   : Fetch Czech National Bank (CNB) exchange rates of other currencies
+- [`cnb_fx_averages()`](https://m-muecke.github.io/bbk/reference/cnb_fx_averages.md)
+  : Fetch Czech National Bank (CNB) average exchange rates
+- [`cnb_fx_forwards()`](https://m-muecke.github.io/bbk/reference/cnb_fx_forwards.md)
+  : Fetch Czech National Bank (CNB) forward exchange rates
 - [`cnb_pribor()`](https://m-muecke.github.io/bbk/reference/cnb_pribor.md)
   : Fetch Czech National Bank (CNB) PRIBOR rates
 - [`cnb_czeonia()`](https://m-muecke.github.io/bbk/reference/cnb_czeonia.md)
   : Fetch Czech National Bank (CNB) CZEONIA rates
+- [`cnb_omo()`](https://m-muecke.github.io/bbk/reference/cnb_omo.md) :
+  Fetch Czech National Bank (CNB) open market operations
+- [`cnb_skd()`](https://m-muecke.github.io/bbk/reference/cnb_skd.md) :
+  Fetch Czech National Bank (CNB) short-term bond prices
 - [`cnb_dimension()`](https://m-muecke.github.io/bbk/reference/cnb_dimension.md)
   : Fetch Czech National Bank (CNB) ARAD dimensions
 - [`cnb_indicators()`](https://m-muecke.github.io/bbk/reference/cnb_indicators.md)
@@ -139,6 +158,15 @@
   : Fetch Czech National Bank (CNB) ARAD snapshots
 - [`cnb_tree()`](https://m-muecke.github.io/bbk/reference/cnb_tree.md) :
   Fetch Czech National Bank (CNB) ARAD indicator tree
+
+### Federal Reserve Bank of New York (NY Fed)
+
+- [`nyfed_rates()`](https://m-muecke.github.io/bbk/reference/nyfed_rates.md)
+  : Fetch Federal Reserve Bank of New York (NY Fed) reference rates
+- [`nyfed_repo()`](https://m-muecke.github.io/bbk/reference/nyfed_repo.md)
+  : Fetch Federal Reserve Bank of New York (NY Fed) repo operations
+- [`nyfed_soma()`](https://m-muecke.github.io/bbk/reference/nyfed_soma.md)
+  : Fetch Federal Reserve Bank of New York (NY Fed) SOMA holdings
 
 ### National Bank of Belgium (NBB)
 
@@ -188,6 +216,10 @@
   : Fetch South African Reserve Bank (SARB) rates
 - [`sarb_indicators()`](https://m-muecke.github.io/bbk/reference/sarb_indicators.md)
   : Fetch South African Reserve Bank (SARB) economic indicators
+- [`sarb_release_data()`](https://m-muecke.github.io/bbk/reference/sarb_release_data.md)
+  : Fetch South African Reserve Bank (SARB) release data
+- [`sarb_releases()`](https://m-muecke.github.io/bbk/reference/sarb_releases.md)
+  : Fetch South African Reserve Bank (SARB) releases
 
 ### Sveriges Riksbank (SRb)
 
@@ -197,6 +229,8 @@
   : Fetch Sveriges Riksbank (SRb) series metadata
 - [`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
   : Fetch Sveriges Riksbank (SRb) SWESTR rates
+- [`srb_forecasts()`](https://m-muecke.github.io/bbk/reference/srb_forecasts.md)
+  : Fetch Sveriges Riksbank (SRb) forecasts
 - [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md)
   : Fetch Sveriges Riksbank (SRb) cross rates
 - [`srb_calendar()`](https://m-muecke.github.io/bbk/reference/srb_calendar.md)

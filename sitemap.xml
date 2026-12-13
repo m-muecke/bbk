@@ -22,6 +22,10 @@
 <url><loc>https://m-muecke.github.io/bbk/reference/bcb_inflation.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/bcb_selic.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/bcb_top5.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/bcra_currencies.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/bcra_data.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/bcra_fx_rates.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/bcra_series.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/bde_data.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/bde_latest.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/bdf_codelist.html</loc></url>
@@ -50,10 +54,14 @@
 <url><loc>https://m-muecke.github.io/bbk/reference/cnb_czeonia.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/cnb_data.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/cnb_dimension.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/cnb_fx_averages.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/cnb_fx_forwards.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/cnb_fx_other_rates.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/cnb_fx_rates.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/cnb_indicators.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/cnb_omo.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/cnb_pribor.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/cnb_skd.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/cnb_snapshots.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/cnb_tree.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/ecb_data.html</loc></url>
@@ -69,6 +77,9 @@
 <url><loc>https://m-muecke.github.io/bbk/reference/nob_data.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/nob_dimension.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/nob_metadata.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/nyfed_rates.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/nyfed_repo.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/nyfed_soma.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/onb_data.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/onb_dimension.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/onb_frequency.html</loc></url>
@@ -78,6 +89,8 @@
 <url><loc>https://m-muecke.github.io/bbk/reference/sarb_data.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/sarb_indicators.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/sarb_rates.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/sarb_release_data.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/sarb_releases.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/snb_data.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/snb_dimension.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/snb_metadata.html</loc></url>
@@ -85,6 +98,7 @@
 <url><loc>https://m-muecke.github.io/bbk/reference/srb_calendar.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/srb_cross_rates.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/srb_data.html</loc></url>
+<url><loc>https://m-muecke.github.io/bbk/reference/srb_forecasts.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/srb_series.html</loc></url>
 <url><loc>https://m-muecke.github.io/bbk/reference/srb_swestr.html</loc></url>
 </urlset>

@@ -53,7 +53,19 @@
 <li>
 <code><a href="../reference/bcb_top5.html">bcb_top5()</a></code> no longer fails for periods before March 2010, where some forecasts have no mean or median. These are now <code>NA</code>.</li>
 <li>
+<code><a href="../reference/bcra_data.html">bcra_data()</a></code>, <code><a href="../reference/bcra_series.html">bcra_series()</a></code>, <code><a href="../reference/bcra_fx_rates.html">bcra_fx_rates()</a></code>, and <code><a href="../reference/bcra_currencies.html">bcra_currencies()</a></code> now support Banco Central de la República Argentina (BCRA) data.</li>
+<li>
+<code><a href="../reference/cnb_fx_averages.html">cnb_fx_averages()</a></code>, <code><a href="../reference/cnb_fx_forwards.html">cnb_fx_forwards()</a></code>, <code><a href="../reference/cnb_omo.html">cnb_omo()</a></code>, and <code><a href="../reference/cnb_skd.html">cnb_skd()</a></code> return the average exchange rates, forward points, open market operations, and short-term bond prices from the CNB API.</li>
+<li>
+<code><a href="../reference/nyfed_rates.html">nyfed_rates()</a></code>, <code><a href="../reference/nyfed_repo.html">nyfed_repo()</a></code>, and <code><a href="../reference/nyfed_soma.html">nyfed_soma()</a></code> now support Federal Reserve Bank of New York (NY Fed) data: its reference rates such as SOFR and EFFR, repo and reverse repo operations, and System Open Market Account holdings.</li>
+<li>
 <code><a href="../reference/sarb_data.html">sarb_data()</a></code>, <code><a href="../reference/sarb_indicators.html">sarb_indicators()</a></code>, and <code><a href="../reference/sarb_rates.html">sarb_rates()</a></code> now support South African Reserve Bank (SARB) data (<a href="https://github.com/m-muecke/bbk/issues/61" class="external-link">#61</a>).</li>
+<li>
+<code><a href="../reference/sarb_indicators.html">sarb_indicators()</a></code> gains <code>type = "rate_changes"</code> for the latest change in the policy rate and the prime lending rate.</li>
+<li>
+<code><a href="../reference/sarb_releases.html">sarb_releases()</a></code> and <code><a href="../reference/sarb_release_data.html">sarb_release_data()</a></code> return the data sets of the SARB monthly release of selected data and their latest values.</li>
+<li>
+<code><a href="../reference/srb_forecasts.html">srb_forecasts()</a></code> returns the forecasts and outcomes of each Riksbank policy round from the Sveriges Riksbank monetary policy data API, and <code><a href="../reference/srb_series.html">srb_series()</a></code> gains <code>type = "forecasts"</code> to list their series.</li>
 <li>
 <code><a href="../reference/srb_swestr.html">srb_swestr()</a></code> returns the Swedish krona Short Term Rate (SWESTR), its compounded averages, and its index from the Sveriges Riksbank SWESTR API.</li>
 </ul></div>

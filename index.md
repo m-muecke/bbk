@@ -2,6 +2,8 @@
 
 bbk is a minimal R client for the following APIs:
 
+- [Banco Central de la República Argentina
+  (BCRA)](https://www.bcra.gob.ar/en/central-bank-api-catalog/)
 - [Banco Central do Brasil (BCB)](https://dadosabertos.bcb.gov.br/)
 - [Banco de España
   (BdE)](https://www.bde.es/webbe/en/estadisticas/recursos/api-estadisticas-bde.html)
@@ -22,6 +24,8 @@ bbk is a minimal R client for the following APIs:
 - [Deutsche Bundesbank (BBk)](https://api.statistiken.bundesbank.de/)
 - [European Central Bank
   (ECB)](https://data.ecb.europa.eu/help/api/overview)
+- [Federal Reserve Bank of New York (NY
+  Fed)](https://markets.newyorkfed.org/static/docs/markets-api.html)
 - [National Bank of Belgium (NBB)](https://dataexplorer.nbb.be/)
 - [National Bank of Poland (NBP)](https://api.nbp.pl/en.html)
 - [Norges Bank
@@ -59,9 +63,9 @@ pak::pak("m-muecke/bbk")
 
 bbk functions are prefixed according to the central bank they access
 (`bbk_`, `ecb_`, `snb_`, `bdp_`, `bis_`, `boe_`, `boi_`, `boj_`, `bde_`,
-`bdf_`, `bcb_`, `banxico_`, `cnb_`, `nbb_`, `nbp_`, `onb_`, `boc_`,
-`nob_`, `sarb_`, `srb_`) and follow the naming conventions of their
-respective APIs.
+`bdf_`, `bcb_`, `bcra_`, `banxico_`, `cnb_`, `nbb_`, `nbp_`, `nyfed_`,
+`onb_`, `boc_`, `nob_`, `sarb_`, `srb_`) and follow the naming
+conventions of their respective APIs.
 
 The typical workflow involves:
 

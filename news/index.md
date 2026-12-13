@@ -24,12 +24,44 @@
 - [`bcb_top5()`](https://m-muecke.github.io/bbk/reference/bcb_top5.md)
   no longer fails for periods before March 2010, where some forecasts
   have no mean or median. These are now `NA`.
+- [`bcra_data()`](https://m-muecke.github.io/bbk/reference/bcra_data.md),
+  [`bcra_series()`](https://m-muecke.github.io/bbk/reference/bcra_series.md),
+  [`bcra_fx_rates()`](https://m-muecke.github.io/bbk/reference/bcra_fx_rates.md),
+  and
+  [`bcra_currencies()`](https://m-muecke.github.io/bbk/reference/bcra_currencies.md)
+  now support Banco Central de la República Argentina (BCRA) data.
+- [`cnb_fx_averages()`](https://m-muecke.github.io/bbk/reference/cnb_fx_averages.md),
+  [`cnb_fx_forwards()`](https://m-muecke.github.io/bbk/reference/cnb_fx_forwards.md),
+  [`cnb_omo()`](https://m-muecke.github.io/bbk/reference/cnb_omo.md),
+  and [`cnb_skd()`](https://m-muecke.github.io/bbk/reference/cnb_skd.md)
+  return the average exchange rates, forward points, open market
+  operations, and short-term bond prices from the CNB API.
+- [`nyfed_rates()`](https://m-muecke.github.io/bbk/reference/nyfed_rates.md),
+  [`nyfed_repo()`](https://m-muecke.github.io/bbk/reference/nyfed_repo.md),
+  and
+  [`nyfed_soma()`](https://m-muecke.github.io/bbk/reference/nyfed_soma.md)
+  now support Federal Reserve Bank of New York (NY Fed) data: its
+  reference rates such as SOFR and EFFR, repo and reverse repo
+  operations, and System Open Market Account holdings.
 - [`sarb_data()`](https://m-muecke.github.io/bbk/reference/sarb_data.md),
   [`sarb_indicators()`](https://m-muecke.github.io/bbk/reference/sarb_indicators.md),
   and
   [`sarb_rates()`](https://m-muecke.github.io/bbk/reference/sarb_rates.md)
   now support South African Reserve Bank (SARB) data
   ([\#61](https://github.com/m-muecke/bbk/issues/61)).
+- [`sarb_indicators()`](https://m-muecke.github.io/bbk/reference/sarb_indicators.md)
+  gains `type = "rate_changes"` for the latest change in the policy rate
+  and the prime lending rate.
+- [`sarb_releases()`](https://m-muecke.github.io/bbk/reference/sarb_releases.md)
+  and
+  [`sarb_release_data()`](https://m-muecke.github.io/bbk/reference/sarb_release_data.md)
+  return the data sets of the SARB monthly release of selected data and
+  their latest values.
+- [`srb_forecasts()`](https://m-muecke.github.io/bbk/reference/srb_forecasts.md)
+  returns the forecasts and outcomes of each Riksbank policy round from
+  the Sveriges Riksbank monetary policy data API, and
+  [`srb_series()`](https://m-muecke.github.io/bbk/reference/srb_series.md)
+  gains `type = "forecasts"` to list their series.
 - [`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
   returns the Swedish krona Short Term Rate (SWESTR), its compounded
   averages, and its index from the Sveriges Riksbank SWESTR API.

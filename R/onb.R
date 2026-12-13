@@ -227,7 +227,7 @@ parse_onb_toc = function(xml) {
   elem = xml2::xml_find_all(xml, ".//content/element")
   dt = elem |>
     xml2::xml_attrs() |>
-    map_dtr(\(x) setDT(as.list(x)), .fill = TRUE)
+    map_dtr(as.list, .fill = TRUE)
   desc = elem |> xml2::xml_find_first("text") |> xml2::xml_text()
   id = parent = NULL
   dt[, let(id = as.integer(id), parent = as.integer(parent), description = desc)]
@@ -251,7 +251,7 @@ parse_onb_dimension = function(xml) {
   dt = xml |>
     xml2::xml_find_all(".//data_content/structure/dimension") |>
     xml2::xml_attrs() |>
-    map_dtr(\(x) setDT(as.list(x)), .fill = TRUE)
+    map_dtr(as.list, .fill = TRUE)
   nr = NULL
   dt[, let(nr = as.integer(nr))]
   dt[]

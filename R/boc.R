@@ -135,7 +135,7 @@ boc_series_obs = function(name, start_date, end_date) {
   name = paste(name, collapse = ",")
   json = boc("observations", name, start_date = start_date, end_date = end_date)
 
-  meta = map_dtr(json$seriesDetail, \(x) setDT(boc_scalars(x)))
+  meta = map_dtr(json$seriesDetail, boc_scalars)
   meta[, let(name = names(json$seriesDetail))]
 
   obs = boc_obs(json$observations)
@@ -149,7 +149,7 @@ boc_group_obs = function(name = "FX_RATES_DAILY", start_date = NULL, end_date = 
   json = boc("observations/group", name, start_date = start_date, end_date = end_date)
   grp = setDT(boc_scalars(map(json$groupDetail, \(x) x %||% NA_character_)))
   setnames(grp, \(x) paste("group", x, sep = "_"))
-  meta = map_dtr(json$seriesDetail, \(x) setDT(boc_scalars(x)))
+  meta = map_dtr(json$seriesDetail, boc_scalars)
   meta[, let(name = names(json$seriesDetail))]
   setnames(meta, \(x) paste("series", x, sep = "_"))
 

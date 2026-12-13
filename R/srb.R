@@ -78,7 +78,7 @@ parse_srb_forecast_series = function(json) {
   )
   start_date = NULL
   dt = map_dtr(json$data, function(x) {
-    setDT(c(list(series_id = x$series_id), map(x$metadata, \(v) v %||% NA_character_)))
+    c(list(series_id = x$series_id), map(x$metadata, \(v) v %||% NA_character_))
   })
   if (nrow(dt) == 0L) {
     return(empty)
@@ -104,7 +104,7 @@ parse_srb_data = function(json, series) {
 
 parse_srb_series = function(json) {
   dt = json |>
-    map_dtr(\(x) setDT(map(x, \(v) v %||% NA_character_))) |>
+    map_dtr(\(x) map(x, \(v) v %||% NA_character_)) |>
     setnames(convert_camel_case)
   dt[]
 }
@@ -119,7 +119,7 @@ parse_srb_groups = function(json) {
     for (g in groups) {
       children = g$childGroups
       g$childGroups = NULL
-      res = c(res, list(setDT(map(g, \(v) v %||% NA_character_))))
+      res = c(res, list(map(g, \(v) v %||% NA_character_)))
       if (length(children) > 0L) {
         res = c(res, flatten_groups(children))
       }
@@ -272,7 +272,7 @@ parse_srb_swestr = function(json, series) {
   }
   value = publication_time = alternative_calculation_reason = start_date = NULL
   dt = json |>
-    map_dtr(\(x) setDT(map(x, \(v) v %||% NA))) |>
+    map_dtr(\(x) map(x, \(v) v %||% NA)) |>
     setnames(convert_camel_case) |>
     setnames("rate", "value", skip_absent = TRUE)
   dt[, let(

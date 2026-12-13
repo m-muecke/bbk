@@ -45,7 +45,7 @@ parse_bcra_data = function(json, key) {
   dt = as.data.table(list(
     date = as.Date(map_chr(json, "fecha"), "%Y-%m-%d"),
     key = key,
-    value = map_dbl(json, \(x) x$valor %||% NA_real_)
+    value = pluck_dbl(json, "valor")
   ))
   setorderv(dt, "date")
   dt[]
@@ -71,19 +71,18 @@ bcra_series = function() {
 }
 
 parse_bcra_series = function(json) {
-  chr = \(field) map_chr(json, \(x) x[[field]] %||% NA_character_)
-  freq = c(D = "daily", M = "monthly")[chr("periodicidad")]
+  freq = c(D = "daily", M = "monthly")[pluck_chr(json, "periodicidad")]
   as.data.table(list(
     key = map_int(json, "idVariable"),
-    title = chr("descripcion"),
-    category = chr("categoria"),
-    type = chr("tipoSerie"),
-    freq = unname(fcoalesce(freq, chr("periodicidad"))),
-    unit = chr("unidadExpresion"),
-    currency = chr("moneda"),
-    first_date = as.Date(chr("primerFechaInformada"), "%Y-%m-%d"),
-    last_date = as.Date(chr("ultFechaInformada"), "%Y-%m-%d"),
-    last_value = map_dbl(json, \(x) x$ultValorInformado %||% NA_real_)
+    title = pluck_chr(json, "descripcion"),
+    category = pluck_chr(json, "categoria"),
+    type = pluck_chr(json, "tipoSerie"),
+    freq = unname(fcoalesce(freq, pluck_chr(json, "periodicidad"))),
+    unit = pluck_chr(json, "unidadExpresion"),
+    currency = pluck_chr(json, "moneda"),
+    first_date = as.Date(pluck_chr(json, "primerFechaInformada"), "%Y-%m-%d"),
+    last_date = as.Date(pluck_chr(json, "ultFechaInformada"), "%Y-%m-%d"),
+    last_value = pluck_dbl(json, "ultValorInformado")
   ))
 }
 
@@ -147,11 +146,11 @@ parse_bcra_fx_rates = function(json) {
   n = lengths(map(json, "detalle"))
   rates = unlist(map(json, "detalle"), recursive = FALSE)
   dt = data.table(
-    date = as.Date(rep(map_chr(json, \(x) x$fecha %||% NA_character_), n), "%Y-%m-%d"),
+    date = as.Date(rep(pluck_chr(json, "fecha"), n), "%Y-%m-%d"),
     currency = map_chr(rates, "codigoMoneda"),
-    name = trimws(map_chr(rates, \(x) x$descripcion %||% NA_character_)),
-    rate = map_dbl(rates, \(x) x$tipoCotizacion %||% NA_real_),
-    usd_rate = map_dbl(rates, \(x) x$tipoPase %||% NA_real_)
+    name = trimws(pluck_chr(rates, "descripcion")),
+    rate = pluck_dbl(rates, "tipoCotizacion"),
+    usd_rate = pluck_dbl(rates, "tipoPase")
   )
   # the API repeats some early quotations
   dt = unique(dt)
@@ -180,7 +179,7 @@ bcra_currencies = function() {
 parse_bcra_currencies = function(json) {
   data.table(
     code = map_chr(json, "codigo"),
-    name = trimws(map_chr(json, \(x) x$denominacion %||% NA_character_))
+    name = trimws(pluck_chr(json, "denominacion"))
   )
 }
 

@@ -355,12 +355,12 @@ bdp_domain = function(domain_id = NULL, lang = "en") {
 parse_bdp_domain = function(json) {
   data.table(
     id = map_int(json, "id"),
-    parent_id = map_int(json, \(x) x$parent_id %||% NA_integer_),
+    parent_id = pluck_int(json, "parent_id"),
     label = map_chr(json, "label"),
     short_label = map_chr(json, "short_label"),
     has_series = map_lgl(json, "has_series"),
-    num_series = map_int(json, \(x) x$num_series %||% NA_integer_),
-    num_datasets = map_int(json, \(x) x$num_datasets %||% NA_integer_)
+    num_series = pluck_int(json, "num_series"),
+    num_datasets = pluck_int(json, "num_datasets")
   )
 }
 

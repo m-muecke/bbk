@@ -174,7 +174,7 @@ parse_bcb_expectations = function(json) {
   data.table(
     date = as.Date(map_chr(value, "Data")),
     indicator = map_chr(value, "Indicador"),
-    detail = map_chr(value, \(x) x$IndicadorDetalhe %||% NA_character_),
+    detail = pluck_chr(value, "IndicadorDetalhe"),
     reference = map_chr(value, "DataReferencia"),
     mean = map_dbl(value, \(x) as.numeric(x$Media)),
     median = map_dbl(value, \(x) as.numeric(x$Mediana)),
@@ -236,7 +236,7 @@ parse_bcb_top5 = function(json) {
   data.table(
     date = as.Date(map_chr(value, "Data")),
     indicator = map_chr(value, \(x) x$Indicador %||% x$indicador),
-    type_calc = map_chr(value, \(x) x$tipoCalculo %||% NA_character_),
+    type_calc = pluck_chr(value, "tipoCalculo"),
     reference = map_chr(value, \(x) x$DataReferencia %||% x$reuniao %||% NA_character_),
     mean = map_dbl(value, \(x) as.numeric(x$Media %||% x$media %||% NA_real_)),
     median = map_dbl(value, \(x) as.numeric(x$Mediana %||% x$mediana %||% NA_real_)),
@@ -286,7 +286,7 @@ parse_bcb_inflation = function(json) {
   data.table(
     date = as.Date(map_chr(value, "Data")),
     indicator = map_chr(value, "Indicador"),
-    smoothed = map_chr(value, \(x) x$Suavizada %||% NA_character_) == "S",
+    smoothed = pluck_chr(value, "Suavizada") == "S",
     mean = map_dbl(value, \(x) as.numeric(x$Media)),
     median = map_dbl(value, \(x) as.numeric(x$Mediana)),
     sd = map_dbl(value, \(x) as.numeric(x$DesvioPadrao %||% NA_real_)),
@@ -331,7 +331,7 @@ parse_bcb_selic = function(json) {
   value = json$value
   data.table(
     date = as.Date(map_chr(value, "Data")),
-    meeting = map_chr(value, \(x) x$Reuniao %||% NA_character_),
+    meeting = pluck_chr(value, "Reuniao"),
     mean = map_dbl(value, \(x) as.numeric(x$Media)),
     median = map_dbl(value, \(x) as.numeric(x$Mediana)),
     sd = map_dbl(value, \(x) as.numeric(x$DesvioPadrao %||% NA_real_)),

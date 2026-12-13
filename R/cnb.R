@@ -204,17 +204,17 @@ cnb_fx_averages = function(type = "monthly", currency = NULL, year = NULL) {
 
 parse_cnb_fx_averages = function(json, type) {
   recs = json$averages
-  period = map_chr(recs, \(x) x$month %||% NA_character_)
+  period = pluck_chr(recs, "month")
   # periods are labelled like "JAN" or "JAN_TO_MAR"
   pattern = if (type == "cumulative") "^.*_" else "_.*$"
   month = match(sub(pattern, "", period), toupper(month.abb))
-  year = map_int(recs, \(x) x$year %||% NA_integer_)
+  year = pluck_int(recs, "year")
   dt = data.table(
     date = as.Date(sprintf("%d-%02d-01", year, month), "%Y-%m-%d"),
     period = period,
-    currency_code = map_chr(recs, \(x) x$currencyCode %||% NA_character_),
-    amount = map_int(recs, \(x) x$amount %||% NA_integer_),
-    rate = map_dbl(recs, \(x) x$average %||% NA_real_)
+    currency_code = pluck_chr(recs, "currencyCode"),
+    amount = pluck_int(recs, "amount"),
+    rate = pluck_dbl(recs, "average")
   )
   setorderv(dt, c("currency_code", "date"))
   dt[]
@@ -265,9 +265,9 @@ parse_cnb_fx_forwards = function(json) {
   recs = json$forwardPoints
   data.table(
     date = as.Date(map_chr(recs, "validFor"), "%Y-%m-%d"),
-    currency_pair = map_chr(recs, \(x) x$ccyPair %||% NA_character_),
-    maturity = map_chr(recs, \(x) x$maturity %||% NA_character_),
-    forward_points = map_dbl(recs, \(x) x$forwardPoints %||% NA_real_)
+    currency_pair = pluck_chr(recs, "ccyPair"),
+    maturity = pluck_chr(recs, "maturity"),
+    forward_points = pluck_dbl(recs, "forwardPoints")
   )
 }
 
@@ -353,9 +353,9 @@ parse_cnb_skd = function(json) {
   num = \(field) as.numeric(map_chr(recs, \(x) as.character(x[[field]] %||% NA)))
   data.table(
     date = as.Date(map_chr(recs, "settlementDate"), "%Y-%m-%d"),
-    isin = map_chr(recs, \(x) x$isin %||% NA_character_),
-    issue_code = map_chr(recs, \(x) x$issueCode %||% NA_character_),
-    issue_name = map_chr(recs, \(x) x$issueName %||% NA_character_),
+    isin = pluck_chr(recs, "isin"),
+    issue_code = pluck_chr(recs, "issueCode"),
+    issue_name = pluck_chr(recs, "issueName"),
     nominal_value = num("nominalValueCZK"),
     average_price_to_value = num("averagePriceToValue"),
     nominal_value_of_settlement = num("nominalValueOfSettlementCZK")

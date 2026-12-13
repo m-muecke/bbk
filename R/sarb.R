@@ -41,9 +41,9 @@ parse_sarb_data = function(json, key) {
   dt = as.data.table(list(
     date = as.Date(map_chr(json, "Period")),
     key = key,
-    value = map_dbl(json, \(x) x$Value %||% NA_real_),
-    title = trimws(map_chr(json, \(x) x$Timeseries %||% NA_character_)),
-    description = trimws(map_chr(json, \(x) x$Description %||% NA_character_))
+    value = pluck_dbl(json, "Value"),
+    title = trimws(pluck_chr(json, "Timeseries")),
+    description = trimws(pluck_chr(json, "Description"))
   ))
   setorderv(dt, "date")
   dt[]
@@ -94,7 +94,7 @@ parse_sarb_rates = function(json) {
   as.data.table(list(
     date = parse_sarb_date(map_chr(json, "Date")),
     key = map_chr(json, "TimeseriesCode"),
-    value = map_dbl(json, \(x) x$Value %||% NA_real_),
+    value = pluck_dbl(json, "Value"),
     title = trimws(map_chr(json, "Name")),
     section = trimws(map_chr(json, "SectionName"))
   ))
@@ -168,11 +168,11 @@ parse_sarb_indicators = function(json) {
   as.data.table(list(
     date = as.Date(map_chr(json, "ValueDate")),
     key = map_chr(json, "TsCode"),
-    value = map_dbl(json, \(x) x$TheValue %||% NA_real_),
+    value = pluck_dbl(json, "TheValue"),
     title = trimws(map_chr(json, "MeasureName")),
     section = trimws(map_chr(json, "SectionName")),
-    unit = trimws(map_chr(json, \(x) x$UnitOfMeasure %||% NA_character_)),
-    source = trimws(map_chr(json, \(x) x$PublishingAgency %||% NA_character_))
+    unit = trimws(pluck_chr(json, "UnitOfMeasure")),
+    source = trimws(pluck_chr(json, "PublishingAgency"))
   ))
 }
 
@@ -198,9 +198,9 @@ sarb_releases = function() {
 parse_sarb_releases = function(json) {
   data.table(
     type = map_chr(json, "DataType"),
-    title = trimws(map_chr(json, \(x) x$Indicator %||% NA_character_)),
-    date = parse_sarb_date(map_chr(json, \(x) x$LatestDate %||% NA_character_)),
-    updated = as.Date(map_chr(json, \(x) x$LastPeriod %||% NA_character_), "%Y-%m-%d")
+    title = trimws(pluck_chr(json, "Indicator")),
+    date = parse_sarb_date(pluck_chr(json, "LatestDate")),
+    updated = as.Date(pluck_chr(json, "LastPeriod"), "%Y-%m-%d")
   )
 }
 
@@ -232,15 +232,15 @@ sarb_release_data = function(type) {
 
 parse_sarb_release_data = function(json) {
   # values are formatted like "1\u00a0424\u00a0136" and "8,57"
-  value = map_chr(json, \(x) x$Value %||% NA_character_)
+  value = pluck_chr(json, "Value")
   value = chartr(",", ".", gsub("[[:space:]\u00a0]", "", value))
   dt = as.data.table(list(
     date = parse_sarb_date(map_chr(json, "Period")),
     key = map_chr(json, "TimeSeriesCode"),
     value = as.numeric(value),
-    title = trimws(map_chr(json, \(x) x$MeasureName %||% NA_character_)),
-    section = trimws(map_chr(json, \(x) x$CategoryName %||% NA_character_)),
-    description = trimws(map_chr(json, \(x) x$Description %||% NA_character_))
+    title = trimws(pluck_chr(json, "MeasureName")),
+    section = trimws(pluck_chr(json, "CategoryName")),
+    description = trimws(pluck_chr(json, "Description"))
   ))
   setorderv(dt, c("section", "key", "date"))
   dt[]

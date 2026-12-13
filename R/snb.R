@@ -206,10 +206,10 @@ parse_snb_toc = function(json) {
     data.table(
       topic_id = top$topicId,
       topic = top$title,
-      sub_topic = map_chr(subs, \(s) s$title %||% NA_character_),
-      cube_id = map_chr(subs, \(s) s$cubeId %||% NA_character_),
-      chart_id = map_chr(subs, \(s) s$chartId %||% NA_character_),
-      doc_id = map_chr(subs, \(s) s$docId %||% NA_character_)
+      sub_topic = pluck_chr(subs, "title"),
+      cube_id = pluck_chr(subs, "cubeId"),
+      chart_id = pluck_chr(subs, "chartId"),
+      doc_id = pluck_chr(subs, "docId")
     )
   })
 }

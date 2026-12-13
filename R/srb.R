@@ -354,7 +354,7 @@ parse_srb_forecasts = function(json) {
     as.data.table(list(
       date = as.Date(map_chr(obs, "dt")),
       key = x$external_id,
-      value = map_dbl(obs, \(o) o$value %||% NA_real_),
+      value = pluck_dbl(obs, "value"),
       policy_round = field("policy_round"),
       policy_round_date = as.Date(field("policy_round_end_dtm")),
       cutoff_date = as.Date(field("forecast_cutoff_date")),

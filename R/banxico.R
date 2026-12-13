@@ -99,10 +99,10 @@ parse_banxico_metadata = function(json) {
   data.table(
     id = map_chr(series, "idSerie"),
     title = trimws(gsub("\\s+", " ", map_chr(series, "titulo"))),
-    freq = banxico_freq(map_chr(series, \(x) x$periodicidad %||% NA_character_)),
-    unit = map_chr(series, \(x) x$unidad %||% NA_character_),
-    start = as.Date(map_chr(series, \(x) x$fechaInicio %||% NA_character_), "%d/%m/%Y"),
-    end = as.Date(map_chr(series, \(x) x$fechaFin %||% NA_character_), "%d/%m/%Y")
+    freq = banxico_freq(pluck_chr(series, "periodicidad")),
+    unit = pluck_chr(series, "unidad"),
+    start = as.Date(pluck_chr(series, "fechaInicio"), "%d/%m/%Y"),
+    end = as.Date(pluck_chr(series, "fechaFin"), "%d/%m/%Y")
   )
 }
 

@@ -124,7 +124,7 @@ parse_bde_latest = function(json) {
   # the favoritas resource reports an unknown series with a 200 and a per-series error object
   failed = map_lgl(json, \(x) !is.null(x[["errNum"]]))
   if (any(failed)) {
-    keys = map_chr(json[failed], \(x) x[["codigo"]] %||% NA_character_)
+    keys = pluck_chr(json[failed], "codigo")
     stop(sprintf("Series not found: %s.", toString(keys)), call. = FALSE)
   }
 

@@ -34,3 +34,15 @@ map_chr = function(.x, .f, ...) {
 map_dtr = function(.x, .f, ..., .fill = FALSE, .idcol = NULL) {
   rbindlist(unname(map(.x, .f, ...)), use.names = TRUE, fill = .fill, idcol = .idcol)
 }
+
+pluck_chr = function(.x, .name) {
+  map_chr(.x, \(x) x[[.name]] %||% NA_character_)
+}
+
+pluck_dbl = function(.x, .name) {
+  map_dbl(.x, \(x) x[[.name]] %||% NA_real_)
+}
+
+pluck_int = function(.x, .name) {
+  map_int(.x, \(x) x[[.name]] %||% NA_integer_)
+}

@@ -199,7 +199,7 @@ bcra = function(path, ..., data = \(resp) resp_body_json(resp)$results) {
       "offset",
       start = 0L,
       offset = limit,
-      resp_complete = bcra_is_complete
+      resp_pages = bcra_pages
     ),
     max_reqs = Inf,
     progress = bbk_progress()
@@ -207,9 +207,9 @@ bcra = function(path, ..., data = \(resp) resp_body_json(resp)$results) {
   resps_data(resps, data)
 }
 
-bcra_is_complete = function(resp) {
+bcra_pages = function(resp) {
   page = resp_body_json(resp)$metadata$resultset
-  is.null(page) || page$offset + page$limit >= page$count
+  if (is.null(page)) 1L else max(1L, ceiling(page$count / page$limit))
 }
 
 bcra_error_body = function(resp) {

@@ -311,5 +311,10 @@ srb = function(...) {
 }
 
 srb_error_body = function(resp) {
-  resp_body_string(resp, "UTF-8")
+  if (identical(resp_content_type(resp), "application/json")) {
+    json = resp_body_json(resp)
+    if (is.character(json)) json else json[["message"]]
+  } else {
+    resp_body_string(resp, "UTF-8")
+  }
 }

@@ -408,7 +408,11 @@ bcb_olinda = function(service, resource, ...) {
 }
 
 bcb_error_body = function(resp) {
-  if (!identical(resp_content_type(resp), "text/html")) {
+  type = resp_content_type(resp)
+  if (identical(type, "application/json")) {
+    json = resp_body_json(resp)
+    c(json[["erro"]], json[["error"]], json[["message"]])
+  } else if (!identical(type, "text/html")) {
     resp_body_string(resp, "UTF-8")
   }
 }

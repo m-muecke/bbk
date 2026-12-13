@@ -225,6 +225,16 @@ test_that("srb_swestr errors when the API answers 404 with a body", {
   expect_error(srb_swestr(), class = "httr2_http_404")
 })
 
+test_that("srb_error_body reads the message from JSON error bodies", {
+  order = httr2::response_json(400L, body = "From date must be less than To date.")
+  expect_identical(srb_error_body(order), "From date must be less than To date.")
+  limit = httr2::response_json(
+    429L,
+    body = list(statusCode = 429L, message = "Rate limit is exceeded. Try again in 41 seconds.")
+  )
+  expect_identical(srb_error_body(limit), "Rate limit is exceeded. Try again in 41 seconds.")
+})
+
 test_that("srb_swestr builds the request for each series", {
   urls = character()
   httr2::local_mocked_responses(function(req) {

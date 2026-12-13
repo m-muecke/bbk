@@ -283,3 +283,26 @@ test_that("bcb_error_body drops HTML error pages", {
   html = resp(502L, "text/html", "<html><title>Banco Central do Brasil</title></html>")
   expect_null(bcb_error_body(html))
 })
+
+test_that("bcb_error_body reads the message from JSON error bodies", {
+  range = httr2::response_json(
+    406L,
+    body = list(
+      error = "O sistema aceita uma janela de consulta de, no maximo, 10 anos",
+      message = "Para acessar uma serie de periodicidade diaria, informe a dataInicial",
+      syntax = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json"
+    )
+  )
+  expect_identical(
+    bcb_error_body(range),
+    c(
+      "O sistema aceita uma janela de consulta de, no maximo, 10 anos",
+      "Para acessar uma serie de periodicidade diaria, informe a dataInicial"
+    )
+  )
+  order = httr2::response_json(
+    400L,
+    body = list(erro = "DataFinal deve ser maior ou igual a dataInicial.")
+  )
+  expect_identical(bcb_error_body(order), "DataFinal deve ser maior ou igual a dataInicial.")
+})

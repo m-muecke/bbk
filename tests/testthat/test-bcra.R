@@ -68,15 +68,15 @@ test_that("bcra_data requests each key and follows the pages", {
   )
 })
 
-test_that("bcra_pages counts the pages of a result", {
+test_that("bcra_page_count counts the pages of a result", {
   pages = function(count) {
     resultset = list(count = count, offset = 0L, limit = 1000L)
-    bcra_pages(httr2::response_json(body = list(metadata = list(resultset = resultset))))
+    bcra_page_count(httr2::response_json(body = list(metadata = list(resultset = resultset))))
   }
   expect_identical(pages(0L), 1)
   expect_identical(pages(1000L), 1)
   expect_identical(pages(1001L), 2)
-  expect_identical(bcra_pages(httr2::response_json(body = list(results = list()))), 1L)
+  expect_identical(bcra_page_count(httr2::response_json(body = list(results = list()))), 1L)
 })
 
 test_that("bcra_error_body reads the messages of the API", {

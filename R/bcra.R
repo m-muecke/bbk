@@ -30,13 +30,14 @@ bcra_data = function(key, start_date = NULL, end_date = NULL) {
   end_date = assert_dateish(end_date, null.ok = TRUE)
 
   map_dtr(key, function(x) {
-    json = bcra(
+    req = bcra_request(
       c("estadisticas/v4.0/monetarias", x),
       desde = start_date %&&% format(start_date),
-      hasta = end_date %&&% format(end_date),
-      limit = 3000L,
-      data = \(resp) resp_body_json(resp)$results[[1L]]$detalle
+      hasta = end_date %&&% format(end_date)
     )
+    json = req |>
+      bcra_pages(limit = 3000L) |>
+      resps_data(\(resp) resp_body_json(resp)$results[[1L]]$detalle)
     parse_bcra_data(json, x)
   })
 }
@@ -66,7 +67,9 @@ parse_bcra_data = function(json, key) {
 #' bcra_series()
 #' }
 bcra_series = function() {
-  json = bcra("estadisticas/v4.0/monetarias", limit = 3000L)
+  json = bcra_request("estadisticas/v4.0/monetarias") |>
+    bcra_pages(limit = 3000L) |>
+    resps_data(\(resp) resp_body_json(resp)$results)
   parse_bcra_series(json)
 }
 
@@ -125,7 +128,7 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
     if (!is.null(end_date)) {
       stop("`end_date` requires `currency`.", call. = FALSE)
     }
-    json = bcra(resource, fecha = start_date %&&% format(start_date), data = NULL)
+    json = bcra(resource, fecha = start_date %&&% format(start_date))
     return(parse_bcra_fx_rates(list(json$results)))
   }
   # the API wants both dates or neither and has no rates before 1992
@@ -133,12 +136,14 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
     start_date = start_date %||% as.Date("1992-01-02")
     end_date = end_date %||% Sys.Date()
   }
-  json = bcra(
+  req = bcra_request(
     c(resource, toupper(currency)),
     fechadesde = start_date %&&% format(start_date),
-    fechahasta = end_date %&&% format(end_date),
-    limit = 1000L
+    fechahasta = end_date %&&% format(end_date)
   )
+  json = req |>
+    bcra_pages(limit = 1000L) |>
+    resps_data(\(resp) resp_body_json(resp)$results)
   parse_bcra_fx_rates(json)
 }
 
@@ -172,7 +177,7 @@ parse_bcra_fx_rates = function(json) {
 #' bcra_currencies()
 #' }
 bcra_currencies = function() {
-  json = bcra("estadisticascambiarias/v1.0/Maestros/Divisas", data = NULL)
+  json = bcra("estadisticascambiarias/v1.0/Maestros/Divisas")
   parse_bcra_currencies(json$results)
 }
 
@@ -183,31 +188,34 @@ parse_bcra_currencies = function(json) {
   )
 }
 
-# `data` extracts the records of a page; `NULL` returns the body of an unpaginated resource
-bcra = function(path, ..., data = \(resp) resp_body_json(resp)$results) {
-  req = base_request("https://api.bcra.gob.ar") |>
+bcra = function(path, ...) {
+  bcra_request(path, ...) |>
+    req_perform() |>
+    resp_body_json()
+}
+
+bcra_request = function(path, ...) {
+  base_request("https://api.bcra.gob.ar") |>
     req_url_path_append(path) |>
     req_url_query(...) |>
     req_error(body = bcra_error_body)
-  if (is.null(data)) {
-    return(resp_body_json(req_perform(req)))
-  }
-  limit = list(...)$limit
-  resps = req_perform_iterative(
-    req,
+}
+
+bcra_pages = function(req, limit) {
+  req_perform_iterative(
+    req_url_query(req, limit = limit),
     next_req = iterate_with_offset(
       "offset",
       start = 0L,
       offset = limit,
-      resp_pages = bcra_pages
+      resp_pages = bcra_page_count
     ),
     max_reqs = Inf,
     progress = bbk_progress()
   )
-  resps_data(resps, data)
 }
 
-bcra_pages = function(resp) {
+bcra_page_count = function(resp) {
   page = resp_body_json(resp)$metadata$resultset
   if (is.null(page)) 1L else max(1L, ceiling(page$count / page$limit))
 }

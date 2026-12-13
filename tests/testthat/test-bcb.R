@@ -271,3 +271,15 @@ test_that("bcb survey functions filter by indicator and date range", {
   )
   expect_all_equal(map_chr(urls, \(x) x$query$`$orderby`), "Data")
 })
+
+test_that("bcb_error_body drops HTML error pages", {
+  resp = function(status, type, body) {
+    httr2::response(status, headers = list("content-type" = type), body = charToRaw(body))
+  }
+  text = resp(404L, "text/plain; charset=utf-8", "A serie nao existe!")
+  expect_identical(bcb_error_body(text), "A serie nao existe!")
+  olinda = httr2::response(400L, body = charToRaw('/*{"codigo":400,"mensagem":"Not found"}*/'))
+  expect_identical(bcb_error_body(olinda), '/*{"codigo":400,"mensagem":"Not found"}*/')
+  html = resp(502L, "text/html", "<html><title>Banco Central do Brasil</title></html>")
+  expect_null(bcb_error_body(html))
+})

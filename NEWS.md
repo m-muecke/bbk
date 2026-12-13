@@ -6,6 +6,7 @@
 * `bcb_top5()` no longer fails for periods before March 2010, where some forecasts have no mean or median. These are now `NA`.
 * `bcra_data()`, `bcra_series()`, `bcra_fx_rates()`, and `bcra_currencies()` now support Banco Central de la República Argentina (BCRA) data.
 * `cnb_fx_averages()`, `cnb_fx_forwards()`, `cnb_omo()`, and `cnb_skd()` return the average exchange rates, forward points, open market operations, and short-term bond prices from the CNB API.
+* `cnb_fx_rates()` and the other CNB API functions now show the HTTP status when the CNB answers with an error that isn't JSON, such as a gateway error page, instead of failing to parse the error body.
 * `nyfed_rates()`, `nyfed_repo()`, and `nyfed_soma()` now support Federal Reserve Bank of New York (NY Fed) data: its reference rates such as SOFR and EFFR, repo and reverse repo operations, and System Open Market Account holdings.
 * `sarb_data()`, `sarb_indicators()`, and `sarb_rates()` now support South African Reserve Bank (SARB) data (#61).
 * `sarb_indicators()` gains `type = "rate_changes"` for the latest change in the policy rate and the prime lending rate.

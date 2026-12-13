@@ -440,7 +440,9 @@ cnb = function(resource, ...) {
 }
 
 cnb_error_body = function(resp) {
-  resp_body_json(resp)$description
+  if (resp_is_json(resp)) {
+    resp_body_json(resp)$description
+  }
 }
 
 #' Fetch Czech National Bank (CNB) ARAD time series data

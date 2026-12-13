@@ -133,6 +133,18 @@ test_that("parse_cnb_czeonia handles no rates", {
   expect_integer(actual$volume)
 })
 
+test_that("cnb_error_body only parses JSON error bodies", {
+  json = httr2::response_json(400L, body = list(description = "Field: date; Value: notadate"))
+  expect_identical(cnb_error_body(json), "Field: date; Value: notadate")
+  html = httr2::response(
+    502L,
+    headers = list("content-type" = "text/html"),
+    body = charToRaw("<html><body>Bad Gateway</body></html>")
+  )
+  expect_null(cnb_error_body(html))
+  expect_null(cnb_error_body(httr2::response(500L, body = raw())))
+})
+
 test_that("cnb_data input validation works", {
   expect_error(cnb_data(api_key = "x"), "Exactly one")
   expect_error(cnb_data("a", set_id = "b", api_key = "x"), "Exactly one")

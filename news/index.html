@@ -49,6 +49,8 @@
 <li>
 <code><a href="../reference/bcb_data.html">bcb_data()</a></code> and the other BCB functions no longer include the HTML page that the BCB serves during outages in their error message, which now shows only the HTTP status.</li>
 <li>
+<code><a href="../reference/bcb_data.html">bcb_data()</a></code>, <code><a href="../reference/srb_data.html">srb_data()</a></code>, and the other BCB and SRb functions now show only the message of a JSON error, such as a start date after the end date or the SRb rate limit, instead of the raw JSON.</li>
+<li>
 <code><a href="../reference/bcb_top5.html">bcb_top5()</a></code> no longer fails for periods before March 2010, where some forecasts have no mean or median. These are now <code>NA</code>.</li>
 <li>
 <code><a href="../reference/sarb_data.html">sarb_data()</a></code>, <code><a href="../reference/sarb_indicators.html">sarb_indicators()</a></code>, and <code><a href="../reference/sarb_rates.html">sarb_rates()</a></code> now support South African Reserve Bank (SARB) data (<a href="https://github.com/m-muecke/bbk/issues/61" class="external-link">#61</a>).</li>

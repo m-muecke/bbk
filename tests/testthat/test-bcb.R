@@ -150,6 +150,14 @@ test_that("parse_bcb_top5 handles the Selic resource's lower-case schema", {
   expect_match(actual$reference, "^R[0-9]+/[0-9]{4}$")
 })
 
+test_that("parse_bcb_top5 handles a missing mean or median", {
+  row = function(...) list(Indicador = "IPCA", Data = "2001-11-06", DataReferencia = "06/2002", ...)
+  json = list(value = list(row(Media = NULL, Mediana = 3.1), row(Media = 3.2, Mediana = NULL)))
+  actual = parse_bcb_top5(json)
+  expect_identical(actual$mean, c(NA, 3.2))
+  expect_identical(actual$median, c(3.1, NA))
+})
+
 test_that("parse_bcb_top5 handles empty response", {
   json = jsonlite::fromJSON(test_path("fixtures", "bcb-top5.json"), simplifyVector = FALSE)
   actual = parse_bcb_top5(list(value = list()))

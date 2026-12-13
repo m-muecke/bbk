@@ -1,0 +1,28 @@
+{
+ "forwardPoints": [
+  {
+   "validFor": "2026-12-10",
+   "ccyPair": "EUR_TO_CZK",
+   "maturity": "THREE_MONTH",
+   "forwardPoints": 55.21
+  },
+  {
+   "validFor": "2026-12-10",
+   "ccyPair": "EUR_TO_CZK",
+   "maturity": "SIX_MONTH",
+   "forwardPoints": 115.46
+  },
+  {
+   "validFor": "2026-12-10",
+   "ccyPair": "USD_TO_CZK",
+   "maturity": "THREE_MONTH",
+   "forwardPoints": -36.51
+  },
+  {
+   "validFor": "2026-12-10",
+   "ccyPair": "USD_TO_CZK",
+   "maturity": "SIX_MONTH",
+   "forwardPoints": -79.68
+  }
+ ]
+}

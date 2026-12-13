@@ -12,12 +12,14 @@ sarb_indicators(type = "real")
 \arguments{
 \item{type}{(\code{character(1)})\cr
 The set of indicators to query. One of \code{"real"} for the real sector, \code{"fiscal"},
-\code{"financial"}, \code{"external"}, \code{"population"}, \code{"business_cycles"}, or \code{"other"} for
-indicators outside the SDDS. Default \code{"real"}.}
+\code{"financial"}, \code{"external"}, \code{"population"}, \code{"business_cycles"}, \code{"other"} for
+indicators outside the SDDS, or \code{"rate_changes"} for the latest change in the policy rate and
+the prime lending rate. Default \code{"real"}.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the latest values of each indicator, usually the
-two most recent periods. The \code{key} column holds the series key that \code{\link[=sarb_data]{sarb_data()}} accepts.
+two most recent periods. The \code{key} column holds the series key that \code{\link[=sarb_data]{sarb_data()}} accepts,
+which for \code{"rate_changes"} returns the full history of changes.
 }
 \description{
 Retrieve the latest values of the economic and financial indicators for South Africa from the
@@ -30,6 +32,9 @@ Standard (SDDS) of the International Monetary Fund.
 sarb_indicators()
 
 sarb_indicators("external")
+
+# latest change in the policy rate and the prime lending rate
+sarb_indicators("rate_changes")
 }
 \dontshow{\}) # examplesIf}
 }
@@ -44,6 +49,8 @@ Other data:
 \code{\link[=bcb_inflation]{bcb_inflation()}},
 \code{\link[=bcb_selic]{bcb_selic()}},
 \code{\link[=bcb_top5]{bcb_top5()}},
+\code{\link[=bcra_data]{bcra_data()}},
+\code{\link[=bcra_fx_rates]{bcra_fx_rates()}},
 \code{\link[=bde_data]{bde_data()}},
 \code{\link[=bde_latest]{bde_latest()}},
 \code{\link[=bdf_codelist]{bdf_codelist()}},
@@ -57,20 +64,29 @@ Other data:
 \code{\link[=boj_data]{boj_data()}},
 \code{\link[=cnb_czeonia]{cnb_czeonia()}},
 \code{\link[=cnb_data]{cnb_data()}},
+\code{\link[=cnb_fx_averages]{cnb_fx_averages()}},
+\code{\link[=cnb_fx_forwards]{cnb_fx_forwards()}},
 \code{\link[=cnb_fx_other_rates]{cnb_fx_other_rates()}},
 \code{\link[=cnb_fx_rates]{cnb_fx_rates()}},
+\code{\link[=cnb_omo]{cnb_omo()}},
 \code{\link[=cnb_pribor]{cnb_pribor()}},
+\code{\link[=cnb_skd]{cnb_skd()}},
 \code{\link[=ecb_data]{ecb_data()}},
 \code{\link[=nbb_data]{nbb_data()}},
 \code{\link[=nbp_fx_rates]{nbp_fx_rates()}},
 \code{\link[=nbp_gold]{nbp_gold()}},
 \code{\link[=nob_data]{nob_data()}},
+\code{\link[=nyfed_rates]{nyfed_rates()}},
+\code{\link[=nyfed_repo]{nyfed_repo()}},
+\code{\link[=nyfed_soma]{nyfed_soma()}},
 \code{\link[=onb_data]{onb_data()}},
 \code{\link[=sarb_data]{sarb_data()}},
 \code{\link[=sarb_rates]{sarb_rates()}},
+\code{\link[=sarb_release_data]{sarb_release_data()}},
 \code{\link[=snb_data]{snb_data()}},
 \code{\link[=srb_cross_rates]{srb_cross_rates()}},
 \code{\link[=srb_data]{srb_data()}},
+\code{\link[=srb_forecasts]{srb_forecasts()}},
 \code{\link[=srb_swestr]{srb_swestr()}}
 }
 \concept{data}

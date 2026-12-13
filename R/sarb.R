@@ -118,10 +118,12 @@ parse_sarb_date = function(x) {
 #'
 #' @param type (`character(1)`)\cr
 #'   The set of indicators to query. One of `"real"` for the real sector, `"fiscal"`,
-#'   `"financial"`, `"external"`, `"population"`, `"business_cycles"`, or `"other"` for
-#'   indicators outside the SDDS. Default `"real"`.
+#'   `"financial"`, `"external"`, `"population"`, `"business_cycles"`, `"other"` for
+#'   indicators outside the SDDS, or `"rate_changes"` for the latest change in the policy rate and
+#'   the prime lending rate. Default `"real"`.
 #' @returns A [data.table::data.table()] with the latest values of each indicator, usually the
-#'   two most recent periods. The `key` column holds the series key that [sarb_data()] accepts.
+#'   two most recent periods. The `key` column holds the series key that [sarb_data()] accepts,
+#'   which for `"rate_changes"` returns the full history of changes.
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family data
 #' @export
@@ -130,11 +132,23 @@ parse_sarb_date = function(x) {
 #' sarb_indicators()
 #'
 #' sarb_indicators("external")
+#'
+#' # latest change in the policy rate and the prime lending rate
+#' sarb_indicators("rate_changes")
 #' }
 sarb_indicators = function(type = "real") {
   assert_choice(
     type,
-    c("real", "fiscal", "financial", "external", "population", "business_cycles", "other")
+    c(
+      "real",
+      "fiscal",
+      "financial",
+      "external",
+      "population",
+      "business_cycles",
+      "other",
+      "rate_changes"
+    )
   )
   resource = switch(
     type,
@@ -144,7 +158,8 @@ sarb_indicators = function(type = "real") {
     external = "EconFinDataForSA/GetExternalSectorData",
     population = "EconFinDataForSA/GetPopulationData",
     business_cycles = "EconFinDataForSA/GetBusinessCyclesData",
-    other = "OtherIndicators"
+    other = "OtherIndicators",
+    rate_changes = "OtherIndicators/HistoricalDatesOfRateChanges"
   )
   parse_sarb_indicators(sarb(resource))
 }
@@ -159,6 +174,76 @@ parse_sarb_indicators = function(json) {
     unit = trimws(map_chr(json, \(x) x$UnitOfMeasure %||% NA_character_)),
     source = trimws(map_chr(json, \(x) x$PublishingAgency %||% NA_character_))
   ))
+}
+
+#' Fetch South African Reserve Bank (SARB) releases
+#'
+#' Retrieve the data sets of the monthly release of selected data from the South African Reserve
+#' Bank web API, such as money and banking, international economic data, and credit aggregates.
+#'
+#' @returns A [data.table::data.table()] with one row per data set. The `type` column holds the
+#'   code that [sarb_release_data()] accepts, `date` the latest period covered, and `updated` the
+#'   date of the latest release.
+#' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
+#' @family metadata
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' sarb_releases()
+#' }
+sarb_releases = function() {
+  parse_sarb_releases(sarb("ReleaseOfSelectedData"))
+}
+
+parse_sarb_releases = function(json) {
+  data.table(
+    type = map_chr(json, "DataType"),
+    title = trimws(map_chr(json, \(x) x$Indicator %||% NA_character_)),
+    date = parse_sarb_date(map_chr(json, \(x) x$LatestDate %||% NA_character_)),
+    updated = as.Date(map_chr(json, \(x) x$LastPeriod %||% NA_character_), "%Y-%m-%d")
+  )
+}
+
+#' Fetch South African Reserve Bank (SARB) release data
+#'
+#' Retrieve the latest values of a data set in the monthly release of selected data from the South
+#' African Reserve Bank web API.
+#'
+#' @param type (`character(1)`)\cr
+#'   The code of the data set to query (e.g., `"MRDMA"` for money and banking). See
+#'   [sarb_releases()] for the available data sets.
+#' @returns A [data.table::data.table()] with the latest values of each series, usually the four
+#'   most recent periods. The `key` column holds the series key that [sarb_data()] accepts. A
+#'   `type` that the SARB doesn't know returns no rows, because the API doesn't report it as an
+#'   error.
+#' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' # money and banking
+#' sarb_release_data("MRDMA")
+#' }
+sarb_release_data = function(type) {
+  assert_string(type, min.chars = 1L)
+  json = sarb("ReleaseOfSelectedData/MonthlyIndicators", toupper(type))
+  parse_sarb_release_data(json)
+}
+
+parse_sarb_release_data = function(json) {
+  # values are formatted like "1\u00a0424\u00a0136" and "8,57"
+  value = map_chr(json, \(x) x$Value %||% NA_character_)
+  value = chartr(",", ".", gsub("[[:space:]\u00a0]", "", value))
+  dt = as.data.table(list(
+    date = parse_sarb_date(map_chr(json, "Period")),
+    key = map_chr(json, "TimeSeriesCode"),
+    value = as.numeric(value),
+    title = trimws(map_chr(json, \(x) x$MeasureName %||% NA_character_)),
+    section = trimws(map_chr(json, \(x) x$CategoryName %||% NA_character_)),
+    description = trimws(map_chr(json, \(x) x$Description %||% NA_character_))
+  ))
+  setorderv(dt, c("section", "key", "date"))
+  dt[]
 }
 
 sarb = function(...) {

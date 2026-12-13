@@ -1,0 +1,26 @@
+{
+ "status": 200,
+ "results": {
+  "fecha": "2026-12-10",
+  "detalle": [
+   {
+    "codigoMoneda": "ARS",
+    "descripcion": "PESO",
+    "tipoPase": 0.000614,
+    "tipoCotizacion": 0.0
+   },
+   {
+    "codigoMoneda": "AUD",
+    "descripcion": "DOLAR AUSTRALIA",
+    "tipoPase": 0.6516,
+    "tipoCotizacion": 1060.8048
+   },
+   {
+    "codigoMoneda": "AWG",
+    "descripcion": "FLORIN (ANTILLAS HOLANDESAS)",
+    "tipoPase": 0.558659,
+    "tipoCotizacion": 909.497207
+   }
+  ]
+ }
+}

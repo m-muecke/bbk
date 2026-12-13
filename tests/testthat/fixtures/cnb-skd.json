@@ -1,0 +1,31 @@
+{
+ "skds": [
+  {
+   "settlementDate": "2026-12-10",
+   "isin": "CZ0001007678",
+   "issueCode": "20904938",
+   "issueName": "SPP 52T 10/04",
+   "nominalValueCZK": "1000000",
+   "averagePriceToValue": 99.20846,
+   "nominalValueOfSettlementCZK": null
+  },
+  {
+   "settlementDate": "2026-12-10",
+   "isin": "CZ0001007801",
+   "issueCode": "21510943",
+   "issueName": "SPP 52T 16/10",
+   "nominalValueCZK": "1000000",
+   "averagePriceToValue": 99.095,
+   "nominalValueOfSettlementCZK": null
+  },
+  {
+   "settlementDate": "2026-12-10",
+   "isin": "CZ0001007736",
+   "issueCode": "21607941",
+   "issueName": "SPP 52T 17/07",
+   "nominalValueCZK": "1000000",
+   "averagePriceToValue": 97.97771,
+   "nominalValueOfSettlementCZK": null
+  }
+ ]
+}

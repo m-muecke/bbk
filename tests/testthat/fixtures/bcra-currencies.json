@@ -1,0 +1,17 @@
+{
+ "status": 200,
+ "results": [
+  {
+   "codigo": "ARS",
+   "denominacion": "PESO"
+  },
+  {
+   "codigo": "ATS",
+   "denominacion": "CHELINES AUSTRIACOS"
+  },
+  {
+   "codigo": "AUD",
+   "denominacion": "DOLAR AUSTRALIA"
+  }
+ ]
+}

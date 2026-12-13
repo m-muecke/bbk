@@ -1,0 +1,37 @@
+{
+ "data": [
+  {
+   "series_id": "SEQGDPNAASA",
+   "metadata": {
+    "decimals": 0,
+    "start_date": "1981-03-31",
+    "description": "GDP",
+    "source_agency": "Statistics Sweden and the Riksbank",
+    "unit": "Million, SEK, constant prices",
+    "note": "Reference year at time of publication. Seasonal and calendar adjusted data. 2020:2 excluded because the Riksbank based its analysis on two different scenarios, rather than one specific forecast."
+   }
+  },
+  {
+   "series_id": "SEQGDPNAYSA",
+   "metadata": {
+    "decimals": 2,
+    "start_date": "1981-03-31",
+    "description": "GDP",
+    "source_agency": "Statistics Sweden and the Riksbank",
+    "unit": "Annual percentage change, constant prices",
+    "note": "Seasonal and calendar adjusted data. 2020:2 excluded because the Riksbank based its analysis on two different scenarios, rather than one specific forecast."
+   }
+  },
+  {
+   "series_id": "SEQGDPNAACA",
+   "metadata": {
+    "decimals": 0,
+    "start_date": "1981-03-31",
+    "description": "GDP",
+    "source_agency": "Statistics Sweden and the Riksbank",
+    "unit": "Million, SEK, constant prices",
+    "note": "Reference year at time of publication. Calendar adjusted data. 2020:2 excluded because the Riksbank based its analysis on two different scenarios, rather than one specific forecast."
+   }
+  }
+ ]
+}

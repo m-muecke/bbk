@@ -4,7 +4,13 @@
 * `bcb_data()` and the other BCB functions no longer include the HTML page that the BCB serves during outages in their error message, which now shows only the HTTP status.
 * `bcb_data()`, `srb_data()`, and the other BCB and SRb functions now show only the message of a JSON error, such as a start date after the end date or the SRb rate limit, instead of the raw JSON.
 * `bcb_top5()` no longer fails for periods before March 2010, where some forecasts have no mean or median. These are now `NA`.
+* `bcra_data()`, `bcra_series()`, `bcra_fx_rates()`, and `bcra_currencies()` now support Banco Central de la República Argentina (BCRA) data.
+* `cnb_fx_averages()`, `cnb_fx_forwards()`, `cnb_omo()`, and `cnb_skd()` return the average exchange rates, forward points, open market operations, and short-term bond prices from the CNB API.
+* `nyfed_rates()`, `nyfed_repo()`, and `nyfed_soma()` now support Federal Reserve Bank of New York (NY Fed) data: its reference rates such as SOFR and EFFR, repo and reverse repo operations, and System Open Market Account holdings.
 * `sarb_data()`, `sarb_indicators()`, and `sarb_rates()` now support South African Reserve Bank (SARB) data (#61).
+* `sarb_indicators()` gains `type = "rate_changes"` for the latest change in the policy rate and the prime lending rate.
+* `sarb_releases()` and `sarb_release_data()` return the data sets of the SARB monthly release of selected data and their latest values.
+* `srb_forecasts()` returns the forecasts and outcomes of each Riksbank policy round from the Sveriges Riksbank monetary policy data API, and `srb_series()` gains `type = "forecasts"` to list their series.
 * `srb_swestr()` returns the Swedish krona Short Term Rate (SWESTR), its compounded averages, and its index from the Sveriges Riksbank SWESTR API.
 
 # bbk 0.14.0

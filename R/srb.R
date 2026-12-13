@@ -38,10 +38,13 @@ srb_data = function(series, start_date = NULL, end_date = NULL) {
 
 #' Fetch Sveriges Riksbank (SRb) series metadata
 #'
-#' Retrieve available series or group metadata from the Sveriges Riksbank SWEA API.
+#' Retrieve available series or group metadata from the Sveriges Riksbank SWEA API, or the series
+#' of the monetary policy data API.
 #'
 #' @param type (`character(1)`)\cr
-#'   The type of metadata to query. One of `"series"` or `"groups"`. Default `"series"`.
+#'   The type of metadata to query. One of `"series"` or `"groups"` for the SWEA series that
+#'   [srb_data()] accepts and their groups, or `"forecasts"` for the series that [srb_forecasts()]
+#'   accepts. Default `"series"`.
 #' @returns A [data.table::data.table()] with the requested metadata.
 #' @source <https://developer.api.riksbank.se/>
 #' @family metadata
@@ -49,14 +52,30 @@ srb_data = function(series, start_date = NULL, end_date = NULL) {
 #' @examplesIf curl::has_internet()
 #' \donttest{
 #' srb_series()
+#'
+#' # series with forecasts
+#' srb_series("forecasts")
 #' }
 srb_series = function(type = "series") {
-  assert_choice(type, c("series", "groups"))
-  if (type == "series") {
-    parse_srb_series(srb("Series"))
-  } else {
-    parse_srb_groups(srb("Groups"))
+  assert_choice(type, c("series", "groups", "forecasts"))
+  switch(
+    type,
+    series = parse_srb_series(srb("Series")),
+    groups = parse_srb_groups(srb("Groups")),
+    forecasts = parse_srb_forecast_series(srb_query(srb_policy_url, "forecasts/series_ids"))
+  )
+}
+
+parse_srb_forecast_series = function(json) {
+  start_date = NULL
+  dt = map_dtr(json$data, function(x) {
+    setDT(c(list(series_id = x$series_id), map(x$metadata, \(v) v %||% NA_character_)))
+  })
+  if (nrow(dt) == 0L) {
+    return(data.table(series_id = character()))
   }
+  dt[, let(start_date = as.Date(start_date))]
+  dt[]
 }
 
 parse_srb_data = function(json, series) {
@@ -219,7 +238,8 @@ srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL) {
     SWESTRINDEX = "index/SWESTRINDEX",
     file.path("avg", series)
   )
-  json = srb_swestr_request(
+  json = srb_query(
+    "https://api.riksbank.se/swestr/v1",
     path,
     fromDate = format(start_date),
     toDate = end_date %&&% format(end_date)
@@ -282,19 +302,103 @@ srb_swestr_empty = function(series) {
   dt[]
 }
 
-srb_swestr_request = function(path, ...) {
-  resp = base_request("https://api.riksbank.se/swestr/v1") |>
+#' Fetch Sveriges Riksbank (SRb) forecasts
+#'
+#' Retrieve the forecasts and outcomes that the Riksbank publishes with its monetary policy
+#' decisions from the Sveriges Riksbank monetary policy data API. Each policy round has its own
+#' vintage of a series, which holds the outcomes known at the time and the forecast made from
+#' them.
+#'
+#' @param series (`character(1)`)\cr
+#'   The series ID to query (e.g., `"SEQGDPNAYCA"` for GDP growth). See `srb_series("forecasts")`
+#'   for available series.
+#' @param policy_round (`character(1)` | `NULL`)\cr
+#'   The policy round to query, as the year and the number of the round in that year (e.g.,
+#'   `"2024:3"`). If `NULL`, all policy rounds are returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested data. The `policy_round` and
+#'   `policy_round_date` columns identify the vintage, and `forecast` is `TRUE` for observations
+#'   after its `cutoff_date`, which are forecasts rather than outcomes. A `series` or
+#'   `policy_round` that the Riksbank doesn't know returns no rows.
+#' @source <https://developer.api.riksbank.se/>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' # GDP growth forecast of one policy round
+#' srb_forecasts("SEQGDPNAYCA", policy_round = "2024:3")
+#'
+#' # policy rate forecasts of all policy rounds
+#' srb_forecasts("SEQRATENAYNA")
+#' }
+srb_forecasts = function(series, policy_round = NULL) {
+  assert_string(series, min.chars = 1L)
+  assert_string(policy_round, pattern = "^\\d{4}:\\d+$", null.ok = TRUE)
+
+  # the API rejects a percent-encoded colon
+  json = srb_query(
+    srb_policy_url,
+    "forecasts",
+    series = toupper(series),
+    policy_round_name = policy_round %&&% I(policy_round)
+  )
+  parse_srb_forecasts(json)
+}
+
+parse_srb_forecasts = function(json) {
+  dt = map_dtr(json$data, function(x) {
+    # a single policy round is returned as one vintage rather than a list of them
+    vintages = if (is.null(x$vintages$metadata)) x$vintages else list(x$vintages)
+    n = lengths(map(vintages, "observations"))
+    obs = unlist(map(vintages, "observations"), recursive = FALSE)
+    field = \(name) rep(map_chr(vintages, \(v) v$metadata[[name]] %||% NA_character_), n)
+    as.data.table(list(
+      date = as.Date(map_chr(obs, "dt")),
+      key = x$external_id,
+      value = map_dbl(obs, \(o) o$value %||% NA_real_),
+      policy_round = field("policy_round"),
+      policy_round_date = as.Date(field("policy_round_end_dtm")),
+      cutoff_date = as.Date(field("forecast_cutoff_date")),
+      title = x$metadata$description %||% NA_character_,
+      unit = x$metadata$unit %||% NA_character_
+    ))
+  })
+  if (nrow(dt) == 0L) {
+    return(as.data.table(list(
+      date = as.Date(character()),
+      key = character(),
+      value = numeric(),
+      policy_round = character(),
+      policy_round_date = as.Date(character()),
+      cutoff_date = as.Date(character()),
+      forecast = logical(),
+      title = character(),
+      unit = character()
+    )))
+  }
+  date = cutoff_date = NULL
+  dt[, let(forecast = date > cutoff_date)]
+  setcolorder(dt, "forecast", after = "cutoff_date")
+  setorderv(dt, c("policy_round_date", "date"))
+  dt[]
+}
+
+srb_policy_url = "https://api.riksbank.se/monetary_policy_data/v1"
+
+# the SWESTR and monetary policy data APIs answer 404 without a body when nothing matches, and the
+# latter sends its JSON without a content type
+srb_query = function(url, path, ...) {
+  resp = base_request(url) |>
     req_url_path_append(path) |>
     req_url_query(...) |>
-    req_error(is_error = srb_swestr_is_error, body = srb_error_body) |>
+    req_error(is_error = srb_is_error, body = srb_error_body) |>
     req_perform()
   if (!resp_has_body(resp)) {
     return(list())
   }
-  resp_body_json(resp)
+  resp_body_json(resp, check_type = FALSE)
 }
 
-srb_swestr_is_error = function(resp) {
+srb_is_error = function(resp) {
   status = resp_status(resp)
   status >= 400L && !(status == 404L && !resp_has_body(resp))
 }

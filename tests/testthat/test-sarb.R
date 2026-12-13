@@ -124,7 +124,56 @@ test_that("parse_sarb_indicators handles empty response", {
   expect_identical(lapply(actual, class), lapply(parse_sarb_indicators(json), class))
 })
 
-test_that("sarb_rates and sarb_indicators request the resource for each type", {
+test_that("parse_sarb_releases works", {
+  json = jsonlite::fromJSON(test_path("fixtures", "sarb-releases.json"), simplifyVector = FALSE)
+  actual = parse_sarb_releases(json)
+  expect_names(names(actual), identical.to = c("type", "title", "date", "updated"))
+  expect_identical(actual$type, c("MRDMA", "MRDBM", "MRDIE", "CDACSQ"))
+  expect_identical(actual$title[[1L]], "Money and banking")
+  expect_identical(actual$date, as.Date(c(rep("2026-10-31", 3L), "2026-09-30")))
+  expect_identical(actual$updated[[1L]], as.Date("2026-12-07"))
+})
+
+test_that("parse_sarb_releases handles empty response", {
+  json = jsonlite::fromJSON(test_path("fixtures", "sarb-releases.json"), simplifyVector = FALSE)
+  actual = parse_sarb_releases(list())
+  expect_data_table(actual, nrows = 0L)
+  expect_identical(lapply(actual, class), lapply(parse_sarb_releases(json), class))
+})
+
+test_that("sarb_release_data input validation works", {
+  expect_error(sarb_release_data())
+  expect_error(sarb_release_data(1L))
+  expect_error(sarb_release_data(""))
+  expect_error(sarb_release_data(c("MRDMA", "MRDBM")))
+})
+
+test_that("parse_sarb_release_data works", {
+  json = jsonlite::fromJSON(test_path("fixtures", "sarb-release-data.json"), simplifyVector = FALSE)
+  actual = parse_sarb_release_data(json)
+  expect_names(
+    names(actual),
+    identical.to = c("date", "key", "value", "title", "section", "description")
+  )
+  expect_data_table(actual, nrows = 5L)
+  expect_set_equal(actual$date, as.Date("2026-07-31"))
+  m0 = actual[key == "MON0088A"]
+  expect_identical(m0$value, 552305)
+  expect_identical(m0$title, "M0")
+  expect_identical(m0$section, "Monetary aggregates (R millions)")
+  expect_identical(actual[key == "MON0150A"]$value, 1424136)
+  expect_identical(actual[key == "MON0088P"]$value, 14.52)
+  expect_identical(sum(is.na(actual$value)), 1L)
+})
+
+test_that("parse_sarb_release_data handles empty response", {
+  json = jsonlite::fromJSON(test_path("fixtures", "sarb-release-data.json"), simplifyVector = FALSE)
+  actual = parse_sarb_release_data(list())
+  expect_data_table(actual, nrows = 0L)
+  expect_identical(lapply(actual, class), lapply(parse_sarb_release_data(json), class))
+})
+
+test_that("sarb_rates, sarb_indicators, and the releases request the resource for each type", {
   urls = character()
   httr2::local_mocked_responses(function(req) {
     urls <<- c(urls, req$url)
@@ -134,6 +183,9 @@ test_that("sarb_rates and sarb_indicators request the resource for each type", {
   sarb_rates("fx_monthly")
   sarb_indicators()
   sarb_indicators("other")
+  sarb_indicators("rate_changes")
+  sarb_releases()
+  sarb_release_data("mrdma")
   base = "https://custom.resbank.co.za/SarbWebApi/WebIndicators"
   expect_identical(
     urls,
@@ -143,7 +195,10 @@ test_that("sarb_rates and sarb_indicators request the resource for each type", {
         "HomePageRates",
         "HistoricalExchangeRatesMonthly",
         "EconFinDataForSA/GetRealSectorData",
-        "OtherIndicators"
+        "OtherIndicators",
+        "OtherIndicators/HistoricalDatesOfRateChanges",
+        "ReleaseOfSelectedData",
+        "ReleaseOfSelectedData/MonthlyIndicators/MRDMA"
       )
     )
   )

@@ -1,0 +1,46 @@
+{
+ "averages": [
+  {
+   "month": "JAN",
+   "average": 25.162,
+   "year": 2025,
+   "currencyCode": "EUR",
+   "amount": 1
+  },
+  {
+   "month": "FEB",
+   "average": 25.076,
+   "year": 2025,
+   "currencyCode": "EUR",
+   "amount": 1
+  },
+  {
+   "month": "DEC",
+   "average": 24.26,
+   "year": 2025,
+   "currencyCode": "EUR",
+   "amount": 1
+  },
+  {
+   "month": "JAN",
+   "average": 24.303,
+   "year": 2025,
+   "currencyCode": "USD",
+   "amount": 1
+  },
+  {
+   "month": "FEB",
+   "average": 24.082,
+   "year": 2025,
+   "currencyCode": "USD",
+   "amount": 1
+  },
+  {
+   "month": "DEC",
+   "average": 20.725,
+   "year": 2025,
+   "currencyCode": "USD",
+   "amount": 1
+  }
+ ]
+}

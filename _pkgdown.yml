@@ -19,6 +19,13 @@ reference:
       - ecb_dimension
       - ecb_metadata
 
+  - subtitle: Banco Central de la República Argentina (BCRA)
+    contents:
+      - bcra_data
+      - bcra_fx_rates
+      - bcra_series
+      - bcra_currencies
+
   - subtitle: Banco Central do Brasil (BCB)
     contents:
       - bcb_data
@@ -87,12 +94,22 @@ reference:
       - cnb_data
       - cnb_fx_rates
       - cnb_fx_other_rates
+      - cnb_fx_averages
+      - cnb_fx_forwards
       - cnb_pribor
       - cnb_czeonia
+      - cnb_omo
+      - cnb_skd
       - cnb_dimension
       - cnb_indicators
       - cnb_snapshots
       - cnb_tree
+
+  - subtitle: Federal Reserve Bank of New York (NY Fed)
+    contents:
+      - nyfed_rates
+      - nyfed_repo
+      - nyfed_soma
 
   - subtitle: National Bank of Belgium (NBB)
     contents:
@@ -125,12 +142,15 @@ reference:
       - sarb_data
       - sarb_rates
       - sarb_indicators
+      - sarb_release_data
+      - sarb_releases
 
   - subtitle: Sveriges Riksbank (SRb)
     contents:
       - srb_data
       - srb_series
       - srb_swestr
+      - srb_forecasts
       - srb_cross_rates
       - srb_calendar
 

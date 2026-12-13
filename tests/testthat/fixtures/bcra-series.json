@@ -1,0 +1,48 @@
+{
+ "status": 200,
+ "metadata": {
+  "resultset": {
+   "count": 3,
+   "offset": 0,
+   "limit": 3000
+  }
+ },
+ "results": [
+  {
+   "idVariable": 1,
+   "descripcion": "Reservas internacionales",
+   "categoria": "Principales Variables",
+   "tipoSerie": "Saldos",
+   "periodicidad": "D",
+   "unidadExpresion": "En millones de USD",
+   "moneda": "ME",
+   "primerFechaInformada": "1996-01-03",
+   "ultFechaInformada": "2026-12-09",
+   "ultValorInformado": 49321.0
+  },
+  {
+   "idVariable": 4,
+   "descripcion": "Tipo de cambio minorista (promedio vendedor)",
+   "categoria": "Principales Variables",
+   "tipoSerie": "Tipo de cambio",
+   "periodicidad": "D",
+   "unidadExpresion": "Pesos argentinos por dólar estadounidense",
+   "moneda": "ML",
+   "primerFechaInformada": "2010-06-01",
+   "ultFechaInformada": "2026-12-11",
+   "ultValorInformado": 1654.49
+  },
+  {
+   "idVariable": 1761,
+   "descripcion": "Tasa de interés de adelantos en cuenta corriente otorgados al sector privado a tasa fija distinta de cero, con acuerdo",
+   "categoria": "Tasas de interés de préstamos",
+   "tipoSerie": "Tasa de interés",
+   "periodicidad": "M",
+   "unidadExpresion": "En porcentaje nominal anual",
+   "moneda": "ME",
+   "primerFechaInformada": "2018-01-31",
+   "ultFechaInformada": null,
+   "ultValorInformado": null
+  }
+ ]
+}

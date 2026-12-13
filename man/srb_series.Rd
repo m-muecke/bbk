@@ -11,18 +11,24 @@ srb_series(type = "series")
 }
 \arguments{
 \item{type}{(\code{character(1)})\cr
-The type of metadata to query. One of \code{"series"} or \code{"groups"}. Default \code{"series"}.}
+The type of metadata to query. One of \code{"series"} or \code{"groups"} for the SWEA series that
+\code{\link[=srb_data]{srb_data()}} accepts and their groups, or \code{"forecasts"} for the series that \code{\link[=srb_forecasts]{srb_forecasts()}}
+accepts. Default \code{"series"}.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested metadata.
 }
 \description{
-Retrieve available series or group metadata from the Sveriges Riksbank SWEA API.
+Retrieve available series or group metadata from the Sveriges Riksbank SWEA API, or the series
+of the monetary policy data API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
 \donttest{
 srb_series()
+
+# series with forecasts
+srb_series("forecasts")
 }
 \dontshow{\}) # examplesIf}
 }
@@ -32,6 +38,8 @@ Other metadata:
 \code{\link[=bbk_dimension]{bbk_dimension()}},
 \code{\link[=bbk_metadata]{bbk_metadata()}},
 \code{\link[=bcb_currencies]{bcb_currencies()}},
+\code{\link[=bcra_currencies]{bcra_currencies()}},
+\code{\link[=bcra_series]{bcra_series()}},
 \code{\link[=bdf_dimension]{bdf_dimension()}},
 \code{\link[=bdp_dataset]{bdp_dataset()}},
 \code{\link[=bdp_dimension]{bdp_dimension()}},
@@ -57,6 +65,7 @@ Other metadata:
 \code{\link[=onb_hierarchy]{onb_hierarchy()}},
 \code{\link[=onb_metadata]{onb_metadata()}},
 \code{\link[=onb_toc]{onb_toc()}},
+\code{\link[=sarb_releases]{sarb_releases()}},
 \code{\link[=snb_dimension]{snb_dimension()}},
 \code{\link[=snb_metadata]{snb_metadata()}},
 \code{\link[=snb_toc]{snb_toc()}},

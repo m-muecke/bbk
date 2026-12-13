@@ -1,0 +1,46 @@
+{
+ "soma": {
+  "holdings": [
+   {
+    "asOfDate": "2026-12-09",
+    "cusip": "31359MEU3",
+    "maturityDate": "2029-05-15",
+    "issuer": "FNMA",
+    "spread": "",
+    "coupon": "6.250",
+    "parValue": "486000000",
+    "inflationCompensation": "",
+    "percentOutstanding": "",
+    "changeFromPriorWeek": "0",
+    "changeFromPriorYear": "0",
+    "securityType": "Agency Debts"
+   },
+   {
+    "asOfDate": "2026-12-09",
+    "cusip": "3132DVGB5",
+    "securityDescription": "UMBS MORTPASS 2% 10/51",
+    "term": "30yr",
+    "currentFaceValue": "61287520724.40",
+    "isAggregated": "Y",
+    "securityType": "MBS"
+   },
+   {
+    "asOfDate": "2026-12-09",
+    "cusip": "36179WBX5",
+    "securityDescription": "GNMA II MORTPASS 2% 03/51",
+    "term": "30yr",
+    "currentFaceValue": "12803840534.26",
+    "isAggregated": "",
+    "securityType": "MBS"
+   },
+   {
+    "asOfDate": "2026-12-09",
+    "cusip": "38380JVN5",
+    "securityDescription": "GNMA 2018-47 2.75% 09/50",
+    "term": "",
+    "currentFaceValue": "0.19",
+    "securityType": "CMBS"
+   }
+  ]
+ }
+}

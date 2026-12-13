@@ -10,6 +10,7 @@
 #' @import checkmate
 #' @import data.table
 #' @importFrom httr2 iterate_with_cursor
+#' @importFrom httr2 iterate_with_offset
 #' @importFrom httr2 req_body_json
 #' @importFrom httr2 req_cache
 #' @importFrom httr2 req_error

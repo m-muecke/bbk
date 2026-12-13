@@ -107,6 +107,35 @@ test_that("parse_srb_series works", {
   expect_choice("SEKUSDPMI", actual$series_id)
 })
 
+test_that("parse_srb_forecast_series works", {
+  json = jsonlite::fromJSON(
+    test_path("fixtures", "srb-forecast-series.json"),
+    simplifyVector = FALSE
+  )
+  actual = parse_srb_forecast_series(json)
+  expect_names(
+    names(actual),
+    identical.to = c(
+      "series_id",
+      "decimals",
+      "start_date",
+      "description",
+      "source_agency",
+      "unit",
+      "note"
+    )
+  )
+  expect_identical(actual$series_id, c("SEQGDPNAASA", "SEQGDPNAYSA", "SEQGDPNAACA"))
+  expect_identical(actual$start_date[[1L]], as.Date("1981-03-31"))
+  expect_identical(actual$unit[[1L]], "Million, SEK, constant prices")
+})
+
+test_that("parse_srb_forecast_series handles empty response", {
+  actual = parse_srb_forecast_series(list())
+  expect_data_table(actual, nrows = 0L)
+  expect_names(names(actual), must.include = "series_id")
+})
+
 test_that("parse_srb_groups handles a single root group and nested children", {
   json = list(
     groupId = 1L,
@@ -251,6 +280,93 @@ test_that("srb_swestr builds the request for each series", {
       file.path(base, "all/SWESTR?fromDate=1900-01-01"),
       file.path(base, "avg/SWESTRAVG1W?fromDate=2024-01-01"),
       file.path(base, "index/SWESTRINDEX?fromDate=2024-01-01&toDate=2024-01-31")
+    )
+  )
+})
+
+test_that("srb_forecasts input validation works", {
+  expect_error(srb_forecasts(1L))
+  expect_error(srb_forecasts(NULL))
+  expect_error(srb_forecasts(c("a", "b")))
+  expect_error(srb_forecasts("SEQGDPNAYCA", policy_round = 2024L))
+  expect_error(srb_forecasts("SEQGDPNAYCA", policy_round = "2024-3"), "Must comply to pattern")
+  expect_error(srb_forecasts("SEQGDPNAYCA", policy_round = c("2024:1", "2024:2")))
+})
+
+test_that("parse_srb_forecasts works", {
+  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecasts.json"), simplifyVector = FALSE)
+  actual = parse_srb_forecasts(json)
+  expect_names(
+    names(actual),
+    identical.to = c(
+      "date",
+      "key",
+      "value",
+      "policy_round",
+      "policy_round_date",
+      "cutoff_date",
+      "forecast",
+      "title",
+      "unit"
+    )
+  )
+  expect_data_table(actual, nrows = 10L)
+  expect_set_equal(actual$key, "SEQGDPNAYCA")
+  expect_identical(actual$policy_round, rep(c("2026:2", "2026:3"), each = 5L))
+  expect_identical(actual$policy_round_date, as.Date(rep(c("2026-06-17", "2026-09-24"), each = 5L)))
+  expect_identical(actual$cutoff_date, as.Date(rep(c("2026-03-31", "2026-06-30"), each = 5L)))
+  expect_identical(actual$date[1:2], as.Date(c("2025-12-31", "2026-03-31")))
+  expect_identical(actual$value[1:3], c(2.02, 2.02, 1.93))
+  expect_identical(actual$forecast, rep(c(FALSE, TRUE, FALSE, TRUE), c(2L, 3L, 3L, 2L)))
+  expect_set_equal(actual$title, "GDP")
+  expect_set_equal(actual$unit, "Annual percentage change")
+})
+
+test_that("parse_srb_forecasts handles a single policy round", {
+  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecasts.json"), simplifyVector = FALSE)
+  json$data[[1L]]$vintages = json$data[[1L]]$vintages[[1L]]
+  actual = parse_srb_forecasts(json)
+  expect_data_table(actual, nrows = 5L)
+  expect_set_equal(actual$policy_round, "2026:3")
+  expect_identical(actual$value, c(2.19, 2.02, 3.3, 2.73, 2.22))
+})
+
+test_that("parse_srb_forecasts handles empty response", {
+  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecasts.json"), simplifyVector = FALSE)
+  actual = parse_srb_forecasts(list())
+  expect_data_table(actual, nrows = 0L)
+  expect_identical(lapply(actual, class), lapply(parse_srb_forecasts(json), class))
+})
+
+test_that("srb_forecasts returns an empty table when the API answers 404 without a body", {
+  httr2::local_mocked_responses(\(req) httr2::response(404L))
+  actual = srb_forecasts("FOO")
+  expect_data_table(actual, nrows = 0L)
+  expect_names(names(actual), must.include = c("date", "key", "value", "policy_round"))
+})
+
+test_that("srb_forecasts reads JSON that the API sends without a content type", {
+  body = readBin(test_path("fixtures", "srb-forecasts.json"), "raw", 10000L)
+  httr2::local_mocked_responses(\(req) httr2::response(200L, body = body))
+  expect_data_table(srb_forecasts("SEQGDPNAYCA"), nrows = 10L)
+})
+
+test_that("srb_forecasts and srb_series build the request", {
+  urls = character()
+  httr2::local_mocked_responses(function(req) {
+    urls <<- c(urls, req$url)
+    httr2::response(404L)
+  })
+  srb_forecasts("seqgdpnayca")
+  srb_forecasts("SEQGDPNAYCA", "2024:3")
+  srb_series("forecasts")
+  base = "https://api.riksbank.se/monetary_policy_data/v1/forecasts"
+  expect_identical(
+    urls,
+    c(
+      paste0(base, "?series=SEQGDPNAYCA"),
+      paste0(base, "?series=SEQGDPNAYCA&policy_round_name=2024:3"),
+      paste0(base, "/series_ids")
     )
   )
 })

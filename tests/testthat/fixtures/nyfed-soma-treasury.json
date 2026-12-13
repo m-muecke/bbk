@@ -1,0 +1,34 @@
+{
+ "soma": {
+  "holdings": [
+   {
+    "asOfDate": "2026-12-09",
+    "cusip": "912797VG9",
+    "maturityDate": "2026-12-10",
+    "issuer": "",
+    "spread": "",
+    "coupon": "",
+    "parValue": "20471557900",
+    "inflationCompensation": "",
+    "percentOutstanding": "0.0719636022652573",
+    "changeFromPriorWeek": "0",
+    "changeFromPriorYear": "",
+    "securityType": "Bills"
+   },
+   {
+    "asOfDate": "2026-12-09",
+    "cusip": "912810US5",
+    "maturityDate": "2056-02-15",
+    "issuer": "",
+    "spread": "",
+    "coupon": "2.375",
+    "parValue": "1028445800",
+    "inflationCompensation": "41312667.79",
+    "percentOutstanding": "0.0570458894717441",
+    "changeFromPriorWeek": "0",
+    "changeFromPriorYear": "1028445800",
+    "securityType": "TIPS"
+   }
+  ]
+ }
+}

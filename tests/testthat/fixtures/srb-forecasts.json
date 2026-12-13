@@ -1,0 +1,75 @@
+{
+ "data": [
+  {
+   "external_id": "SEQGDPNAYCA",
+   "metadata": {
+    "decimals": 2,
+    "start_date": "1982-03-31",
+    "description": "GDP",
+    "source_agency": "Statistics Sweden and the Riksbank",
+    "unit": "Annual percentage change",
+    "note": "Calendar adjusted data. 2020:2 excluded because the Riksbank based its analysis on two different scenarios, rather than one specific forecast."
+   },
+   "vintages": [
+    {
+     "metadata": {
+      "forecast_cutoff_date": "2026-06-30",
+      "policy_round": "2026:3",
+      "policy_round_end_dtm": "2026-09-24"
+     },
+     "observations": [
+      {
+       "dt": "2025-12-31",
+       "value": 2.19
+      },
+      {
+       "dt": "2026-03-31",
+       "value": 2.02
+      },
+      {
+       "dt": "2026-06-30",
+       "value": 3.3
+      },
+      {
+       "dt": "2026-09-30",
+       "value": 2.73
+      },
+      {
+       "dt": "2026-12-31",
+       "value": 2.22
+      }
+     ]
+    },
+    {
+     "metadata": {
+      "forecast_cutoff_date": "2026-03-31",
+      "policy_round": "2026:2",
+      "policy_round_end_dtm": "2026-06-17"
+     },
+     "observations": [
+      {
+       "dt": "2025-12-31",
+       "value": 2.02
+      },
+      {
+       "dt": "2026-03-31",
+       "value": 2.02
+      },
+      {
+       "dt": "2026-06-30",
+       "value": 1.93
+      },
+      {
+       "dt": "2026-09-30",
+       "value": 2.06
+      },
+      {
+       "dt": "2026-12-31",
+       "value": 1.72
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "refRates": [
+  {
+   "effectiveDate": "2026-12-10",
+   "type": "EFFR",
+   "percentRate": 4.14,
+   "percentPercentile1": 4.11,
+   "percentPercentile25": 4.13,
+   "percentPercentile75": 4.15,
+   "percentPercentile99": 4.2,
+   "targetRateFrom": 4.0,
+   "targetRateTo": 4.25,
+   "volumeInBillions": 103,
+   "revisionIndicator": ""
+  },
+  {
+   "effectiveDate": "2026-12-10",
+   "type": "OBFR",
+   "percentRate": 4.13,
+   "percentPercentile1": 4.03,
+   "percentPercentile25": 4.12,
+   "percentPercentile75": 4.14,
+   "percentPercentile99": 4.2,
+   "volumeInBillions": 207,
+   "revisionIndicator": ""
+  },
+  {
+   "effectiveDate": "2026-12-10",
+   "type": "TGCR",
+   "percentRate": 4.13,
+   "percentPercentile1": 3.92,
+   "percentPercentile25": 4.13,
+   "percentPercentile75": 4.14,
+   "percentPercentile99": 4.16,
+   "volumeInBillions": 1305,
+   "revisionIndicator": ""
+  },
+  {
+   "effectiveDate": "2026-12-10",
+   "type": "BGCR",
+   "percentRate": 4.13,
+   "percentPercentile1": 3.92,
+   "percentPercentile25": 4.13,
+   "percentPercentile75": 4.14,
+   "percentPercentile99": 4.19,
+   "volumeInBillions": 1341,
+   "revisionIndicator": ""
+  },
+  {
+   "effectiveDate": "2026-12-10",
+   "type": "SOFR",
+   "percentRate": 4.15,
+   "percentPercentile1": 3.95,
+   "percentPercentile25": 4.13,
+   "percentPercentile75": 4.21,
+   "percentPercentile99": 4.23,
+   "volumeInBillions": 3303,
+   "revisionIndicator": ""
+  },
+  {
+   "effectiveDate": "2026-12-10",
+   "type": "SOFRAI",
+   "average30day": 3.93703,
+   "average90day": 3.90721,
+   "average180day": 3.79522,
+   "index": 1.27062619,
+   "revisionIndicator": ""
+  },
+  {
+   "effectiveDate": "2023-07-25",
+   "type": "EFFR",
+   "percentRate": 5.08,
+   "percentPercentile1": 5.05,
+   "percentPercentile25": 5.07,
+   "percentPercentile75": 5.08,
+   "percentPercentile99": 5.4,
+   "targetRateFrom": 5.0,
+   "targetRateTo": 5.25,
+   "volumeInBillions": 89,
+   "revisionIndicator": "",
+   "footnoteId": 1
+  },
+  {
+   "effectiveDate": "2021-08-05",
+   "type": "TGCR",
+   "percentRate": 0.05,
+   "percentPercentile1": "NA",
+   "percentPercentile25": "NA",
+   "percentPercentile75": "NA",
+   "percentPercentile99": "NA",
+   "volumeInBillions": 353,
+   "revisionIndicator": "",
+   "footnoteId": 2
+  },
+  {
+   "effectiveDate": "2000-07-03",
+   "type": "EFFR",
+   "percentRate": 7.03,
+   "targetRateFrom": 6.5,
+   "intraDayLow": 5.5,
+   "intraDayHigh": 7.5,
+   "stdDeviation": 0.28,
+   "revisionIndicator": ""
+  },
+  {
+   "effectiveDate": "2019-07-18",
+   "type": "OBFR",
+   "percentRate": 2.38,
+   "percentPercentile1": 2.17,
+   "percentPercentile25": 2.35,
+   "percentPercentile75": 2.42,
+   "percentPercentile99": 2.51,
+   "volumeInBillions": 163,
+   "revisionIndicator": "r"
+  }
+ ]
+}

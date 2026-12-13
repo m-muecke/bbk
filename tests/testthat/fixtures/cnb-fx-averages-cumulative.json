@@ -1,0 +1,25 @@
+{
+ "averages": [
+  {
+   "month": "JAN",
+   "average": 25.162,
+   "year": 2025,
+   "currencyCode": "EUR",
+   "amount": 1
+  },
+  {
+   "month": "JAN_TO_FEB",
+   "average": 25.121,
+   "year": 2025,
+   "currencyCode": "EUR",
+   "amount": 1
+  },
+  {
+   "month": "JAN_TO_DEC",
+   "average": 24.693,
+   "year": 2025,
+   "currencyCode": "EUR",
+   "amount": 1
+  }
+ ]
+}

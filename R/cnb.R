@@ -159,6 +159,209 @@ cnb_fx_other_rates = function(year_month = NULL, year = NULL, lang = "EN") {
   parse_cnb_fx_rates(json)
 }
 
+#' Fetch Czech National Bank (CNB) average exchange rates
+#'
+#' Retrieve the monthly, cumulative, or quarterly averages of the central bank exchange rate fixing
+#' from the CNB API.
+#'
+#' @param type (`character(1)`)\cr
+#'   The averages to query. One of `"monthly"`, `"cumulative"` for the averages from January up to
+#'   each month of the year, or `"quarterly"`. Default `"monthly"`.
+#' @param currency (`character(1)` | `NULL`)\cr
+#'   ISO 4217 currency code (e.g. `"EUR"`), returning the averages of that currency for all years.
+#'   Mutually exclusive with `year`. Default `NULL`.
+#' @param year (`integer(1)` | `NULL`)\cr
+#'   A calendar year, returning the averages of all currencies in that year. Mutually exclusive
+#'   with `currency`. If both are `NULL`, the current year is returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested averages. The `rate` is the average
+#'   amount of Czech koruna per `amount` units of the foreign currency over the `period`. The `date`
+#'   is the first day of the month or quarter, or of the last month of a cumulative period.
+#' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' # monthly averages of all currencies in a given year
+#' cnb_fx_averages(year = 2024L)
+#'
+#' # quarterly averages of the euro
+#' cnb_fx_averages("quarterly", currency = "EUR")
+#' }
+cnb_fx_averages = function(type = "monthly", currency = NULL, year = NULL) {
+  assert_choice(type, c("monthly", "cumulative", "quarterly"))
+  assert_string(currency, n.chars = 3L, null.ok = TRUE)
+  year = assert_count(year, positive = TRUE, null.ok = TRUE, coerce = TRUE)
+  assert_exclusive(currency, year)
+
+  resource = sprintf(
+    "exrates/%s-averages-%s",
+    switch(type, monthly = "monthly", cumulative = "monthly-cumulative", quarterly = "quarterly"),
+    if (is.null(currency)) "year" else "currency"
+  )
+  json = cnb(resource, currency = currency %&&% toupper(currency), year = year)
+  parse_cnb_fx_averages(json, type)
+}
+
+parse_cnb_fx_averages = function(json, type) {
+  recs = json$averages
+  period = map_chr(recs, \(x) x$month %||% NA_character_)
+  # periods are labelled like "JAN" or "JAN_TO_MAR"
+  pattern = if (type == "cumulative") "^.*_" else "_.*$"
+  month = match(sub(pattern, "", period), toupper(month.abb))
+  year = map_int(recs, \(x) x$year %||% NA_integer_)
+  dt = data.table(
+    date = as.Date(sprintf("%d-%02d-01", year, month), "%Y-%m-%d"),
+    period = period,
+    currency_code = map_chr(recs, \(x) x$currencyCode %||% NA_character_),
+    amount = map_int(recs, \(x) x$amount %||% NA_integer_),
+    rate = map_dbl(recs, \(x) x$average %||% NA_real_)
+  )
+  setorderv(dt, c("currency_code", "date"))
+  dt[]
+}
+
+#' Fetch Czech National Bank (CNB) forward exchange rates
+#'
+#' Retrieve the forward points of the Czech koruna against the euro and the US dollar from the CNB
+#' API.
+#'
+#' @inheritParams cnb_pribor
+#' @returns A [data.table::data.table()] with the requested forward points. The `currency_pair`
+#'   column holds the pair (e.g. `"EUR_TO_CZK"`) and `maturity` the maturity of the forward (e.g.
+#'   `"THREE_MONTH"`).
+#' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' # latest forward points
+#' cnb_fx_forwards()
+#'
+#' # all forward points for a given year
+#' cnb_fx_forwards(year = 2024L)
+#' }
+cnb_fx_forwards = function(date = NULL, year = NULL) {
+  date = assert_dateish(date, null.ok = TRUE)
+  year = assert_count(year, positive = TRUE, null.ok = TRUE, coerce = TRUE)
+  assert_exclusive(date, year)
+
+  if (is.null(year)) {
+    return(parse_cnb_fx_forwards(cnb("forward/daily", date = date %&&% format(date))))
+  }
+  start = as.Date(sprintf("%d-01-01", year))
+  json = cnb(
+    "forward/daily-range-currency-pair-maturity",
+    currencyPair = "ALL",
+    maturity = "ALL",
+    dateFrom = format(start),
+    dateTo = sprintf("%d-12-31", year)
+  )
+  # the range starts with the last fixing before `dateFrom` when that day has none
+  dt = parse_cnb_fx_forwards(json)
+  dt[dt$date >= start]
+}
+
+parse_cnb_fx_forwards = function(json) {
+  recs = json$forwardPoints
+  data.table(
+    date = as.Date(map_chr(recs, "validFor"), "%Y-%m-%d"),
+    currency_pair = map_chr(recs, \(x) x$ccyPair %||% NA_character_),
+    maturity = map_chr(recs, \(x) x$maturity %||% NA_character_),
+    forward_points = map_dbl(recs, \(x) x$forwardPoints %||% NA_real_)
+  )
+}
+
+#' Fetch Czech National Bank (CNB) open market operations
+#'
+#' Retrieve the results of the open market operations of the Czech National Bank, such as its repo
+#' tenders and deposit facility, from the CNB API.
+#'
+#' @inheritParams cnb_pribor
+#' @returns A [data.table::data.table()] with one row per operation. The `date` column holds the
+#'   trade date, rates are in percent, and volumes in billions of Czech koruna. The
+#'   `operation_type` and `liquidity_impact` are in Czech.
+#' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' # latest operations
+#' cnb_omo()
+#'
+#' # all operations for a given year
+#' cnb_omo(year = 2024L)
+#' }
+cnb_omo = function(date = NULL, year = NULL) {
+  date = assert_dateish(date, null.ok = TRUE)
+  year = assert_count(year, positive = TRUE, null.ok = TRUE, coerce = TRUE)
+  assert_exclusive(date, year)
+
+  json = if (is.null(year)) {
+    cnb("omo/daily", date = date %&&% format(date))
+  } else {
+    cnb("omo/daily-year", year = year)
+  }
+  parse_cnb_omo(json)
+}
+
+parse_cnb_omo = function(json) {
+  if (length(json$operations) == 0L) {
+    return(data.table(
+      date = as.Date(character()),
+      operation_type = character(),
+      liquidity_impact = character(),
+      settlement_date = as.Date(character()),
+      maturity_date = as.Date(character())
+    ))
+  }
+  dt = json$operations |>
+    map_dtr(\(x) as.data.table(x[lengths(x) == 1L]), .fill = TRUE) |>
+    setnames(\(x) sub("_in_(percent|cz_kbln)$", "", convert_camel_case(x))) |>
+    setnames("trade_date", "date")
+  dt[, names(.SD) := map(.SD, as.Date, "%Y-%m-%d"), .SDcols = patterns("date$")]
+  dt[, names(.SD) := map(.SD, as.numeric), .SDcols = patterns("rate$|volume$|percentage$")]
+  setcolorder(dt, c("date", "operation_type", "liquidity_impact"))
+  dt[]
+}
+
+#' Fetch Czech National Bank (CNB) short-term bond prices
+#'
+#' Retrieve the average prices of the securities registered in the Short-Term Bond System (SKD),
+#' such as Treasury bills, from the CNB API.
+#'
+#' @param date (`character(1)` | `Date(1)` | `NULL`)\cr
+#'   The date to query. If `NULL`, the latest available prices are returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with one row per security. The `date` column holds the
+#'   settlement date, `average_price_to_value` the average price in percent of the nominal value,
+#'   and the nominal values are in Czech koruna.
+#' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' cnb_skd()
+#' }
+cnb_skd = function(date = NULL) {
+  date = assert_dateish(date, null.ok = TRUE)
+
+  json = cnb("skd/daily", date = date %&&% format(date))
+  parse_cnb_skd(json)
+}
+
+parse_cnb_skd = function(json) {
+  recs = json$skds
+  num = \(field) as.numeric(map_chr(recs, \(x) as.character(x[[field]] %||% NA)))
+  data.table(
+    date = as.Date(map_chr(recs, "settlementDate"), "%Y-%m-%d"),
+    isin = map_chr(recs, \(x) x$isin %||% NA_character_),
+    issue_code = map_chr(recs, \(x) x$issueCode %||% NA_character_),
+    issue_name = map_chr(recs, \(x) x$issueName %||% NA_character_),
+    nominal_value = num("nominalValueCZK"),
+    average_price_to_value = num("averagePriceToValue"),
+    nominal_value_of_settlement = num("nominalValueOfSettlementCZK")
+  )
+}
+
 parse_cnb_czeonia = function(json) {
   recs = json$rates %||% json$czeoniaDaily
   if (!is.null(recs$rate)) {

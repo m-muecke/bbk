@@ -1,0 +1,67 @@
+[
+ {
+  "SubTitle": "Note: Hong Kong Shanghai Banking Corporation (HSBC) data was made constant from June 2026 pending final deregistration.",
+  "DataType": "MRDMA",
+  "TimeSeriesCode": "MON0088A",
+  "CategoryCode": "MRDMAMA",
+  "CategoryName": "Monetary aggregates (R millions)",
+  "MeasureName": "M0",
+  "Value": "552 305",
+  "Period": "Jul, 2026",
+  "Description": "Deposit of banks,mutual banks with the SARB and notes and coins outside the SARB and SA mint ",
+  "FormatNumber": "#,##0",
+  "FormatDate": "MMM, yyyy"
+ },
+ {
+  "SubTitle": "Note: Hong Kong Shanghai Banking Corporation (HSBC) data was made constant from June 2026 pending final deregistration.",
+  "DataType": "MRDMA",
+  "TimeSeriesCode": "MON0150A",
+  "CategoryCode": "MRDMAMA",
+  "CategoryName": "Monetary aggregates (R millions)",
+  "MeasureName": "M1A",
+  "Value": "1 424 136",
+  "Period": "Jul, 2026",
+  "Description": "Notes and coin in circulation plus cheque and transmission deposits of the domestic private sector with monetary institutions.",
+  "FormatNumber": "#,##0",
+  "FormatDate": "MMM, yyyy"
+ },
+ {
+  "SubTitle": "Note: Hong Kong Shanghai Banking Corporation (HSBC) data was made constant from June 2026 pending final deregistration.",
+  "DataType": "MRDMA",
+  "TimeSeriesCode": "MON0088P",
+  "CategoryCode": "MRDMAPC",
+  "CategoryName": "Percentage change over 12 months",
+  "MeasureName": "M0",
+  "Value": "14,52",
+  "Period": "Jul, 2026",
+  "Description": "M0 - monetary base (deposits of banks, mutual banks with the SARB and notes & coin outside the SARB & SA Mint)",
+  "FormatNumber": "0.00",
+  "FormatDate": "MMM, yyyy"
+ },
+ {
+  "SubTitle": "Note: Hong Kong Shanghai Banking Corporation (HSBC) data was made constant from June 2026 pending final deregistration.",
+  "DataType": "MRDMA",
+  "TimeSeriesCode": "MON0150P",
+  "CategoryCode": "MRDMAPC",
+  "CategoryName": "Percentage change over 12 months",
+  "MeasureName": "M1A",
+  "Value": "7,76",
+  "Period": "Jul, 2026",
+  "Description": "",
+  "FormatNumber": "0.00",
+  "FormatDate": "MMM, yyyy"
+ },
+ {
+  "SubTitle": "Note: Hong Kong Shanghai Banking Corporation (HSBC) data was made constant from June 2026 pending final deregistration.",
+  "DataType": "MRGMA",
+  "TimeSeriesCode": "MMKM612G",
+  "CategoryCode": "MRGMA1",
+  "CategoryName": "Selected money and banking graphs",
+  "MeasureName": "Level of liquidity supplied at weekly main repurchase tender",
+  "Value": "",
+  "Period": "Jul, 2026",
+  "Description": "Monthly averages of daily values",
+  "FormatNumber": "#,###",
+  "FormatDate": "MMM, yyyy"
+ }
+]

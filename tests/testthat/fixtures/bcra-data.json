@@ -1,0 +1,37 @@
+{
+ "status": 200,
+ "metadata": {
+  "resultset": {
+   "count": 5,
+   "offset": 0,
+   "limit": 1000
+  }
+ },
+ "results": [
+  {
+   "idVariable": 1,
+   "detalle": [
+    {
+     "fecha": "2026-12-09",
+     "valor": 49321.0
+    },
+    {
+     "fecha": "2026-12-04",
+     "valor": 49259.0
+    },
+    {
+     "fecha": "2026-12-03",
+     "valor": 49167.0
+    },
+    {
+     "fecha": "2026-12-02",
+     "valor": 48805.0
+    },
+    {
+     "fecha": "2026-12-01",
+     "valor": 49371.0
+    }
+   ]
+  }
+ ]
+}

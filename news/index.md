@@ -12,6 +12,10 @@
   now mark the API key header as redacted, so it is no longer shown when
   the request is printed, for example by
   [`httr2::last_request()`](https://httr2.r-lib.org/reference/last_response.html).
+- [`bcb_data()`](https://m-muecke.github.io/bbk/reference/bcb_data.md)
+  and the other BCB functions no longer include the HTML page that the
+  BCB serves during outages in their error message, which now shows only
+  the HTTP status.
 - [`bcb_top5()`](https://m-muecke.github.io/bbk/reference/bcb_top5.md)
   no longer fails for periods before March 2010, where some forecasts
   have no mean or median. These are now `NA`.

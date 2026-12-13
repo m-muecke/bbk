@@ -47,6 +47,8 @@
 <ul><li>
 <code><a href="../reference/banxico_data.html">banxico_data()</a></code>, <code><a href="../reference/banxico_metadata.html">banxico_metadata()</a></code>, <code><a href="../reference/bdf_data.html">bdf_data()</a></code>, <code><a href="../reference/bdf_dataset.html">bdf_dataset()</a></code>, <code><a href="../reference/bdf_codelist.html">bdf_codelist()</a></code>, and <code><a href="../reference/bdf_dimension.html">bdf_dimension()</a></code> now mark the API key header as redacted, so it is no longer shown when the request is printed, for example by <code><a href="https://httr2.r-lib.org/reference/last_response.html" class="external-link">httr2::last_request()</a></code>.</li>
 <li>
+<code><a href="../reference/bcb_data.html">bcb_data()</a></code> and the other BCB functions no longer include the HTML page that the BCB serves during outages in their error message, which now shows only the HTTP status.</li>
+<li>
 <code><a href="../reference/bcb_top5.html">bcb_top5()</a></code> no longer fails for periods before March 2010, where some forecasts have no mean or median. These are now <code>NA</code>.</li>
 <li>
 <code><a href="../reference/sarb_data.html">sarb_data()</a></code>, <code><a href="../reference/sarb_indicators.html">sarb_indicators()</a></code>, and <code><a href="../reference/sarb_rates.html">sarb_rates()</a></code> now support South African Reserve Bank (SARB) data (<a href="https://github.com/m-muecke/bbk/issues/61" class="external-link">#61</a>).</li>

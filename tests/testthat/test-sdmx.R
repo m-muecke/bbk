@@ -211,6 +211,26 @@ test_that("parse_sdmx_data sorts observations by date within each series", {
   expect_identical(actual$value, c(1, 2))
 })
 
+test_that("sdmx_values reads the series key and attributes", {
+  xml = xml2::read_xml(test_path("fixtures", "nob-data.xml"))
+  x = xml2::xml_find_first(xml, ".//generic:Series")
+  expect_identical(
+    sdmx_values(x, "SeriesKey"),
+    list(freq = "B", base_cur = "USD", quote_cur = "NOK", tenor = "SP")
+  )
+  expect_named(sdmx_values(x, "Attributes"), c("collection", "calculated", "decimals", "unit_mult"))
+  expect_length(sdmx_values(x, "Missing"), 0L)
+})
+
+test_that("sdmx_obs reads dates and values", {
+  xml = xml2::read_xml(test_path("fixtures", "nob-data.xml"))
+  x = xml2::xml_find_first(xml, ".//generic:Series")
+  actual = sdmx_obs(x, "daily")
+  expect_identical(actual$date, as.Date(c("2026-08-20", "2026-08-21")))
+  expect_double(actual$value, len = 2L, any.missing = FALSE)
+  expect_identical(sdmx_obs(x, NA_character_)$date, c("2026-08-20", "2026-08-21"))
+})
+
 test_that("sdmx_error_body extracts the message from an SDMX error response", {
   body = paste0(
     '<?xml version="1.0"?>',

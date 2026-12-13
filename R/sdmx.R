@@ -98,43 +98,12 @@ parse_sdmx_data = function(xml) {
   res = map_dtr(
     series,
     function(x) {
-      series_key = x |>
-        xml2::xml_find_first("./generic:SeriesKey") |>
-        xml2::xml_children()
-      nms = series_key |>
-        xml2::xml_attr("id") |>
-        tolower()
-      series_key = series_key |>
-        xml2::xml_attr("value") |>
-        setNames(nms) |>
-        as.list()
-
-      attrs = x |>
-        xml2::xml_find_first("./generic:Attributes") |>
-        xml2::xml_children()
-      nms = attrs |>
-        xml2::xml_attr("id") |>
-        tolower()
-      attrs = attrs |>
-        xml2::xml_attr("value") |>
-        setNames(nms) |>
-        as.list()
-
-      data = c(series_key, attrs)
+      series_key = sdmx_values(x, "SeriesKey")
+      data = c(series_key, sdmx_values(x, "Attributes"))
       data = data[names(data) %nin% c("collection", "calculated", "decimals", "unit_mult")]
       data$key = paste(series_key, collapse = ".")
       data$freq = sdmx_freq(data$freq)
-
-      entries = xml2::xml_find_all(x, "./generic:Obs[generic:ObsValue]")
-      data$date = entries |>
-        xml2::xml_find_all(".//generic:ObsDimension") |>
-        xml2::xml_attr("value") |>
-        parse_date(data$freq)
-
-      data$value = entries |>
-        xml2::xml_find_all(".//generic:ObsValue") |>
-        xml2::xml_attr("value") |>
-        as.numeric()
+      data[c("date", "value")] = sdmx_obs(x, data$freq)
 
       # some services return the last n observations newest first
       setorderv(as.data.table(data), "date")
@@ -143,4 +112,16 @@ parse_sdmx_data = function(xml) {
   )
   setcolorder(res, col_order, skip_absent = TRUE)
   res[]
+}
+
+sdmx_values = function(x, name) {
+  nodes = xml2::xml_children(xml2::xml_find_first(x, paste0("./generic:", name)))
+  setNames(as.list(xml2::xml_attr(nodes, "value")), tolower(xml2::xml_attr(nodes, "id")))
+}
+
+sdmx_obs = function(x, freq) {
+  obs = xml2::xml_find_all(x, "./generic:Obs[generic:ObsValue]")
+  date = xml2::xml_attr(xml2::xml_find_all(obs, "./generic:ObsDimension"), "value")
+  value = xml2::xml_attr(xml2::xml_find_all(obs, "./generic:ObsValue"), "value")
+  list(date = parse_date(date, freq), value = as.numeric(value))
 }

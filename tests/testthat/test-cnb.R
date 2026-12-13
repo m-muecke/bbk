@@ -338,6 +338,22 @@ test_that("parse_cnb_omo handles empty response", {
   expect_identical(lapply(actual, class), lapply(parse_cnb_omo(json), class))
 })
 
+test_that("parse_cnb_omo handles operations without rates and volumes", {
+  op = list(
+    tradeDate = "2026-01-02",
+    operationType = "Repo",
+    liquidityImpact = NULL,
+    marginalRateInPercent = NULL
+  )
+  actual = parse_cnb_omo(list(operations = list(op)))
+  expect_data_table(actual, nrows = 1L)
+  expect_identical(lapply(actual, class), lapply(parse_cnb_omo(list()), class))
+  expect_identical(actual$marginal_rate, NA_real_)
+
+  op$marginalRateInPercent = 3L
+  expect_identical(parse_cnb_omo(list(operations = list(op)))$marginal_rate, 3)
+})
+
 test_that("parse_cnb_skd works", {
   json = jsonlite::fromJSON(test_path("fixtures", "cnb-skd.json"), simplifyVector = FALSE)
   actual = parse_cnb_skd(json)

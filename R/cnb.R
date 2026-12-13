@@ -332,7 +332,6 @@ parse_cnb_omo = function(json) {
     setnames(\(x) sub("_in_(percent|cz_kbln)$", "", convert_camel_case(x))) |>
     setnames("trade_date", "date")
   dt[, names(.SD) := map(.SD, as.Date, "%Y-%m-%d"), .SDcols = patterns("date$")]
-  dt[, names(.SD) := map(.SD, as.numeric), .SDcols = patterns("rate$|volume$|percentage$")]
   fill_schema(dt, empty)
 }
 

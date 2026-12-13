@@ -36,12 +36,14 @@ bdf_data(
 - start_date:
 
   (`character(1)` \| `Date(1)` \| `NULL`)  
-  Start date of the data. Default `NULL`.
+  Start date of the data. Ignored if `where` is passed in `...`. Default
+  `NULL`.
 
 - end_date:
 
   (`character(1)` \| `Date(1)` \| `NULL`)  
-  End date of the data. Default `NULL`.
+  End date of the data. Ignored if `where` is passed in `...`. Default
+  `NULL`.
 
 - lang:
 

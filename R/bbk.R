@@ -230,11 +230,12 @@ parse_bbk_series = function(body, key) {
 }
 
 parse_bbk_data = function(xml) {
-  series = xml2::xml_find_all(xml, ".//generic:Series")
+  ns = xml2::xml_ns(xml)
+  series = xml2::xml_find_all(xml, ".//generic:Series", ns)
   dt = map_dtr(
     series,
     function(x) {
-      data = c(sdmx_values(x, "SeriesKey"), sdmx_values(x, "Attributes"))
+      data = c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns))
       nms = names(data)
       nms = sub("^bbk_(seis_)?", "", nms)
       nms = sub("^std_", "", nms)
@@ -256,7 +257,7 @@ parse_bbk_data = function(xml) {
       names(data) = nms
 
       data$freq = sdmx_freq(data$time_format)
-      data[c("date", "value")] = sdmx_obs(x, data$freq)
+      data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
       as.data.table(data)
     },
     .fill = TRUE

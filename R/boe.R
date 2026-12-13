@@ -46,18 +46,19 @@ boe_date = function(x) {
 }
 
 parse_boe_data = function(xml) {
+  xml2::xml_ns_strip(xml)
+  ns = xml2::xml_ns(xml)
   xml |>
-    xml2::xml_ns_strip() |>
     xml2::xml_children() |>
     map_dtr(
       function(x) {
         id = xml2::xml_attr(x, "SCODE")
         desc = xml2::xml_attr(x, "DESC")
         freq_name = x |>
-          xml2::xml_find_first("./Cube[@FREQ_NAME]") |>
+          xml2::xml_find_first("./Cube[@FREQ_NAME]", ns) |>
           xml2::xml_attr("FREQ_NAME") |>
           tolower()
-        attrs = xml2::xml_find_all(x, "./Cube[@CAT_NAME]")
+        attrs = xml2::xml_find_all(x, "./Cube[@CAT_NAME]", ns)
         nms = xml2::xml_attr(attrs, "CAT_NAME")
         nms = chartr(" ", "_", tolower(nms))
         attrs = attrs |>
@@ -65,7 +66,7 @@ parse_boe_data = function(xml) {
           setNames(nms) |>
           as.list()
 
-        vals = xml2::xml_find_all(x, "./Cube[@TIME and @OBS_VALUE]")
+        vals = xml2::xml_find_all(x, "./Cube[@TIME and @OBS_VALUE]", ns)
         date = as.Date(xml2::xml_attr(vals, "TIME"))
         value = as.numeric(xml2::xml_attr(vals, "OBS_VALUE"))
         dt = as.data.table(list(

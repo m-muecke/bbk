@@ -118,14 +118,15 @@ boi_dimension = function(id) {
 }
 
 parse_boi_data = function(xml) {
-  series = xml2::xml_find_all(xml, ".//generic:Series")
+  ns = xml2::xml_ns(xml)
+  series = xml2::xml_find_all(xml, ".//generic:Series", ns)
   res = map_dtr(
     series,
     function(x) {
-      dims = sdmx_values(x, "SeriesKey")
+      dims = sdmx_values(x, "SeriesKey", ns)
       key = paste(dims, collapse = ".")
       freq = if ("freq" %in% names(dims)) sdmx_freq(dims[["freq"]]) else NA_character_
-      obs = sdmx_obs(x, freq)
+      obs = sdmx_obs(x, freq, ns)
 
       extra = dims[names(dims) %nin% "freq"]
       data = c(list(date = obs$date, key = key, value = obs$value, freq = freq), extra)

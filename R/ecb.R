@@ -141,17 +141,18 @@ fetch_ecb_metadata = function(resource, xpath, agency = NULL, id = NULL) {
 }
 
 parse_ecb_data = function(xml) {
-  series = xml2::xml_find_all(xml, ".//generic:Series")
+  ns = xml2::xml_ns(xml)
+  series = xml2::xml_find_all(xml, ".//generic:Series", ns)
   res = map_dtr(
     series,
     function(x) {
-      series_key = sdmx_values(x, "SeriesKey")
-      attrs = sdmx_values(x, "Attributes")
+      series_key = sdmx_values(x, "SeriesKey", ns)
+      attrs = sdmx_values(x, "Attributes", ns)
       names(attrs) = replace(names(attrs), names(attrs) == "title_compl", "description")
       data = c(series_key, attrs)
       data$key = paste(series_key, collapse = ".")
       data$freq = sdmx_freq(data$freq)
-      data[c("date", "value")] = sdmx_obs(x, data$freq)
+      data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
       as.data.table(data)
     },
     .fill = TRUE

@@ -71,7 +71,8 @@ onb_data = function(
 }
 
 parse_onb_data = function(xml) {
-  datasets = xml2::xml_find_all(xml, ".//dataSet")
+  ns = xml2::xml_ns(xml)
+  datasets = xml2::xml_find_all(xml, ".//dataSet", ns)
   if (length(datasets) == 0L) {
     return(as.data.table(list(
       date = as.Date(character()),
@@ -85,7 +86,7 @@ parse_onb_data = function(xml) {
   dt = datasets |>
     map_dtr(
       function(x) {
-        obs = xml2::xml_find_all(x, ".//obs")
+        obs = xml2::xml_find_all(x, ".//obs", ns)
         attrs = xml2::xml_attrs(x)
         attrs["freq"] = sdmx_freq(unname(attrs["freq"]))
         dt = data.table(
@@ -155,12 +156,13 @@ onb_frequency = function(hier_id, key, ..., lang = "en") {
 }
 
 parse_onb_frequency = function(xml) {
+  ns = xml2::xml_ns(xml)
   dt = xml |>
-    xml2::xml_find_all(".//dataSet") |>
+    xml2::xml_find_all(".//dataSet", ns) |>
     map_dtr(
       function(x) {
-        freq = x |> xml2::xml_find_all(".//periods") |> xml2::xml_attr("frequency")
-        avail = x |> xml2::xml_find_all(".//periods/available") |> xml2::xml_text()
+        freq = x |> xml2::xml_find_all(".//periods", ns) |> xml2::xml_attr("frequency")
+        avail = x |> xml2::xml_find_all(".//periods/available", ns) |> xml2::xml_text()
         dt = data.table(freq = freq, available = avail)
         attrs = xml2::xml_attrs(x)
         dt[, names(attrs) := as.list(attrs)]
@@ -235,10 +237,11 @@ parse_onb_toc = function(xml) {
 }
 
 parse_onb_hierarchy = function(xml) {
+  ns = xml2::xml_ns(xml)
   xml |>
-    xml2::xml_find_all(".//group") |>
+    xml2::xml_find_all(".//group", ns) |>
     map_dtr(function(grp) {
-      pos = xml2::xml_find_all(grp, ".//position")
+      pos = xml2::xml_find_all(grp, ".//position", ns)
       data.table(
         group = xml2::xml_attr(grp, "name"),
         id = xml2::xml_attr(pos, "id"),

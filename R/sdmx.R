@@ -94,16 +94,17 @@ sdmx_metadata = function(entries, lang = "en", ns_prefix = "com") {
 }
 
 parse_sdmx_data = function(xml) {
-  series = xml2::xml_find_all(xml, ".//generic:Series")
+  ns = xml2::xml_ns(xml)
+  series = xml2::xml_find_all(xml, ".//generic:Series", ns)
   res = map_dtr(
     series,
     function(x) {
-      series_key = sdmx_values(x, "SeriesKey")
-      data = c(series_key, sdmx_values(x, "Attributes"))
+      series_key = sdmx_values(x, "SeriesKey", ns)
+      data = c(series_key, sdmx_values(x, "Attributes", ns))
       data = data[names(data) %nin% c("collection", "calculated", "decimals", "unit_mult")]
       data$key = paste(series_key, collapse = ".")
       data$freq = sdmx_freq(data$freq)
-      data[c("date", "value")] = sdmx_obs(x, data$freq)
+      data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
 
       # some services return the last n observations newest first
       setorderv(as.data.table(data), "date")
@@ -114,14 +115,14 @@ parse_sdmx_data = function(xml) {
   res[]
 }
 
-sdmx_values = function(x, name) {
-  nodes = xml2::xml_children(xml2::xml_find_first(x, paste0("./generic:", name)))
+sdmx_values = function(x, name, ns) {
+  nodes = xml2::xml_children(xml2::xml_find_first(x, paste0("./generic:", name), ns))
   setNames(as.list(xml2::xml_attr(nodes, "value")), tolower(xml2::xml_attr(nodes, "id")))
 }
 
-sdmx_obs = function(x, freq) {
-  obs = xml2::xml_find_all(x, "./generic:Obs[generic:ObsValue]")
-  date = xml2::xml_attr(xml2::xml_find_all(obs, "./generic:ObsDimension"), "value")
-  value = xml2::xml_attr(xml2::xml_find_all(obs, "./generic:ObsValue"), "value")
+sdmx_obs = function(x, freq, ns) {
+  obs = xml2::xml_find_all(x, "./generic:Obs[generic:ObsValue]", ns)
+  date = xml2::xml_attr(xml2::xml_find_all(obs, "./generic:ObsDimension", ns), "value")
+  value = xml2::xml_attr(xml2::xml_find_all(obs, "./generic:ObsValue", ns), "value")
   list(date = parse_date(date, freq), value = as.numeric(value))
 }

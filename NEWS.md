@@ -1,6 +1,7 @@
 # bbk (development version)
 
 * `banxico_data()`, `banxico_metadata()`, `bdf_data()`, `bdf_dataset()`, `bdf_codelist()`, and `bdf_dimension()` now mark the API key header as redacted, so it is no longer shown when the request is printed, for example by `httr2::last_request()`.
+* `bbk_data()`, `bis_data()`, `boe_data()`, `boi_data()`, `ecb_data()`, `nbb_data()`, `nob_data()`, and `onb_data()` parse responses with many series about ten times faster.
 * `bcb_data()` and the other BCB functions no longer include the HTML page that the BCB serves during outages in their error message, which now shows only the HTTP status.
 * `bcb_data()`, `srb_data()`, and the other BCB and SRb functions now show only the message of a JSON error, such as a start date after the end date or the SRb rate limit, instead of the raw JSON.
 * `bcb_top5()` no longer fails for periods before March 2010, where some forecasts have no mean or median. These are now `NA`.

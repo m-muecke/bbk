@@ -25,10 +25,10 @@ Combined with the default arguments with \code{\link[=modifyList]{modifyList()}}
 The series key to query. Default \code{NULL}.}
 
 \item{start_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
-Start date of the data. Default \code{NULL}.}
+Start date of the data. Ignored if \code{where} is passed in \code{...}. Default \code{NULL}.}
 
 \item{end_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
-End date of the data. Default \code{NULL}.}
+End date of the data. Ignored if \code{where} is passed in \code{...}. Default \code{NULL}.}
 
 \item{lang}{(\code{character(1)})\cr
 Language to query. Default \code{"en"}.}

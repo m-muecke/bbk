@@ -1,6 +1,7 @@
 # bbk (development version)
 
 * `banxico_data()`, `banxico_metadata()`, `bdf_data()`, `bdf_dataset()`, `bdf_codelist()`, and `bdf_dimension()` now mark the API key header as redacted, so it is no longer shown when the request is printed, for example by `httr2::last_request()`.
+* `sarb_data()`, `sarb_indicators()`, and `sarb_rates()` now support South African Reserve Bank (SARB) data (#61).
 * `srb_swestr()` returns the Swedish krona Short Term Rate (SWESTR), its compounded averages, and its index from the Sveriges Riksbank SWESTR API.
 
 # bbk 0.14.0

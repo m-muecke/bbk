@@ -120,6 +120,12 @@ reference:
       - onb_metadata
       - onb_toc
 
+  - subtitle: South African Reserve Bank (SARB)
+    contents:
+      - sarb_data
+      - sarb_rates
+      - sarb_indicators
+
   - subtitle: Sveriges Riksbank (SRb)
     contents:
       - srb_data

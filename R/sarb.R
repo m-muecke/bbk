@@ -102,11 +102,12 @@ parse_sarb_rates = function(json) {
 
 # monthly rates are labelled like "Nov, 2026" and dated at the end of the month elsewhere
 parse_sarb_date = function(x) {
-  monthly = grepl("^[A-Za-z]{3}, \\d{4}$", x)
-  month = match(substr(x[monthly], 1L, 3L), month.abb)
-  first = as.Date(sprintf("%s-%02d-01", substring(x[monthly], 6L), month), format = "%Y-%m-%d")
-  x[monthly] = format(as.Date(format(first + 31L, "%Y-%m-01")) - 1L)
-  as.Date(x, format = "%Y-%m-%d")
+  old = Sys.getlocale("LC_TIME")
+  on.exit(Sys.setlocale("LC_TIME", old), add = TRUE)
+  Sys.setlocale("LC_TIME", "C")
+  first = as.Date(sprintf("01 %s", x), "%d %b, %Y")
+  last = as.Date(format(first + 31L, "%Y-%m-01")) - 1L
+  fcoalesce(last, as.Date(x, "%Y-%m-%d"))
 }
 
 #' Fetch South African Reserve Bank (SARB) economic indicators

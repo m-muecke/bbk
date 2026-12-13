@@ -73,6 +73,9 @@ Other data:
 [`nbp_gold()`](https://m-muecke.github.io/bbk/reference/nbp_gold.md),
 [`nob_data()`](https://m-muecke.github.io/bbk/reference/nob_data.md),
 [`onb_data()`](https://m-muecke.github.io/bbk/reference/onb_data.md),
+[`sarb_data()`](https://m-muecke.github.io/bbk/reference/sarb_data.md),
+[`sarb_indicators()`](https://m-muecke.github.io/bbk/reference/sarb_indicators.md),
+[`sarb_rates()`](https://m-muecke.github.io/bbk/reference/sarb_rates.md),
 [`snb_data()`](https://m-muecke.github.io/bbk/reference/snb_data.md),
 [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md),
 [`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
@@ -100,25 +103,26 @@ srb_data("SEKUSDPMI", start_date = "2024-01-01")
 # fetch EUR/SEK exchange rate
 srb_data("SEKEURPMI", start_date = "2024-01-01")
 #> Waiting 59s for retry backoff ■                               
+#> Waiting 59s for retry backoff ■■                              
 #> Waiting 59s for retry backoff ■■■                             
-#> Waiting 59s for retry backoff ■■■■                            
+#> Waiting 59s for retry backoff ■■■■■                           
 #> Waiting 59s for retry backoff ■■■■■■                          
-#> Waiting 59s for retry backoff ■■■■■■■                         
+#> Waiting 59s for retry backoff ■■■■■■■■                        
 #> Waiting 59s for retry backoff ■■■■■■■■■                       
-#> Waiting 59s for retry backoff ■■■■■■■■■■                      
+#> Waiting 59s for retry backoff ■■■■■■■■■■■                     
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■                    
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■■                   
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■                 
+#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■                  
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■                
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■              
+#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■               
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■             
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■           
+#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■            
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■          
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■        
+#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■         
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■       
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■     
+#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■      
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   
+#> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #>            date       key   value
 #>          <Date>    <char>   <num>

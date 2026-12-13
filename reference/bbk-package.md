@@ -8,8 +8,8 @@ England' (BoE), 'Bank of Israel' (BoI), 'Bank of Japan' (BoJ), 'Banque
 de France' (BdF), 'Czech National Bank' (CNB), 'Deutsche Bundesbank'
 (BBk), 'European Central Bank' (ECB), 'National Bank of Belgium' (NBB),
 'National Bank of Poland' (NBP), 'Norges Bank' (NoB), 'Oesterreichische
-Nationalbank' (OeNB), 'Sveriges Riksbank' (SRb), and 'Swiss National
-Bank' (SNB).
+Nationalbank' (OeNB), 'South African Reserve Bank' (SARB), 'Sveriges
+Riksbank' (SRb), and 'Swiss National Bank' (SNB).
 
 ## Options
 

@@ -12,6 +12,12 @@
   now mark the API key header as redacted, so it is no longer shown when
   the request is printed, for example by
   [`httr2::last_request()`](https://httr2.r-lib.org/reference/last_response.html).
+- [`sarb_data()`](https://m-muecke.github.io/bbk/reference/sarb_data.md),
+  [`sarb_indicators()`](https://m-muecke.github.io/bbk/reference/sarb_indicators.md),
+  and
+  [`sarb_rates()`](https://m-muecke.github.io/bbk/reference/sarb_rates.md)
+  now support South African Reserve Bank (SARB) data
+  ([\#61](https://github.com/m-muecke/bbk/issues/61)).
 - [`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
   returns the Swedish krona Short Term Rate (SWESTR), its compounded
   averages, and its index from the Sveriges Riksbank SWESTR API.

@@ -180,6 +180,15 @@
 - [`onb_toc()`](https://m-muecke.github.io/bbk/reference/onb_toc.md) :
   Fetch Österreichische Nationalbank (OeNB) table of contents
 
+### South African Reserve Bank (SARB)
+
+- [`sarb_data()`](https://m-muecke.github.io/bbk/reference/sarb_data.md)
+  : Fetch South African Reserve Bank (SARB) data
+- [`sarb_rates()`](https://m-muecke.github.io/bbk/reference/sarb_rates.md)
+  : Fetch South African Reserve Bank (SARB) rates
+- [`sarb_indicators()`](https://m-muecke.github.io/bbk/reference/sarb_indicators.md)
+  : Fetch South African Reserve Bank (SARB) economic indicators
+
 ### Sveriges Riksbank (SRb)
 
 - [`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md) :

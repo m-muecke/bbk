@@ -36,6 +36,10 @@
   and [`cnb_skd()`](https://m-muecke.github.io/bbk/reference/cnb_skd.md)
   return the average exchange rates, forward points, open market
   operations, and short-term bond prices from the CNB API.
+- [`cnb_fx_rates()`](https://m-muecke.github.io/bbk/reference/cnb_fx_rates.md)
+  and the other CNB API functions now show the HTTP status when the CNB
+  answers with an error that isn’t JSON, such as a gateway error page,
+  instead of failing to parse the error body.
 - [`nyfed_rates()`](https://m-muecke.github.io/bbk/reference/nyfed_rates.md),
   [`nyfed_repo()`](https://m-muecke.github.io/bbk/reference/nyfed_repo.md),
   and

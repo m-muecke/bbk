@@ -38,10 +38,10 @@ nyfed_rates = function(rate = NULL, start_date = NULL, end_date = NULL) {
   path = if (is.null(rate)) {
     "all"
   } else {
-    file.path(if (rate %in% c("EFFR", "OBFR")) "unsecured" else "secured", tolower(rate))
+    c(if (rate %in% c("EFFR", "OBFR")) "unsecured" else "secured", tolower(rate))
   }
   json = nyfed(
-    file.path("rates", path, "search.json"),
+    c("rates", path, "search.json"),
     startDate = format(start_date %||% as.Date("1900-01-01")),
     endDate = end_date %&&% format(end_date)
   )
@@ -172,7 +172,7 @@ nyfed_soma = function(type = "summary", date = NULL) {
   }
   date = date %||% as.Date(nyfed("soma/asofdates/latest.json")$soma$asOfDates[[1L]])
   resource = if (type == "treasury") "tsy" else "agency"
-  json = nyfed(file.path("soma", resource, "get/asof", sprintf("%s.json", format(date))))
+  json = nyfed(c("soma", resource, "get/asof", sprintf("%s.json", format(date))))
   parse_nyfed_soma(json$soma$holdings)
 }
 

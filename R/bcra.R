@@ -31,7 +31,7 @@ bcra_data = function(key, start_date = NULL, end_date = NULL) {
 
   map_dtr(key, function(x) {
     json = bcra(
-      file.path("estadisticas/v4.0/monetarias", x),
+      c("estadisticas/v4.0/monetarias", x),
       desde = start_date %&&% format(start_date),
       hasta = end_date %&&% format(end_date),
       limit = 3000L,
@@ -135,7 +135,7 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
     end_date = end_date %||% Sys.Date()
   }
   json = bcra(
-    file.path(resource, toupper(currency)),
+    c(resource, toupper(currency)),
     fechadesde = start_date %&&% format(start_date),
     fechahasta = end_date %&&% format(end_date),
     limit = 1000L

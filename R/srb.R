@@ -236,7 +236,7 @@ srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL) {
     series,
     SWESTR = "all/SWESTR",
     SWESTRINDEX = "index/SWESTRINDEX",
-    file.path("avg", series)
+    c("avg", series)
   )
   json = srb_query(
     "https://api.riksbank.se/swestr/v1",

@@ -18,16 +18,18 @@ parse_date = function(date, freq) {
   if (length(freq) != 1L || is.na(freq)) {
     return(date)
   }
-  switch(
+  uniq = unique(date)
+  parsed = switch(
     freq,
-    daily = as.Date(date),
-    weekly = parse_week(date),
-    monthly = parse_period(date, 1L),
-    quarterly = parse_period(date, 3L),
-    `semi-annual` = parse_period(date, 6L),
-    annual = as.Date(sprintf("%s-01-01", date), format = "%Y-%m-%d"),
-    date
+    daily = as.Date(uniq),
+    weekly = parse_week(uniq),
+    monthly = parse_period(uniq, 1L),
+    quarterly = parse_period(uniq, 3L),
+    `semi-annual` = parse_period(uniq, 6L),
+    annual = as.Date(sprintf("%s-01-01", uniq), format = "%Y-%m-%d"),
+    uniq
   )
+  parsed[match(date, uniq)]
 }
 
 parse_timestamp = function(x) {

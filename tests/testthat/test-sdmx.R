@@ -76,6 +76,15 @@ test_that("parse_date maps sub-annual periods to the first day", {
   )
 })
 
+test_that("parse_date parses repeated periods", {
+  expect_identical(
+    parse_date(c("2020-02", "2020-01", NA, "2020-02"), "monthly"),
+    as.Date(c("2020-02-01", "2020-01-01", NA, "2020-02-01"))
+  )
+  expect_identical(parse_date(c("2020-01", "2020-01"), "H"), c("2020-01", "2020-01"))
+  expect_identical(parse_date(character(), "daily"), as.Date(character()))
+})
+
 test_that("parse_date maps weekly periods to the Monday of the ISO week", {
   # ISO week 1 is the week holding 4 January, so it can start in the previous calendar year
   weeks = c("2020-W01", "2020-W53", "2021-W01", "2015-W53", "2026-W33")

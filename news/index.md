@@ -12,6 +12,16 @@
   now mark the API key header as redacted, so it is no longer shown when
   the request is printed, for example by
   [`httr2::last_request()`](https://httr2.r-lib.org/reference/last_response.html).
+- [`bbk_data()`](https://m-muecke.github.io/bbk/reference/bbk_data.md),
+  [`bis_data()`](https://m-muecke.github.io/bbk/reference/bis_data.md),
+  [`boe_data()`](https://m-muecke.github.io/bbk/reference/boe_data.md),
+  [`boi_data()`](https://m-muecke.github.io/bbk/reference/boi_data.md),
+  [`ecb_data()`](https://m-muecke.github.io/bbk/reference/ecb_data.md),
+  [`nbb_data()`](https://m-muecke.github.io/bbk/reference/nbb_data.md),
+  [`nob_data()`](https://m-muecke.github.io/bbk/reference/nob_data.md),
+  and
+  [`onb_data()`](https://m-muecke.github.io/bbk/reference/onb_data.md)
+  parse responses with many series about ten times faster.
 - [`bcb_data()`](https://m-muecke.github.io/bbk/reference/bcb_data.md)
   and the other BCB functions no longer include the HTML page that the
   BCB serves during outages in their error message, which now shows only

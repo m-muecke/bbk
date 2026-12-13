@@ -63,7 +63,7 @@ parse_nyfed_rates = function(json, rate = NULL) {
       skip_absent = TRUE
     )
   dt[, let(date = as.Date(date, "%Y-%m-%d"))]
-  cols = setdiff(names(dt), c("date", "key", "revision_indicator", "footnote_id"))
+  cols = intersect(names(dt), names(empty)[map_lgl(empty, \(x) is.double(x) && !is.object(x))])
   dt[, (cols) := map(.SD, nyfed_as_numeric), .SDcols = cols]
   dt = fill_schema(dt, empty)
   setorderv(dt, c("date", "key"))
@@ -249,8 +249,7 @@ parse_nyfed_soma = function(json, type) {
     setnames(nyfed_names) |>
     setnames("as_of_date", "date")
   dt[, names(.SD) := map(.SD, as.Date, "%Y-%m-%d"), .SDcols = patterns("date$")]
-  chr = c("cusip", "issuer", "security_type", "security_description", "term", "is_aggregated")
-  cols = setdiff(names(dt), c("date", "maturity_date", chr))
+  cols = intersect(names(dt), names(empty)[map_lgl(empty, \(x) is.double(x) && !is.object(x))])
   dt[, (cols) := map(.SD, nyfed_as_numeric), .SDcols = cols]
   if ("is_aggregated" %in% names(dt)) {
     is_aggregated = NULL

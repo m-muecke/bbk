@@ -68,6 +68,17 @@ test_that("parse_nyfed_rates reads the \"NA\" strings of the API as missing", {
   expect_identical(actual$percentile1, c(NA, 2.35))
 })
 
+test_that("parse_nyfed_rates keeps fields outside its columns as they are", {
+  rec = list(effectiveDate = "2024-01-02", type = "SOFR", percentRate = "5.4", newLabel = "abc")
+  expect_no_warning(actual <- parse_nyfed_rates(list(refRates = list(rec)), "SOFR"))
+  expect_identical(actual$value, 5.4)
+  expect_identical(actual$new_label, "abc")
+  expect_names(names(actual)[ncol(actual)], identical.to = "new_label")
+
+  rec = list(effectiveDate = "2024-01-02", type = "SOFR")
+  expect_data_table(parse_nyfed_rates(list(refRates = list(rec)), "SOFR"), nrows = 1L, ncols = 10L)
+})
+
 test_that("parse_nyfed_rates handles empty response", {
   json = jsonlite::fromJSON(test_path("fixtures", "nyfed-rates.json"), simplifyVector = FALSE)
   actual = parse_nyfed_rates(list(refRates = list()))
@@ -277,6 +288,13 @@ test_that("parse_nyfed_soma works for agency holdings", {
   expect_identical(actual$current_face_value, c(NA, 61287520724.40, 12803840534.26, 0.19))
   expect_identical(actual$is_aggregated, c(FALSE, TRUE, FALSE, FALSE))
   expect_character(actual$term)
+})
+
+test_that("parse_nyfed_soma keeps fields outside its columns as they are", {
+  rec = list(asOfDate = "2024-01-03", cusip = "912797VG9", parValue = "5", newLabel = "abc")
+  expect_no_warning(actual <- parse_nyfed_soma(list(rec), "treasury"))
+  expect_identical(actual$par_value, 5)
+  expect_identical(actual$new_label, "abc")
 })
 
 test_that("parse_nyfed_soma handles empty response", {

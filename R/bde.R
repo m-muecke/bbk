@@ -174,8 +174,7 @@ bde = function(key, ..., lang, resource = "listaSeries") {
 }
 
 bde_error_body = function(resp) {
-  content_type = resp_content_type(resp)
-  if (identical(content_type, "application/json")) {
+  if (resp_is_json(resp)) {
     json = resp_body_json(resp)
     msg = c(json$errMsgUsr, json$errMsgDebug)
     docs = "See docs at <https://www.bde.es/webbe/en/estadisticas/recursos/api-estadisticas-bde.html>" # nolint

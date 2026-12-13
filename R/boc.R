@@ -177,8 +177,7 @@ boc = function(resource, name, ...) {
 }
 
 boc_error_body = function(resp) {
-  content_type = resp_content_type(resp)
-  if (identical(content_type, "application/json")) {
+  if (resp_is_json(resp)) {
     json = resp_body_json(resp)
     msg = json$message
     docs = sprintf("See docs at <%s>", json$docs)

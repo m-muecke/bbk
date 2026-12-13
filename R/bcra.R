@@ -221,7 +221,7 @@ bcra_page_count = function(resp) {
 }
 
 bcra_error_body = function(resp) {
-  if (identical(resp_content_type(resp), "application/json")) {
+  if (resp_is_json(resp)) {
     unlist(resp_body_json(resp)$errorMessages)
   }
 }

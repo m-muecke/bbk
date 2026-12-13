@@ -10,6 +10,10 @@ req_bbk_retry = function(req) {
   req_retry(req, max_tries = 3L)
 }
 
+resp_is_json = function(resp) {
+  identical(resp_content_type(resp), "application/json")
+}
+
 base_request = function(url) {
   request(url) |>
     req_user_agent(bbk_user_agent()) |>

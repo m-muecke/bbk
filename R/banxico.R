@@ -140,7 +140,7 @@ banxico_key = function() {
 }
 
 banxico_error_body = function(resp) {
-  if (identical(resp_content_type(resp), "application/json")) {
+  if (resp_is_json(resp)) {
     error = resp_body_json(resp)$error
     error$detalle %||% error$detail %||% error$mensaje
   }

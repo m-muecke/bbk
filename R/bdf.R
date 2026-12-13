@@ -200,8 +200,7 @@ bdf = function(resource, ..., api_key = bdf_key()) {
 }
 
 bdf_error_body = function(resp) {
-  content_type = resp_content_type(resp)
-  if (identical(content_type, "application/json")) {
+  if (resp_is_json(resp)) {
     json = resp_body_json(resp)
     msg = c(json$error_key, json$message)
     docs = "See docs at <https://webstat.banque-france.fr/en/pages/guide-migration-api>" # nolint

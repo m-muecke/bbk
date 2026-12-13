@@ -424,7 +424,7 @@ srb = function(...) {
 }
 
 srb_error_body = function(resp) {
-  if (identical(resp_content_type(resp), "application/json")) {
+  if (resp_is_json(resp)) {
     json = resp_body_json(resp)
     if (is.character(json)) json else json[["message"]]
   } else {

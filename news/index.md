@@ -12,6 +12,9 @@
   now mark the API key header as redacted, so it is no longer shown when
   the request is printed, for example by
   [`httr2::last_request()`](https://httr2.r-lib.org/reference/last_response.html).
+- [`bcb_top5()`](https://m-muecke.github.io/bbk/reference/bcb_top5.md)
+  no longer fails for periods before March 2010, where some forecasts
+  have no mean or median. These are now `NA`.
 - [`sarb_data()`](https://m-muecke.github.io/bbk/reference/sarb_data.md),
   [`sarb_indicators()`](https://m-muecke.github.io/bbk/reference/sarb_indicators.md),
   and

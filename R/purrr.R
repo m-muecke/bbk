@@ -30,3 +30,7 @@ map_dbl = function(.x, .f, ...) {
 map_chr = function(.x, .f, ...) {
   map_mold(.x, .f, NA_character_, ...)
 }
+
+map_dtr = function(.x, .f, ..., .fill = FALSE, .idcol = NULL) {
+  rbindlist(unname(map(.x, .f, ...)), use.names = TRUE, fill = .fill, idcol = .idcol)
+}

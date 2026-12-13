@@ -31,10 +31,10 @@ sarb_data = function(key, start_date = NULL, end_date = NULL) {
 
   start_date = start_date %||% as.Date("1900-01-01")
   end_date = end_date %||% Sys.Date()
-  rbindlist(map(toupper(key), function(x) {
+  map_dtr(toupper(key), function(x) {
     json = sarb("Shared/GetTimeseriesObservations", x, format(start_date), format(end_date))
     parse_sarb_data(json, x)
-  }))
+  })
 }
 
 parse_sarb_data = function(json, key) {

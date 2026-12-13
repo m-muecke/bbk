@@ -91,10 +91,10 @@ bcb_fx_rates = function(currency, start_date, end_date = NULL) {
   end_date = end_date %||% start_date
 
   currency = toupper(currency)
-  rbindlist(map(currency, function(cur) {
+  map_dtr(currency, function(cur) {
     json = bcb_ptax(cur, start_date, end_date)
     parse_bcb_fx_rates(json, cur)
-  }))
+  })
 }
 
 #' Fetch Banco Central do Brasil (BCB) currencies

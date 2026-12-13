@@ -97,7 +97,7 @@ parse_boj_data = function(json) {
     )))
   }
 
-  dt = rbindlist(map(series, function(x) {
+  dt = map_dtr(series, function(x) {
     dates = unlist(x$VALUES$SURVEY_DATES)
     values = as.numeric(map(x$VALUES$VALUES, \(x) x %||% NA_real_))
     freq = tolower(x$FREQUENCY)
@@ -111,7 +111,7 @@ parse_boj_data = function(json) {
       unit = x$UNIT %||% x$UNIT_J %||% NA_character_
     ))
     na.omit(dt, cols = "value")
-  }))
+  })
   dt[]
 }
 
@@ -127,7 +127,7 @@ parse_boj_metadata = function(json) {
     ))
   }
 
-  dt = rbindlist(map(series, function(x) {
+  dt = map_dtr(series, function(x) {
     code = x$SERIES_CODE
     if (is.null(code) || !nzchar(code)) {
       return()
@@ -139,7 +139,7 @@ parse_boj_metadata = function(json) {
       frequency = x$FREQUENCY %||% NA_character_,
       category = x$CATEGORY %||% x$CATEGORY_J %||% NA_character_
     )
-  }))
+  })
   dt[]
 }
 

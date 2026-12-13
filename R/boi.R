@@ -119,40 +119,42 @@ boi_dimension = function(id) {
 
 parse_boi_data = function(xml) {
   series = xml2::xml_find_all(xml, ".//generic:Series")
-  res = map(series, function(x) {
-    series_key = x |>
-      xml2::xml_find_first("./generic:SeriesKey") |>
-      xml2::xml_children()
-    nms = series_key |>
-      xml2::xml_attr("id") |>
-      tolower()
-    dims = series_key |>
-      xml2::xml_attr("value") |>
-      setNames(nms) |>
-      as.list()
+  res = map_dtr(
+    series,
+    function(x) {
+      series_key = x |>
+        xml2::xml_find_first("./generic:SeriesKey") |>
+        xml2::xml_children()
+      nms = series_key |>
+        xml2::xml_attr("id") |>
+        tolower()
+      dims = series_key |>
+        xml2::xml_attr("value") |>
+        setNames(nms) |>
+        as.list()
 
-    obs = xml2::xml_find_all(x, "./generic:Obs[generic:ObsValue]")
-    date = obs |>
-      xml2::xml_find_all("./generic:ObsDimension") |>
-      xml2::xml_attr("value")
-    value = obs |>
-      xml2::xml_find_all("./generic:ObsValue") |>
-      xml2::xml_attr("value") |>
-      as.numeric()
+      obs = xml2::xml_find_all(x, "./generic:Obs[generic:ObsValue]")
+      date = obs |>
+        xml2::xml_find_all("./generic:ObsDimension") |>
+        xml2::xml_attr("value")
+      value = obs |>
+        xml2::xml_find_all("./generic:ObsValue") |>
+        xml2::xml_attr("value") |>
+        as.numeric()
 
-    key = paste(dims, collapse = ".")
-    freq = if ("freq" %in% names(dims)) sdmx_freq(dims[["freq"]]) else NA_character_
+      key = paste(dims, collapse = ".")
+      freq = if ("freq" %in% names(dims)) sdmx_freq(dims[["freq"]]) else NA_character_
 
-    extra = dims[names(dims) %nin% "freq"]
-    data = c(
-      list(date = parse_date(date, freq), key = key, value = value, freq = freq),
-      extra
-    )
-    as.data.table(data)
-  })
-  res = res |>
-    rbindlist(fill = TRUE) |>
-    setcolorder(col_order, skip_absent = TRUE)
+      extra = dims[names(dims) %nin% "freq"]
+      data = c(
+        list(date = parse_date(date, freq), key = key, value = value, freq = freq),
+        extra
+      )
+      as.data.table(data)
+    },
+    .fill = TRUE
+  )
+  setcolorder(res, col_order, skip_absent = TRUE)
   res[]
 }
 

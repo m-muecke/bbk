@@ -83,17 +83,19 @@ parse_onb_data = function(xml) {
   }
 
   dt = datasets |>
-    map(function(x) {
-      obs = xml2::xml_find_all(x, ".//obs")
-      attrs = xml2::xml_attrs(x)
-      attrs["freq"] = sdmx_freq(unname(attrs["freq"]))
-      dt = data.table(
-        date = parse_date(xml2::xml_attr(obs, "periode"), attrs[["freq"]]),
-        value = as.numeric(xml2::xml_attr(obs, "value"))
-      )
-      dt[, names(attrs) := as.list(attrs)]
-    }) |>
-    rbindlist(fill = TRUE) |>
+    map_dtr(
+      function(x) {
+        obs = xml2::xml_find_all(x, ".//obs")
+        attrs = xml2::xml_attrs(x)
+        attrs["freq"] = sdmx_freq(unname(attrs["freq"]))
+        dt = data.table(
+          date = parse_date(xml2::xml_attr(obs, "periode"), attrs[["freq"]]),
+          value = as.numeric(xml2::xml_attr(obs, "value"))
+        )
+        dt[, names(attrs) := as.list(attrs)]
+      },
+      .fill = TRUE
+    ) |>
     setnames(convert_camel_case) |>
     setnames(c("pos", "pos_title"), c("key", "title")) |>
     setcolorder(col_order, skip_absent = TRUE)
@@ -155,14 +157,16 @@ onb_frequency = function(hier_id, key, ..., lang = "en") {
 parse_onb_frequency = function(xml) {
   dt = xml |>
     xml2::xml_find_all(".//dataSet") |>
-    map(function(x) {
-      freq = x |> xml2::xml_find_all(".//periods") |> xml2::xml_attr("frequency")
-      avail = x |> xml2::xml_find_all(".//periods/available") |> xml2::xml_text()
-      dt = data.table(freq = freq, available = avail)
-      attrs = xml2::xml_attrs(x)
-      dt[, names(attrs) := as.list(attrs)]
-    }) |>
-    rbindlist(fill = TRUE) |>
+    map_dtr(
+      function(x) {
+        freq = x |> xml2::xml_find_all(".//periods") |> xml2::xml_attr("frequency")
+        avail = x |> xml2::xml_find_all(".//periods/available") |> xml2::xml_text()
+        dt = data.table(freq = freq, available = avail)
+        attrs = xml2::xml_attrs(x)
+        dt[, names(attrs) := as.list(attrs)]
+      },
+      .fill = TRUE
+    ) |>
     setnames(\(x) sub("_code", "", tolower(x), fixed = TRUE))
   dt
 }
@@ -223,8 +227,7 @@ parse_onb_toc = function(xml) {
   elem = xml2::xml_find_all(xml, ".//content/element")
   dt = elem |>
     xml2::xml_attrs() |>
-    map(\(x) setDT(as.list(x))) |>
-    rbindlist(fill = TRUE)
+    map_dtr(\(x) setDT(as.list(x)), .fill = TRUE)
   desc = elem |> xml2::xml_find_first("text") |> xml2::xml_text()
   id = parent = NULL
   dt[, let(id = as.integer(id), parent = as.integer(parent), description = desc)]
@@ -234,23 +237,21 @@ parse_onb_toc = function(xml) {
 parse_onb_hierarchy = function(xml) {
   xml |>
     xml2::xml_find_all(".//group") |>
-    map(function(grp) {
+    map_dtr(function(grp) {
       pos = xml2::xml_find_all(grp, ".//position")
       data.table(
         group = xml2::xml_attr(grp, "name"),
         id = xml2::xml_attr(pos, "id"),
         value = xml2::xml_text(pos)
       )
-    }) |>
-    rbindlist()
+    })
 }
 
 parse_onb_dimension = function(xml) {
   dt = xml |>
     xml2::xml_find_all(".//data_content/structure/dimension") |>
     xml2::xml_attrs() |>
-    map(\(x) setDT(as.list(x))) |>
-    rbindlist(fill = TRUE)
+    map_dtr(\(x) setDT(as.list(x)), .fill = TRUE)
   nr = NULL
   dt[, let(nr = as.integer(nr))]
   dt[]

@@ -49,34 +49,36 @@ parse_boe_data = function(xml) {
   xml |>
     xml2::xml_ns_strip() |>
     xml2::xml_children() |>
-    map(function(x) {
-      id = xml2::xml_attr(x, "SCODE")
-      desc = xml2::xml_attr(x, "DESC")
-      freq_name = x |>
-        xml2::xml_find_first("./Cube[@FREQ_NAME]") |>
-        xml2::xml_attr("FREQ_NAME") |>
-        tolower()
-      attrs = xml2::xml_find_all(x, "./Cube[@CAT_NAME]")
-      nms = xml2::xml_attr(attrs, "CAT_NAME")
-      nms = chartr(" ", "_", tolower(nms))
-      attrs = attrs |>
-        xml2::xml_attr("VAL_DESC") |>
-        setNames(nms) |>
-        as.list()
+    map_dtr(
+      function(x) {
+        id = xml2::xml_attr(x, "SCODE")
+        desc = xml2::xml_attr(x, "DESC")
+        freq_name = x |>
+          xml2::xml_find_first("./Cube[@FREQ_NAME]") |>
+          xml2::xml_attr("FREQ_NAME") |>
+          tolower()
+        attrs = xml2::xml_find_all(x, "./Cube[@CAT_NAME]")
+        nms = xml2::xml_attr(attrs, "CAT_NAME")
+        nms = chartr(" ", "_", tolower(nms))
+        attrs = attrs |>
+          xml2::xml_attr("VAL_DESC") |>
+          setNames(nms) |>
+          as.list()
 
-      vals = xml2::xml_find_all(x, "./Cube[@TIME and @OBS_VALUE]")
-      date = as.Date(xml2::xml_attr(vals, "TIME"))
-      value = as.numeric(xml2::xml_attr(vals, "OBS_VALUE"))
-      dt = as.data.table(list(
-        date = date,
-        key = id,
-        value = value,
-        description = desc,
-        freq = freq_name
-      ))
-      dt[, names(attrs) := attrs]
-    }) |>
-    rbindlist(fill = TRUE)
+        vals = xml2::xml_find_all(x, "./Cube[@TIME and @OBS_VALUE]")
+        date = as.Date(xml2::xml_attr(vals, "TIME"))
+        value = as.numeric(xml2::xml_attr(vals, "OBS_VALUE"))
+        dt = as.data.table(list(
+          date = date,
+          key = id,
+          value = value,
+          description = desc,
+          freq = freq_name
+        ))
+        dt[, names(attrs) := attrs]
+      },
+      .fill = TRUE
+    )
 }
 
 boe = function(...) {

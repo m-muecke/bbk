@@ -85,10 +85,10 @@ parse_nbp_fx_rates = function(json, table, code) {
 parse_nbp_tables = function(json) {
   first = json[[1L]]
   tables = if (is.null(first$table)) list(json) else json # nolint
-  rbindlist(map(tables, function(tbl) {
+  map_dtr(tables, function(tbl) {
     dt = rbindlist(tbl$rates)
     dt[, let(date = as.Date(tbl$effectiveDate))]
-  }))
+  })
 }
 
 parse_nbp_currency = function(json) {

@@ -32,7 +32,7 @@ snb_data = function(key, start_date = NULL, end_date = NULL, lang = "en") {
 }
 
 parse_snb_data = function(json) {
-  dt = rbindlist(map(json$timeseries, function(x) {
+  dt = map_dtr(json$timeseries, function(x) {
     meta = as.data.table(x$metadata)
     header = x$header
     cols = map_chr(header, "dim")
@@ -46,7 +46,7 @@ parse_snb_data = function(json) {
     )
     vals[, names(meta) := meta]
     vals[, names(ref) := ref]
-  }))
+  })
 
   duration = scale = NULL
   dt[!nzchar(scale), let(scale = NA_character_)]
@@ -86,7 +86,7 @@ parse_snb_dimension = function(json) {
       unlist(recursive = FALSE)
   }
 
-  rbindlist(map(json$dimensions, function(x) {
+  map_dtr(json$dimensions, function(x) {
     items = flatten_items(x$dimensionItems)
     data.table(
       dim_id = x$id,
@@ -94,7 +94,7 @@ parse_snb_dimension = function(json) {
       item_id = map_chr(items, "id"),
       item_name = map_chr(items, "name")
     )
-  }))
+  })
 }
 
 #' Fetch Swiss National Bank (SNB) cube metadata
@@ -191,7 +191,7 @@ parse_snb_toc = function(json) {
       doc_id = character()
     ))
   }
-  rbindlist(map(topics, function(top) {
+  map_dtr(topics, function(top) {
     subs = top$subTopics
     if (length(subs) == 0L) {
       return(data.table(
@@ -211,7 +211,7 @@ parse_snb_toc = function(json) {
       chart_id = map_chr(subs, \(s) s$chartId %||% NA_character_),
       doc_id = map_chr(subs, \(s) s$docId %||% NA_character_)
     )
-  }))
+  })
 }
 
 snb_json = function(path, ...) {

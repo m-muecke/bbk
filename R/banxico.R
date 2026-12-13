@@ -56,7 +56,7 @@ parse_banxico_data = function(json) {
   if (length(series) == 0L) {
     return(empty[])
   }
-  dt = rbindlist(map(series, function(s) {
+  dt = map_dtr(series, function(s) {
     datos = s$datos
     if (length(datos) == 0L) {
       return(empty)
@@ -66,7 +66,7 @@ parse_banxico_data = function(json) {
       key = s$idSerie,
       value = banxico_as_numeric(map_chr(datos, "dato"))
     ))
-  }))
+  })
   setcolorder(dt, c("date", "key", "value"))
   dt[]
 }

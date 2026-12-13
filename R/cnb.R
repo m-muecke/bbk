@@ -45,8 +45,7 @@ cnb_fx_add_names = function(dt, lang) {
   }
   dates = rev(unique(range(dt$date)))
   lookup = dates |>
-    map(\(x) parse_cnb_fx_rates(cnb("exrates/daily", date = format(x), lang = lang))) |>
-    rbindlist()
+    map_dtr(\(x) parse_cnb_fx_rates(cnb("exrates/daily", date = format(x), lang = lang)))
   lookup = unique(lookup[, c("currency_code", "currency", "country")], by = "currency_code")
   dt = lookup[dt, on = "currency_code"]
   setcolorder(dt, c("date", "currency_code", "currency", "country", "amount", "rate"))
@@ -171,8 +170,7 @@ parse_cnb_czeonia = function(json) {
 
   date = NULL
   dt = recs |>
-    map(\(x) as.data.table(x[lengths(x) == 1L])) |>
-    rbindlist(fill = TRUE) |>
+    map_dtr(\(x) as.data.table(x[lengths(x) == 1L]), .fill = TRUE) |>
     setnames(
       c("validFor", "rate", "volumeInCZKmio"),
       c("date", "czeonia", "volume"),
@@ -211,8 +209,7 @@ parse_cnb_pribor = function(json) {
 
   date = NULL
   dt = json$pribs |>
-    map(\(x) as.data.table(x[lengths(x) == 1L])) |>
-    rbindlist(fill = TRUE) |>
+    map_dtr(\(x) as.data.table(x[lengths(x) == 1L]), .fill = TRUE) |>
     setnames(convert_camel_case) |>
     setnames("valid_for", "date")
   dt[, let(date = as.Date(date))]

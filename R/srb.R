@@ -76,8 +76,7 @@ parse_srb_data = function(json, series) {
 
 parse_srb_series = function(json) {
   dt = json |>
-    map(\(x) setDT(map(x, \(v) v %||% NA_character_))) |>
-    rbindlist() |>
+    map_dtr(\(x) setDT(map(x, \(v) v %||% NA_character_))) |>
     setnames(convert_camel_case)
   dt[]
 }
@@ -244,8 +243,7 @@ parse_srb_swestr = function(json, series) {
   }
   value = publication_time = alternative_calculation_reason = start_date = NULL
   dt = json |>
-    map(\(x) setDT(map(x, \(v) v %||% NA))) |>
-    rbindlist() |>
+    map_dtr(\(x) setDT(map(x, \(v) v %||% NA))) |>
     setnames(convert_camel_case) |>
     setnames("rate", "value", skip_absent = TRUE)
   dt[, let(

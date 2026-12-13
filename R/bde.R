@@ -65,28 +65,30 @@ parse_bde_data = function(json) {
     "value"
   )
   dt = json |>
-    map(function(x) {
-      dt = as.data.table(x[names(x) != "informacion"])
-      meta = setnames(rbindlist(x$informacion), c("name", "value"))
-      name = NULL
-      meta[, let(name = chartr(" ", "_", tolower(name)))]
-      meta[, let(name = gsub("[()]", "", name))]
-      meta[name %chin% names(bde_translations), let(name = bde_translations[name])]
-      exclude = c(
-        "name",
-        "decimals",
-        "first_value",
-        "last_value",
-        "number_of_observations",
-        "min_value",
-        "max_value"
-      )
-      meta = meta[name %nin% exclude]
-      meta = transpose(meta, make.names = "name")
-      setnames(meta, c("units", "description"), c("unit", "long_description"))
-      dt[, names(meta) := meta]
-    }) |>
-    rbindlist(fill = TRUE) |>
+    map_dtr(
+      function(x) {
+        dt = as.data.table(x[names(x) != "informacion"])
+        meta = setnames(rbindlist(x$informacion), c("name", "value"))
+        name = NULL
+        meta[, let(name = chartr(" ", "_", tolower(name)))]
+        meta[, let(name = gsub("[()]", "", name))]
+        meta[name %chin% names(bde_translations), let(name = bde_translations[name])]
+        exclude = c(
+          "name",
+          "decimals",
+          "first_value",
+          "last_value",
+          "number_of_observations",
+          "min_value",
+          "max_value"
+        )
+        meta = meta[name %nin% exclude]
+        meta = transpose(meta, make.names = "name")
+        setnames(meta, c("units", "description"), c("unit", "long_description"))
+        dt[, names(meta) := meta]
+      },
+      .fill = TRUE
+    ) |>
     setnames(old_cols, new_cols)
 
   value = NULL

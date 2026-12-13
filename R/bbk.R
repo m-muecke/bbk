@@ -231,66 +231,69 @@ parse_bbk_series = function(body, key) {
 
 parse_bbk_data = function(xml) {
   series = xml2::xml_find_all(xml, ".//generic:Series")
-  dt = map(series, function(x) {
-    series_key = x |>
-      xml2::xml_find_first(".//generic:SeriesKey") |>
-      xml2::xml_children()
-    nms = series_key |>
-      xml2::xml_attr("id") |>
-      tolower()
-    series_key = series_key |>
-      xml2::xml_attr("value") |>
-      setNames(nms) |>
-      as.list()
+  dt = map_dtr(
+    series,
+    function(x) {
+      series_key = x |>
+        xml2::xml_find_first(".//generic:SeriesKey") |>
+        xml2::xml_children()
+      nms = series_key |>
+        xml2::xml_attr("id") |>
+        tolower()
+      series_key = series_key |>
+        xml2::xml_attr("value") |>
+        setNames(nms) |>
+        as.list()
 
-    attrs = x |>
-      xml2::xml_find_first("./generic:Attributes") |>
-      xml2::xml_children()
-    nms = attrs |>
-      xml2::xml_attr("id") |>
-      tolower()
-    attrs = attrs |>
-      xml2::xml_attr("value") |>
-      setNames(nms) |>
-      as.list()
+      attrs = x |>
+        xml2::xml_find_first("./generic:Attributes") |>
+        xml2::xml_children()
+      nms = attrs |>
+        xml2::xml_attr("id") |>
+        tolower()
+      attrs = attrs |>
+        xml2::xml_attr("value") |>
+        setNames(nms) |>
+        as.list()
 
-    data = c(series_key, attrs)
-    nms = names(data)
-    nms = sub("^bbk_(seis_)?", "", nms)
-    nms = sub("^std_", "", nms)
-    has_eng = paste0(nms, "_eng") %in% nms
-    for (i in which(has_eng)) {
-      j = match(paste0(nms[[i]], "_eng"), nms)
-      if (is.na(data[[j]])) {
-        data[[j]] = data[[i]]
+      data = c(series_key, attrs)
+      nms = names(data)
+      nms = sub("^bbk_(seis_)?", "", nms)
+      nms = sub("^std_", "", nms)
+      has_eng = paste0(nms, "_eng") %in% nms
+      for (i in which(has_eng)) {
+        j = match(paste0(nms[[i]], "_eng"), nms)
+        if (is.na(data[[j]])) {
+          data[[j]] = data[[i]]
+        }
       }
-    }
-    data = data[!has_eng]
-    nms = sub("_eng$", "", nms[!has_eng])
-    # fmt: skip
-    nms = fcase(
+      data = data[!has_eng]
+      nms = sub("_eng$", "", nms[!has_eng])
+      # fmt: skip
+      nms = fcase(
       nms == "id", "key",
       nms == "web_category", "category",
       default = nms
     )
-    names(data) = nms
+      names(data) = nms
 
-    data$freq = sdmx_freq(data$time_format)
+      data$freq = sdmx_freq(data$time_format)
 
-    entries = xml2::xml_find_all(x, ".//generic:Obs[generic:ObsValue]")
-    data$date = entries |>
-      xml2::xml_find_all(".//generic:ObsDimension") |>
-      xml2::xml_attr("value") |>
-      parse_date(data$freq)
+      entries = xml2::xml_find_all(x, ".//generic:Obs[generic:ObsValue]")
+      data$date = entries |>
+        xml2::xml_find_all(".//generic:ObsDimension") |>
+        xml2::xml_attr("value") |>
+        parse_date(data$freq)
 
-    data$value = entries |>
-      xml2::xml_find_all(".//generic:ObsValue") |>
-      xml2::xml_attr("value") |>
-      as.numeric()
+      data$value = entries |>
+        xml2::xml_find_all(".//generic:ObsValue") |>
+        xml2::xml_attr("value") |>
+        as.numeric()
 
-    as.data.table(data)
-  }) |>
-    rbindlist(fill = TRUE)
+      as.data.table(data)
+    },
+    .fill = TRUE
+  )
   decimals = NULL
   dt[, let(decimals = as.integer(decimals))]
   setcolorder(dt, col_order, skip_absent = TRUE)

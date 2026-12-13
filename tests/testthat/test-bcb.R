@@ -231,3 +231,35 @@ test_that("parse_bcb_selic handles empty response", {
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_bcb_selic(json), class))
 })
+
+test_that("bcb survey functions filter by indicator and date range", {
+  urls = character()
+  httr2::local_mocked_responses(function(req) {
+    urls <<- c(urls, req$url)
+    httr2::response_json(body = list(value = list()))
+  })
+  bcb_expectations(indicator = "IPCA", start_date = "2024-01-01", end_date = "2024-01-31")
+  bcb_top5("selic", indicator = "Selic")
+  bcb_inflation()
+  bcb_selic(start_date = "2024-01-01")
+  urls = map(urls, httr2::url_parse)
+  expect_identical(
+    map_chr(urls, \(x) basename(x$path)),
+    c(
+      "ExpectativasMercadoAnuais",
+      "ExpectativasMercadoTop5Selic",
+      "ExpectativasMercadoInflacao12Meses",
+      "ExpectativasMercadoSelic"
+    )
+  )
+  expect_identical(
+    map(urls, \(x) x$query$`$filter`),
+    list(
+      "Indicador eq 'IPCA' and Data ge '2024-01-01' and Data le '2024-01-31'",
+      "indicador eq 'Selic'",
+      NULL,
+      "Data ge '2024-01-01'"
+    )
+  )
+  expect_all_equal(map_chr(urls, \(x) x$query$`$orderby`), "Data")
+})

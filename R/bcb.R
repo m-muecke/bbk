@@ -165,12 +165,7 @@ bcb_expectations = function(type = "annual", indicator = NULL, start_date = NULL
     monthly = "ExpectativaMercadoMensais",
     quarterly = "ExpectativasMercadoTrimestrais"
   )
-  filter = bcb_odata_filter(
-    indicator %&&% sprintf("Indicador eq '%s'", indicator),
-    start_date %&&% sprintf("Data ge '%s'", format(start_date)),
-    end_date %&&% sprintf("Data le '%s'", format(end_date))
-  )
-  json = bcb_olinda("Expectativas", resource, `$filter` = filter, `$orderby` = "Data")
+  json = bcb_focus(resource, indicator, start_date, end_date)
   parse_bcb_expectations(json)
 }
 
@@ -231,12 +226,7 @@ bcb_top5 = function(type = "annual", indicator = NULL, start_date = NULL, end_da
   )
   # the Selic Top-5 resource names its indicator property in lower case
   indic_field = if (type == "selic") "indicador" else "Indicador"
-  filter = bcb_odata_filter(
-    indicator %&&% sprintf("%s eq '%s'", indic_field, indicator),
-    start_date %&&% sprintf("Data ge '%s'", format(start_date)),
-    end_date %&&% sprintf("Data le '%s'", format(end_date))
-  )
-  json = bcb_olinda("Expectativas", resource, `$filter` = filter, `$orderby` = "Data")
+  json = bcb_focus(resource, indicator, start_date, end_date, field = indic_field)
   parse_bcb_top5(json)
 }
 
@@ -287,12 +277,7 @@ bcb_inflation = function(horizon = "12m", indicator = NULL, start_date = NULL, e
     `12m` = "ExpectativasMercadoInflacao12Meses",
     `24m` = "ExpectativasMercadoInflacao24Meses"
   )
-  filter = bcb_odata_filter(
-    indicator %&&% sprintf("Indicador eq '%s'", indicator),
-    start_date %&&% sprintf("Data ge '%s'", format(start_date)),
-    end_date %&&% sprintf("Data le '%s'", format(end_date))
-  )
-  json = bcb_olinda("Expectativas", resource, `$filter` = filter, `$orderby` = "Data")
+  json = bcb_focus(resource, indicator, start_date, end_date)
   parse_bcb_inflation(json)
 }
 
@@ -338,16 +323,7 @@ bcb_selic = function(start_date = NULL, end_date = NULL) {
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
 
-  filter = bcb_odata_filter(
-    start_date %&&% sprintf("Data ge '%s'", format(start_date)),
-    end_date %&&% sprintf("Data le '%s'", format(end_date))
-  )
-  json = bcb_olinda(
-    "Expectativas",
-    "ExpectativasMercadoSelic",
-    `$filter` = filter,
-    `$orderby` = "Data"
-  )
+  json = bcb_focus("ExpectativasMercadoSelic", start_date = start_date, end_date = end_date)
   parse_bcb_selic(json)
 }
 
@@ -364,6 +340,21 @@ parse_bcb_selic = function(json) {
     respondents = map_int(value, \(x) as.integer(x$numeroRespondentes %||% NA_integer_)),
     base = map_int(value, \(x) as.integer(x$baseCalculo %||% NA_integer_))
   )
+}
+
+bcb_focus = function(
+  resource,
+  indicator = NULL,
+  start_date = NULL,
+  end_date = NULL,
+  field = "Indicador"
+) {
+  filter = bcb_odata_filter(
+    indicator %&&% sprintf("%s eq '%s'", field, indicator),
+    start_date %&&% sprintf("Data ge '%s'", format(start_date)),
+    end_date %&&% sprintf("Data le '%s'", format(end_date))
+  )
+  bcb_olinda("Expectativas", resource, `$filter` = filter, `$orderby` = "Data")
 }
 
 bcb_odata_filter = function(...) {

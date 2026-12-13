@@ -237,9 +237,6 @@ snb_error_body = function(resp) {
   if (!resp_has_body(resp)) {
     return(docs)
   }
-  msg = tryCatch(
-    jsonlite::parse_json(resp_body_string(resp, "UTF-8"))$message,
-    error = \(e) NULL
-  )
+  msg = tryCatch(resp_body_json(resp, check_type = FALSE)$message, error = \(e) NULL)
   c(msg, docs)
 }

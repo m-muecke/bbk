@@ -52,8 +52,8 @@ parse_iso_week = function(date) {
   week1 + (as.integer(sub("^\\d{4}\\D*", "", date)) - 1L) * 7L
 }
 
-extract_metadata = function(string, pattern, fixed = FALSE) {
-  x = grepv(pattern, string, fixed = fixed)
+extract_metadata = function(string, pattern) {
+  x = grepv(pattern, string)
   if (length(x) == 0L) {
     return(NA_character_)
   }

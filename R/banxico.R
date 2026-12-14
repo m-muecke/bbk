@@ -54,9 +54,9 @@ parse_banxico_data = function(json) {
   series = json$bmx$series
   empty = as.data.table(list(date = as.Date(character()), key = character(), value = numeric()))
   if (length(series) == 0L) {
-    return(empty[])
+    return(empty)
   }
-  dt = map_dtr(series, function(s) {
+  map_dtr(series, function(s) {
     datos = s$datos
     if (length(datos) == 0L) {
       return(empty)
@@ -67,8 +67,6 @@ parse_banxico_data = function(json) {
       value = banxico_as_numeric(map_chr(datos, "dato"))
     ))
   })
-  setcolorder(dt, c("date", "key", "value"))
-  dt[]
 }
 
 #' Fetch Banco de México (Banxico) metadata

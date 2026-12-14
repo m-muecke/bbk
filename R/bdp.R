@@ -80,7 +80,7 @@ bdp_data = function(
   ) |>
     bdp_pages() |>
     resps_data(\(resp) list(resp_body_json(resp)))
-  map_dtr(jsons, parse_bdp_data, .fill = TRUE)[]
+  map_dtr(jsons, parse_bdp_data, .fill = TRUE)
 }
 
 parse_bdp_data = function(json) {

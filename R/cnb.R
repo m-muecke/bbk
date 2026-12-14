@@ -258,7 +258,7 @@ cnb_fx_forwards = function(date = NULL, year = NULL) {
   )
   # the range starts with the last fixing before `dateFrom` when that day has none
   dt = parse_cnb_fx_forwards(json)
-  dt[dt$date >= start]
+  dt[date >= start]
 }
 
 parse_cnb_fx_forwards = function(json) {

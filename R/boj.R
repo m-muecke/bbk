@@ -99,7 +99,7 @@ parse_boj_data = function(json) {
 
   dt = map_dtr(series, function(x) {
     dates = unlist(x$VALUES$SURVEY_DATES)
-    values = as.numeric(map(x$VALUES$VALUES, \(x) x %||% NA_real_))
+    values = map_dbl(x$VALUES$VALUES, \(v) as.numeric(v %||% NA))
     freq = tolower(x$FREQUENCY)
 
     dt = as.data.table(list(

@@ -82,6 +82,13 @@ test_that("parse_sarb_date handles dates and month labels", {
   expect_identical(parse_sarb_date(character()), as.Date(character()))
 })
 
+test_that("parse_sarb_date does not depend on the session locale", {
+  suppressWarnings(withr::local_locale(c(LC_TIME = "de_DE.UTF-8")))
+  skip_if_not(Sys.getlocale("LC_TIME") == "de_DE.UTF-8", "no German locale available")
+  expect_identical(parse_sarb_date("Dec, 2025"), as.Date("2025-12-31"))
+  expect_identical(Sys.getlocale("LC_TIME"), "de_DE.UTF-8")
+})
+
 test_that("sarb_indicators input validation works", {
   expect_error(sarb_indicators(1L))
   expect_error(sarb_indicators("monetary"))

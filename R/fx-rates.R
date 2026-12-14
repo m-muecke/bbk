@@ -54,10 +54,7 @@ parse_ecb_fx_date = function(x) {
   if (all(grepl("^\\d{4}-\\d{2}-\\d{2}$", x))) {
     return(as.Date(x))
   }
-  old = Sys.getlocale("LC_TIME")
-  on.exit(Sys.setlocale("LC_TIME", old), add = TRUE)
-  Sys.setlocale("LC_TIME", "C")
-  as.Date(x, "%d %B %Y")
+  with_time_locale("C", as.Date(x, "%d %B %Y"))
 }
 
 #' @rdname ecb_fx_rates

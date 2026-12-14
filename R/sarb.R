@@ -102,10 +102,7 @@ parse_sarb_rates = function(json) {
 
 # monthly rates are labelled like "Nov, 2026" and dated at the end of the month elsewhere
 parse_sarb_date = function(x) {
-  old = Sys.getlocale("LC_TIME")
-  on.exit(Sys.setlocale("LC_TIME", old), add = TRUE)
-  Sys.setlocale("LC_TIME", "C")
-  first = as.Date(sprintf("01 %s", x), "%d %b, %Y")
+  first = with_time_locale("C", as.Date(sprintf("01 %s", x), "%d %b, %Y"))
   last = as.Date(format(first + 31L, "%Y-%m-01")) - 1L
   fcoalesce(last, as.Date(x, "%Y-%m-%d"))
 }

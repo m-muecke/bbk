@@ -89,6 +89,13 @@ get_api_key = function(env_var) {
   )
 }
 
+with_time_locale = function(new, code) {
+  old = Sys.getlocale("LC_TIME")
+  on.exit(Sys.setlocale("LC_TIME", old), add = TRUE)
+  Sys.setlocale("LC_TIME", new)
+  code
+}
+
 is_testing = function() {
   identical(Sys.getenv("TESTTHAT"), "true")
 }

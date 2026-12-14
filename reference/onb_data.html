@@ -177,11 +177,11 @@ differ only in their <code>attr</code> columns. Group by <code>key</code> and th
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4: 2001-01-01 VDBFKBSC217000  5538  annual</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5: 2002-01-01 VDBFKBSC217000  7815  annual</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 370: 2026-06-01 VDBFKBSC217000  2444 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 371: 2026-07-01 VDBFKBSC217000  2853 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 372: 2026-08-01 VDBFKBSC217000  2666 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 373: 2026-09-01 VDBFKBSC217000  2156 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 374: 2026-10-01 VDBFKBSC217000  2417 monthly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 375: 2026-11-01 VDBFKBSC217000  2130 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                     title  attr1   attr2  attr3  attr4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                    &lt;char&gt; &lt;char&gt;  &lt;char&gt; &lt;char&gt; &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   1: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
@@ -190,11 +190,11 @@ differ only in their <code>attr</code> columns. Group by <code>key</code> and th
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 370: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 371: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 372: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 373: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 374: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 375: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      attr1_dim    attr2_dim attr3_dim attr4_dim unit_mult        unit_text</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;char&gt;       &lt;char&gt;    &lt;char&gt;    &lt;char&gt;    &lt;char&gt;           &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   1: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
@@ -203,11 +203,11 @@ differ only in their <code>attr</code> columns. Group by <code>key</code> and th
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                                      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 370: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 371: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 372: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 373: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 374: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 375: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Loans to euro area residents, since 2000:</span></span></span>
 <span class="r-in"><span><span class="fu">onb_data</span><span class="op">(</span>hier_id <span class="op">=</span> <span class="fl">11</span>, key <span class="op">=</span> <span class="st">"VDBFKBSC217000"</span>, start_period <span class="op">=</span> <span class="st">"2000-01-01"</span><span class="op">)</span></span></span>
@@ -219,11 +219,11 @@ differ only in their <code>attr</code> columns. Group by <code>key</code> and th
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4: 2003-01-01 VDBFKBSC217000  6933  annual</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5: 2004-01-01 VDBFKBSC217000 10963  annual</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 344: 2026-06-01 VDBFKBSC217000  2444 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 345: 2026-07-01 VDBFKBSC217000  2853 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 346: 2026-08-01 VDBFKBSC217000  2666 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 347: 2026-09-01 VDBFKBSC217000  2156 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 348: 2026-10-01 VDBFKBSC217000  2417 monthly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 349: 2026-11-01 VDBFKBSC217000  2130 monthly</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                     title  attr1   attr2  attr3  attr4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                    &lt;char&gt; &lt;char&gt;  &lt;char&gt; &lt;char&gt; &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   1: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
@@ -232,11 +232,11 @@ differ only in their <code>attr</code> columns. Group by <code>key</code> and th
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 344: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 345: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 346: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 347: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 348: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 349: Loans to euro area residents - total     AT 00100KI     AT    Z0Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      attr1_dim    attr2_dim attr3_dim attr4_dim unit_mult        unit_text</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;char&gt;       &lt;char&gt;    &lt;char&gt;    &lt;char&gt;    &lt;char&gt;           &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   1: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
@@ -245,11 +245,11 @@ differ only in their <code>attr</code> columns. Group by <code>key</code> and th
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                                      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 344: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 345: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 346: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 347: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 348: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 349: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Austrian imports and exports of goods from/to Germany, 2002–2012, annual frequency:</span></span></span>
 <span class="r-in"><span><span class="fu">onb_data</span><span class="op">(</span>hier_id <span class="op">=</span> <span class="fl">901</span>, key <span class="op">=</span> <span class="st">"VDBQZA1000"</span>, start_period <span class="op">=</span> <span class="fl">2002</span>, end_period <span class="op">=</span> <span class="fl">2012</span>, freq <span class="op">=</span> <span class="st">"A"</span><span class="op">)</span></span></span>

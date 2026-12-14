@@ -166,13 +166,13 @@ applied. Default <code>NULL</code>.</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># fetch USD/NOK exchange rate</span></span></span>
 <span class="r-in"><span><span class="fu">nob_data</span><span class="op">(</span><span class="st">"EXR"</span>, <span class="st">"B.USD.NOK.SP"</span>, last_n <span class="op">=</span> <span class="fl">5L</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          date          key  value   freq base_cur quote_cur  tenor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;Date&gt;       &lt;char&gt;  &lt;num&gt; &lt;char&gt;   &lt;char&gt;    &lt;char&gt; &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 2026-12-07 B.USD.NOK.SP 9.8886  daily      USD       NOK     SP</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 2026-12-08 B.USD.NOK.SP 9.8612  daily      USD       NOK     SP</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 2026-12-09 B.USD.NOK.SP 9.8373  daily      USD       NOK     SP</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 2026-12-10 B.USD.NOK.SP 9.8093  daily      USD       NOK     SP</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 2026-12-11 B.USD.NOK.SP 9.9131  daily      USD       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          date          key   value   freq base_cur quote_cur  tenor</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;Date&gt;       &lt;char&gt;   &lt;num&gt; &lt;char&gt;   &lt;char&gt;    &lt;char&gt; &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 2026-12-08 B.USD.NOK.SP  9.8612  daily      USD       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 2026-12-09 B.USD.NOK.SP  9.8373  daily      USD       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 2026-12-10 B.USD.NOK.SP  9.8093  daily      USD       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 2026-12-11 B.USD.NOK.SP  9.9131  daily      USD       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 2026-12-14 B.USD.NOK.SP 10.0144  daily      USD       NOK     SP</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># fetch multiple exchange rates</span></span></span>
 <span class="r-in"><span><span class="fu">nob_data</span><span class="op">(</span><span class="st">"EXR"</span>, <span class="st">"B.USD+EUR+GBP.NOK.SP"</span>, start_period <span class="op">=</span> <span class="st">"2024-01-01"</span><span class="op">)</span></span></span>
@@ -184,11 +184,11 @@ applied. Default <code>NULL</code>.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    4: 2024-01-05 B.USD.NOK.SP 10.3553  daily      USD       NOK     SP</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    5: 2024-01-08 B.USD.NOK.SP 10.3800  daily      USD       NOK     SP</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---                                                                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2222: 2026-12-07 B.EUR.NOK.SP 10.7440  daily      EUR       NOK     SP</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2223: 2026-12-08 B.EUR.NOK.SP 10.6955  daily      EUR       NOK     SP</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2224: 2026-12-09 B.EUR.NOK.SP 10.7030  daily      EUR       NOK     SP</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2225: 2026-12-10 B.EUR.NOK.SP 10.6480  daily      EUR       NOK     SP</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2226: 2026-12-11 B.EUR.NOK.SP 10.7260  daily      EUR       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2225: 2026-12-08 B.EUR.NOK.SP 10.6955  daily      EUR       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2226: 2026-12-09 B.EUR.NOK.SP 10.7030  daily      EUR       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2227: 2026-12-10 B.EUR.NOK.SP 10.6480  daily      EUR       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2228: 2026-12-11 B.EUR.NOK.SP 10.7260  daily      EUR       NOK     SP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2229: 2026-12-14 B.EUR.NOK.SP 10.7695  daily      EUR       NOK     SP</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># fetch policy rate</span></span></span>
 <span class="r-in"><span><span class="fu">nob_data</span><span class="op">(</span><span class="st">"IR"</span>, last_n <span class="op">=</span> <span class="fl">5L</span><span class="op">)</span></span></span>
@@ -199,21 +199,21 @@ applied. Default <code>NULL</code>.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  3: 2023-01-01 A.KPRA.SD.R  3.54  annual            KPRA     SD            R</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  4: 2024-01-01 A.KPRA.SD.R  4.50  annual            KPRA     SD            R</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  5: 2025-01-01 A.KPRA.SD.R  4.29  annual            KPRA     SD            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6: 2026-12-04 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7: 2026-12-07 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8: 2026-12-08 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9: 2026-12-09 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10: 2026-12-10 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11: 2026-12-04 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12: 2026-12-07 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13: 2026-12-08 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14: 2026-12-09 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15: 2026-12-10 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16: 2026-12-04 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17: 2026-12-07 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18: 2026-12-08 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19: 2026-12-09 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20: 2026-12-10 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6: 2026-12-07 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7: 2026-12-08 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8: 2026-12-09 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9: 2026-12-10 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10: 2026-12-11 B.KPRA.OL.R  5.50   daily            KPRA     OL            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11: 2026-12-07 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12: 2026-12-08 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13: 2026-12-09 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14: 2026-12-10 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15: 2026-12-11 B.KPRA.SD.R  4.50   daily            KPRA     SD            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16: 2026-12-07 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17: 2026-12-08 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18: 2026-12-09 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19: 2026-12-10 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20: 2026-12-11 B.KPRA.RR.R  3.50   daily            KPRA     RR            R</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 21: 2026-07-01 M.KPRA.OL.R  5.25 monthly            KPRA     OL            R</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 22: 2026-08-01 M.KPRA.OL.R  5.25 monthly            KPRA     OL            R</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 23: 2026-09-01 M.KPRA.OL.R  5.30 monthly            KPRA     OL            R</span>

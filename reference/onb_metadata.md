@@ -89,7 +89,7 @@ onb_metadata(hier_id = 11, key = "VDBFKBSC217000")
 #> 1: Collected within the framework of the balance sheet report to the ECB  loans to euro area residents  total.
 #>                         classification breaks frequency         last_update
 #>                                 <char> <char>    <char>              <char>
-#> 1: European Sytem of National Accounts   <NA>     month 2026-11-25 16:51:30
+#> 1: European Sytem of National Accounts   <NA>     month 2026-12-14 08:12:58
 #>    source    lag
 #>    <char> <char>
 #> 1:   OeNB   <NA>

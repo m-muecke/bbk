@@ -134,11 +134,11 @@ onb_data(hier_id = 11, key = "VDBFKBSC217000")
 #>   4: 2001-01-01 VDBFKBSC217000  5538  annual
 #>   5: 2002-01-01 VDBFKBSC217000  7815  annual
 #>  ---                                        
-#> 370: 2026-06-01 VDBFKBSC217000  2444 monthly
 #> 371: 2026-07-01 VDBFKBSC217000  2853 monthly
 #> 372: 2026-08-01 VDBFKBSC217000  2666 monthly
 #> 373: 2026-09-01 VDBFKBSC217000  2156 monthly
 #> 374: 2026-10-01 VDBFKBSC217000  2417 monthly
+#> 375: 2026-11-01 VDBFKBSC217000  2130 monthly
 #>                                     title  attr1   attr2  attr3  attr4
 #>                                    <char> <char>  <char> <char> <char>
 #>   1: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
@@ -147,11 +147,11 @@ onb_data(hier_id = 11, key = "VDBFKBSC217000")
 #>   4: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #>   5: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #>  ---                                                                  
-#> 370: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #> 371: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #> 372: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #> 373: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #> 374: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
+#> 375: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #>      attr1_dim    attr2_dim attr3_dim attr4_dim unit_mult        unit_text
 #>         <char>       <char>    <char>    <char>    <char>           <char>
 #>   1: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
@@ -160,11 +160,11 @@ onb_data(hier_id = 11, key = "VDBFKBSC217000")
 #>   4: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #>   5: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #>  ---                                                                      
-#> 370: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #> 371: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #> 372: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #> 373: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #> 374: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
+#> 375: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 
 # Loans to euro area residents, since 2000:
 onb_data(hier_id = 11, key = "VDBFKBSC217000", start_period = "2000-01-01")
@@ -176,11 +176,11 @@ onb_data(hier_id = 11, key = "VDBFKBSC217000", start_period = "2000-01-01")
 #>   4: 2003-01-01 VDBFKBSC217000  6933  annual
 #>   5: 2004-01-01 VDBFKBSC217000 10963  annual
 #>  ---                                        
-#> 344: 2026-06-01 VDBFKBSC217000  2444 monthly
 #> 345: 2026-07-01 VDBFKBSC217000  2853 monthly
 #> 346: 2026-08-01 VDBFKBSC217000  2666 monthly
 #> 347: 2026-09-01 VDBFKBSC217000  2156 monthly
 #> 348: 2026-10-01 VDBFKBSC217000  2417 monthly
+#> 349: 2026-11-01 VDBFKBSC217000  2130 monthly
 #>                                     title  attr1   attr2  attr3  attr4
 #>                                    <char> <char>  <char> <char> <char>
 #>   1: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
@@ -189,11 +189,11 @@ onb_data(hier_id = 11, key = "VDBFKBSC217000", start_period = "2000-01-01")
 #>   4: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #>   5: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #>  ---                                                                  
-#> 344: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #> 345: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #> 346: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #> 347: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #> 348: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
+#> 349: Loans to euro area residents - total     AT 00100KI     AT    Z0Z
 #>      attr1_dim    attr2_dim attr3_dim attr4_dim unit_mult        unit_text
 #>         <char>       <char>    <char>    <char>    <char>           <char>
 #>   1: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
@@ -202,11 +202,11 @@ onb_data(hier_id = 11, key = "VDBFKBSC217000", start_period = "2000-01-01")
 #>   4: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #>   5: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #>  ---                                                                      
-#> 344: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #> 345: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #> 346: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #> 347: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 #> 348: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
+#> 349: PRODUZENT BANKENSEKTOR    REGION  WAEHRUNG         6 in millions Euro
 
 # Austrian imports and exports of goods from/to Germany, 2002–2012, annual frequency:
 onb_data(hier_id = 901, key = "VDBQZA1000", start_period = 2002, end_period = 2012, freq = "A")

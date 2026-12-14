@@ -138,8 +138,7 @@ parse_bdf_dimension = function(dt) {
   if (nrow(dt) == 0L || "dimensions_and_codelists" %nin% names(dt)) {
     return(empty)
   }
-  raw = gsub('""', '"', dt$dimensions_and_codelists[[1L]], fixed = TRUE)
-  obj = jsonlite::fromJSON(raw)
+  obj = bdf_json(dt$dimensions_and_codelists[[1L]])[[1L]]
   if (length(obj) == 0L) {
     return(empty)
   }
@@ -151,40 +150,24 @@ parse_bdf_dimension = function(dt) {
 }
 
 parse_bdf_data = function(dt) {
-  cols = names(dt)
-  path_cols = grepv("^path_", cols)
-  if (length(path_cols) > 0L) {
-    dt[, (path_cols) := map(mget(path_cols), \(x) strsplit(x, ",", fixed = TRUE))]
-  }
-  if ("observations_attributes_and_values" %in% cols) {
-    observations_attributes_and_values = NULL # nolint
-    dt[,
-      let(
-        observations_attributes_and_values = map(
-          gsub('""', '"', observations_attributes_and_values, fixed = TRUE),
-          jsonlite::fromJSON
-        )
-      )
-    ]
-  }
+  path_cols = grepv("^path_", names(dt))
+  dt[, (path_cols) := map(.SD, strsplit, ",", fixed = TRUE), .SDcols = path_cols]
+  json_cols = intersect("observations_attributes_and_values", names(dt))
+  dt[, (json_cols) := map(.SD, bdf_json), .SDcols = json_cols]
   dt[]
 }
 
 parse_bdf_dataset = function(dt) {
-  cols = names(dt)
-  paths_cols = grepv("^paths_", cols)
-  if (length(paths_cols) > 0L) {
-    dt[, (paths_cols) := map(mget(paths_cols), \(x) strsplit(x, ",", fixed = TRUE))]
-  }
-  codelist_cols = grepv("_codelists$", cols)
-  if (length(codelist_cols) > 0L) {
-    dt[,
-      (codelist_cols) := map(mget(codelist_cols), function(x) {
-        map(gsub('""', '"', x, fixed = TRUE), jsonlite::fromJSON)
-      })
-    ]
-  }
+  paths_cols = grepv("^paths_", names(dt))
+  dt[, (paths_cols) := map(.SD, strsplit, ",", fixed = TRUE), .SDcols = paths_cols]
+  codelist_cols = grepv("_codelists$", names(dt))
+  dt[, (codelist_cols) := map(.SD, bdf_json), .SDcols = codelist_cols]
   dt[]
+}
+
+# the CSV export doubles the quotes of the JSON it embeds
+bdf_json = function(x) {
+  map(gsub('""', '"', x, fixed = TRUE), jsonlite::fromJSON)
 }
 
 bdf = function(resource, ..., api_key = bdf_key()) {

@@ -23,3 +23,30 @@ test_that("parse_bdf_dimension() handles empty input", {
   expect_data_table(actual, nrows = 0L)
   expect_names(names(actual), identical.to = c("id", "position", "codelist"))
 })
+
+test_that("parse_bdf_data() splits paths and parses the embedded JSON", {
+  dt = data.table(
+    series_key = "A",
+    path_fr = "a,b",
+    observations_attributes_and_values = '{""OBS_STATUS"":""A""}'
+  )
+  actual = parse_bdf_data(dt)
+  expect_identical(actual$path_fr, list(c("a", "b")))
+  expect_identical(actual$observations_attributes_and_values, list(list(OBS_STATUS = "A")))
+})
+
+test_that("parse_bdf_data() leaves a table without paths or JSON alone", {
+  dt = data.table(series_key = "A", value = 1)
+  expect_identical(parse_bdf_data(copy(dt)), dt)
+})
+
+test_that("parse_bdf_dataset() splits paths and parses the codelists", {
+  dt = data.table(
+    dataset_id = "D1",
+    paths_fr = "a,b",
+    dimensions_and_codelists = '{""FREQ"":""CL_FREQ""}'
+  )
+  actual = parse_bdf_dataset(dt)
+  expect_identical(actual$paths_fr, list(c("a", "b")))
+  expect_identical(actual$dimensions_and_codelists, list(list(FREQ = "CL_FREQ")))
+})

@@ -128,10 +128,9 @@ parse_onb_metadata = function(xml) {
   # dropped even when empty so that the columns do not depend on the series
   nested = c("data_available", "releases")
   meta = meta[xml2::xml_length(meta) == 0L & xml2::xml_name(meta) %nin% nested]
-  x = setNames(as.list(xml2::xml_text(meta)), xml2::xml_name(meta))
-  dt = setDT(x)
-  dt[, names(.SD) := map(.SD, trimws), .SDcols = is.character]
-  dt[, names(.SD) := map(.SD, \(x) replace(x, x == "-", NA_character_)), .SDcols = is.character]
+  text = trimws(xml2::xml_text(meta))
+  text[text == "-"] = NA_character_
+  dt = setDT(setNames(as.list(text), xml2::xml_name(meta)))
   dt[]
 }
 

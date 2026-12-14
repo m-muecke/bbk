@@ -406,7 +406,6 @@ parse_cnb_fx_rates = function(json) {
     ))
   }
 
-  date = NULL
   dt = json$rates |>
     rbindlist(fill = TRUE) |>
     setnames(convert_camel_case) |>
@@ -421,7 +420,6 @@ parse_cnb_pribor = function(json) {
     return(data.table(date = as.Date(character()), period = character(), pribor = numeric()))
   }
 
-  date = NULL
   dt = json$pribs |>
     map_dtr(\(x) x[lengths(x) == 1L], .fill = TRUE) |>
     setnames(convert_camel_case) |>

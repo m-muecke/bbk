@@ -53,7 +53,6 @@ parse_nyfed_rates = function(json, rate = NULL) {
   if (length(json$refRates) == 0L) {
     return(empty)
   }
-  date = NULL
   dt = json$refRates |>
     rbindlist(fill = TRUE) |>
     setnames(nyfed_names) |>

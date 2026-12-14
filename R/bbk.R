@@ -181,8 +181,7 @@ parse_bbk_series = function(body, key) {
   writeBin(body, tf)
   utils::unzip(tf, exdir = td)
 
-  files = list.files(td, full.names = TRUE)
-  path = grepv("\\.csv$", files)[[1L]]
+  path = list.files(td, pattern = "\\.csv$", full.names = TRUE)[[1L]]
 
   lines = readLines(path, encoding = "UTF-8")
   data_start = grep("^\"?\\d{4}[-,]", lines)[1L]
@@ -198,8 +197,7 @@ parse_bbk_series = function(body, key) {
   dt = na.omit(dt)
 
   metadata = lines[seq_len(data_start - 1L)]
-  title = sub("^[\",]+", "", metadata[[2L]])
-  title = sub("[\",]+$", "", title)
+  title = gsub("^[\",]+|[\",]+$", "", metadata[[2L]])
   freq = extract_metadata(metadata, "^Time format code")
   unit = extract_metadata(metadata, "^Unit \\(in english\\),")
   if (is.na(unit)) {

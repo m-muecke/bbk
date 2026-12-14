@@ -128,7 +128,7 @@ parse_boi_data = function(xml) {
       freq = if ("freq" %in% names(dims)) sdmx_freq(dims[["freq"]]) else NA_character_
       obs = sdmx_obs(x, freq, ns)
 
-      extra = dims[names(dims) %nin% "freq"]
+      extra = dims[names(dims) != "freq"]
       data = c(list(date = obs$date, key = key, value = obs$value, freq = freq), extra)
       as.data.table(data)
     },

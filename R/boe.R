@@ -87,7 +87,7 @@ boe = function(...) {
     req_url_query(..., xml.x = "yes", .multi = "comma") |>
     req_error(
       is_error = function(resp) {
-        resp_status(resp) >= 400L || grepl("errorpage", resp_url(resp), ignore.case = TRUE)
+        resp_is_error(resp) || grepl("errorpage", resp_url(resp), ignore.case = TRUE)
       },
       body = boe_error_body
     ) |>

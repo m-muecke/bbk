@@ -408,8 +408,10 @@ srb_query = function(url, path, ...) {
 }
 
 srb_is_error = function(resp) {
-  status = resp_status(resp)
-  status >= 400L && !(status == 404L && !resp_has_body(resp))
+  if (resp_status(resp) == 404L && !resp_has_body(resp)) {
+    return(FALSE)
+  }
+  resp_is_error(resp)
 }
 
 srb = function(...) {

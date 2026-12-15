@@ -265,11 +265,7 @@ onb = function(resource, ..., lang = "en") {
     req_url_query(..., lang = toupper(lang), .multi = "explode") |>
     req_error(
       is_error = function(resp) {
-        if (resp_status(resp) >= 400L) {
-          return(TRUE)
-        }
-        x = resp |> resp_body_xml() |> xml2::xml_find_first("errors")
-        !is.na(x)
+        resp_is_error(resp) || !is.na(xml2::xml_find_first(resp_body_xml(resp), "errors"))
       },
       body = onb_error_body
     ) |>

@@ -116,6 +116,7 @@ importFrom(httr2,
   resp_body_xml,
   resp_content_type,
   resp_has_body,
+  resp_is_error,
   resp_status,
   resp_url,
   resps_data

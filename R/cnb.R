@@ -382,7 +382,6 @@ parse_cnb_czeonia = function(json) {
     return(data.table(date = as.Date(character()), czeonia = numeric(), volume = integer()))
   }
 
-  date = NULL
   dt = recs |>
     map_dtr(\(x) x[lengths(x) == 1L], .fill = TRUE) |>
     setnames(

@@ -384,7 +384,7 @@ parse_srb_forecasts = function(json) {
       unit = character()
     )))
   }
-  date = cutoff_date = NULL
+  cutoff_date = NULL
   dt[, let(forecast = date > cutoff_date)]
   setcolorder(dt, "forecast", after = "cutoff_date")
   setorderv(dt, c("policy_round_date", "date"))

@@ -230,18 +230,18 @@ bcb_top5 = function(type = "annual", indicator = NULL, start_date = NULL, end_da
 }
 
 parse_bcb_top5 = function(json) {
-  value = json$value
   # the Selic Top-5 resource uses lower-case field names and `reuniao` for the reference
+  value = map(json$value, \(x) setNames(x, tolower(names(x))))
   data.table(
-    date = as.Date(map_chr(value, "Data")),
-    indicator = map_chr(value, \(x) x$Indicador %||% x$indicador),
-    type_calc = pluck_chr(value, "tipoCalculo"),
-    reference = map_chr(value, \(x) x$DataReferencia %||% x$reuniao %||% NA_character_),
-    mean = map_dbl(value, \(x) x$Media %||% x$media %||% NA_real_),
-    median = map_dbl(value, \(x) x$Mediana %||% x$mediana %||% NA_real_),
-    sd = map_dbl(value, \(x) x$DesvioPadrao %||% x$desvioPadrao %||% NA_real_),
-    min = map_dbl(value, \(x) x$Minimo %||% x$minimo %||% NA_real_),
-    max = map_dbl(value, \(x) x$Maximo %||% x$maximo %||% NA_real_)
+    date = as.Date(map_chr(value, "data")),
+    indicator = map_chr(value, "indicador"),
+    type_calc = pluck_chr(value, "tipocalculo"),
+    reference = map_chr(value, \(x) x$datareferencia %||% x$reuniao %||% NA_character_),
+    mean = pluck_dbl(value, "media"),
+    median = pluck_dbl(value, "mediana"),
+    sd = pluck_dbl(value, "desviopadrao"),
+    min = pluck_dbl(value, "minimo"),
+    max = pluck_dbl(value, "maximo")
   )
 }
 

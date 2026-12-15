@@ -64,7 +64,7 @@ onb_data = function(
     starttime = start_period,
     endtime = end_period,
     freq = freq,
-    lang = toupper(lang),
+    lang = lang,
     ...
   )
   parse_onb_data(xml)
@@ -118,7 +118,7 @@ onb_metadata = function(hier_id, key, ..., lang = "en") {
   assert_string(key, min.chars = 1L)
   assert_string(lang, n.chars = 2L)
 
-  xml = onb(resource = "meta", hierid = hier_id, pos = key, lang = toupper(lang), ...)
+  xml = onb(resource = "meta", hierid = hier_id, pos = key, lang = lang, ...)
   parse_onb_metadata(xml)
 }
 
@@ -150,7 +150,7 @@ onb_frequency = function(hier_id, key, ..., lang = "en") {
   assert_string(key, min.chars = 1L)
   assert_string(lang, n.chars = 2L)
 
-  xml = onb(resource = "datafrequency", hierid = hier_id, pos = key, lang = toupper(lang), ...)
+  xml = onb(resource = "datafrequency", hierid = hier_id, pos = key, lang = lang, ...)
   parse_onb_frequency(xml)
 }
 
@@ -184,7 +184,7 @@ parse_onb_frequency = function(xml) {
 #' }
 onb_toc = function(lang = "en") {
   assert_string(lang, n.chars = 2L)
-  xml = onb(resource = "content", lang = toupper(lang))
+  xml = onb(resource = "content", lang = lang)
   parse_onb_toc(xml)
 }
 
@@ -201,7 +201,7 @@ onb_toc = function(lang = "en") {
 onb_hierarchy = function(hier_id, lang = "en") {
   hier_id = assert_count(hier_id, positive = TRUE, coerce = TRUE)
   assert_string(lang, n.chars = 2L)
-  xml = onb(resource = "content", hierid = hier_id, lang = toupper(lang))
+  xml = onb(resource = "content", hierid = hier_id, lang = lang)
   parse_onb_hierarchy(xml)
 }
 
@@ -220,7 +220,7 @@ onb_dimension = function(hier_id, key, lang = "en") {
   assert_string(key, min.chars = 1L)
   assert_string(lang, n.chars = 2L)
 
-  xml = onb(resource = "content", hierid = hier_id, pos = key, lang = toupper(lang))
+  xml = onb(resource = "content", hierid = hier_id, pos = key, lang = lang)
   parse_onb_dimension(xml)
 }
 
@@ -259,10 +259,10 @@ parse_onb_dimension = function(xml) {
   dt[]
 }
 
-onb = function(resource, ...) {
+onb = function(resource, ..., lang = "en") {
   base_request("https://www.oenb.at/isadataservice") |>
     req_url_path_append(resource) |>
-    req_url_query(..., .multi = "explode") |>
+    req_url_query(..., lang = toupper(lang), .multi = "explode") |>
     req_error(
       is_error = function(resp) {
         if (resp_status(resp) >= 400L) {

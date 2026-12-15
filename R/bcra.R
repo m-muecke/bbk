@@ -148,8 +148,9 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
 }
 
 parse_bcra_fx_rates = function(json) {
-  n = lengths(map(json, "detalle"))
-  rates = unlist(map(json, "detalle"), recursive = FALSE)
+  rates = map(json, "detalle")
+  n = lengths(rates)
+  rates = unlist(rates, recursive = FALSE)
   dt = data.table(
     date = as.Date(rep(pluck_chr(json, "fecha"), n), "%Y-%m-%d"),
     currency = map_chr(rates, "codigoMoneda"),

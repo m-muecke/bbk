@@ -357,8 +357,9 @@ parse_srb_forecasts = function(json) {
   dt = map_dtr(json$data, function(x) {
     # a single policy round is returned as one vintage rather than a list of them
     vintages = if (is.null(x$vintages$metadata)) x$vintages else list(x$vintages)
-    n = lengths(map(vintages, "observations"))
-    obs = unlist(map(vintages, "observations"), recursive = FALSE)
+    obs = map(vintages, "observations")
+    n = lengths(obs)
+    obs = unlist(obs, recursive = FALSE)
     field = \(name) rep(map_chr(vintages, \(v) v$metadata[[name]] %||% NA_character_), n)
     as.data.table(list(
       date = as.Date(map_chr(obs, "dt")),

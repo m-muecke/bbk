@@ -70,8 +70,7 @@ parse_bde_data = function(json) {
         dt = as.data.table(x[names(x) != "informacion"])
         meta = setnames(rbindlist(x$informacion), c("name", "value"))
         name = NULL
-        meta[, let(name = chartr(" ", "_", tolower(name)))]
-        meta[, let(name = gsub("[()]", "", name))]
+        meta[, let(name = gsub("[()]", "", chartr(" ", "_", tolower(name))))]
         meta[name %chin% names(bde_translations), let(name = bde_translations[name])]
         exclude = c(
           "name",

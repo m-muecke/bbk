@@ -34,10 +34,10 @@ boc_data = function(group_name = NULL, series_name = NULL, start_date = NULL, en
   assert_one_of(group_name, series_name)
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
-  if (!is.null(group_name)) {
-    boc_group_obs(group_name, start_date, end_date)
-  } else {
+  if (is.null(group_name)) {
     boc_series_obs(series_name, start_date, end_date)
+  } else {
+    boc_group_obs(group_name, start_date, end_date)
   }
 }
 
@@ -58,7 +58,7 @@ boc_metadata = function(group_name = NULL, series_name = NULL) {
   assert_string(group_name, min.chars = 1L, null.ok = TRUE)
   assert_string(series_name, min.chars = 1L, null.ok = TRUE)
   assert_one_of(group_name, series_name)
-  if (!is.null(group_name)) boc_details_group(group_name) else boc_details_series(series_name)
+  if (is.null(group_name)) boc_details_series(series_name) else boc_details_group(group_name)
 }
 
 #' Fetch Bank of Canada (BoC) available series or group

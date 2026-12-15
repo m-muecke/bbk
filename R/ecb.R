@@ -132,8 +132,8 @@ fetch_ecb_metadata = function(resource, xpath, agency = NULL, id = NULL) {
   assert_string(agency, min.chars = 1L, null.ok = TRUE)
   assert_string(id, min.chars = 1L, null.ok = TRUE)
 
-  agency = if (!is.null(agency)) toupper(agency) else "all"
-  id = if (!is.null(id)) toupper(id) else "all"
+  agency = if (is.null(agency)) "all" else toupper(agency)
+  id = if (is.null(id)) "all" else toupper(id)
   resource = paste(resource, agency, id, sep = "/")
   xml = ecb(resource)
   entries = xml2::xml_find_all(xml, xpath)

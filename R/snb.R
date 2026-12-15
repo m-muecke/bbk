@@ -224,7 +224,7 @@ snb_json = function(path, ...) {
 }
 
 snb = function(id, ..., resource = "data/json", lang = "en") {
-  snb_json(sprintf("/api/cube/%s/%s/%s", id, resource, lang), ...)
+  snb_json(c("api/cube", id, resource, lang), ...)
 }
 
 snb_page_view_time = function() {

@@ -10,6 +10,11 @@
 #' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End date of the data, in the same format as start_date. If `NULL`, data up to the latest
 #'   available date is returned. Default `NULL`.
+#' @param api_key (`character(1)` | `NULL`)\cr
+#'   An optional key for the Riksbank API portal. Without a key, the SWEA and SWESTR APIs allow 5
+#'   calls per minute and 1,000 per day per IP address, and a free key from
+#'   <https://developer.api.riksbank.se/> raises this to 200 calls per minute and 30,000 per week.
+#'   Defaults to the `RIKSBANK_KEY` environment variable, or `NULL` if it isn't set.
 #' @returns A [data.table::data.table()] with the requested data.
 #' @source <https://developer.api.riksbank.se/>
 #' @family data
@@ -22,17 +27,18 @@
 #' # fetch EUR/SEK exchange rate
 #' srb_data("SEKEURPMI", start_date = "2024-01-01")
 #' }
-srb_data = function(series, start_date = NULL, end_date = NULL) {
+srb_data = function(series, start_date = NULL, end_date = NULL, api_key = srb_key()) {
   assert_string(series, min.chars = 1L)
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
+  assert_string(api_key, min.chars = 1L, null.ok = TRUE)
 
   start_date = start_date %||% as.Date("1900-01-01")
   if (is.null(end_date)) {
-    end_date = as.Date(srb("Observations/Latest", series)$date)
+    end_date = as.Date(srb("Observations/Latest", series, api_key = api_key)$date)
   }
 
-  json = srb("Observations", series, format(start_date), format(end_date))
+  json = srb("Observations", series, format(start_date), format(end_date), api_key = api_key)
   parse_srb_data(json, series)
 }
 
@@ -45,6 +51,9 @@ srb_data = function(series, start_date = NULL, end_date = NULL) {
 #'   The type of metadata to query. One of `"series"` or `"groups"` for the SWEA series that
 #'   [srb_data()] accepts and their groups, or `"forecasts"` for the series that [srb_forecasts()]
 #'   accepts. Default `"series"`.
+#' @param api_key (`character(1)` | `NULL`)\cr
+#'   An optional key for the Riksbank API portal, used for `"series"` and `"groups"`. See
+#'   [srb_data()]. Defaults to the `RIKSBANK_KEY` environment variable, or `NULL` if it isn't set.
 #' @returns A [data.table::data.table()] with the requested metadata.
 #' @source <https://developer.api.riksbank.se/>
 #' @family metadata
@@ -56,12 +65,13 @@ srb_data = function(series, start_date = NULL, end_date = NULL) {
 #' # series with forecasts
 #' srb_series("forecasts")
 #' }
-srb_series = function(type = "series") {
+srb_series = function(type = "series", api_key = srb_key()) {
   assert_choice(type, c("series", "groups", "forecasts"))
+  assert_string(api_key, min.chars = 1L, null.ok = TRUE)
   switch(
     type,
-    series = parse_srb_series(srb("Series")),
-    groups = parse_srb_groups(srb("Groups")),
+    series = parse_srb_series(srb("Series", api_key = api_key)),
+    groups = parse_srb_groups(srb("Groups", api_key = api_key)),
     forecasts = parse_srb_forecast_series(srb_query(srb_policy_url, "forecasts/series_ids"))
   )
 }
@@ -152,13 +162,21 @@ parse_srb_groups = function(json) {
 #' # USD/EUR cross rate
 #' srb_cross_rates("SEKUSDPMI", "SEKEURPMI", start_date = "2024-01-01", end_date = "2024-01-31")
 #' }
-srb_cross_rates = function(series1, series2, start_date, end_date = NULL) {
+srb_cross_rates = function(series1, series2, start_date, end_date = NULL, api_key = srb_key()) {
   assert_string(series1, min.chars = 1L)
   assert_string(series2, min.chars = 1L)
   start_date = assert_dateish(start_date)
   end_date = assert_dateish(end_date, null.ok = TRUE)
+  assert_string(api_key, min.chars = 1L, null.ok = TRUE)
 
-  json = srb("CrossRates", series1, series2, format(start_date), end_date %&&% format(end_date))
+  json = srb(
+    "CrossRates",
+    series1,
+    series2,
+    format(start_date),
+    end_date %&&% format(end_date),
+    api_key = api_key
+  )
   series = paste(series1, series2, sep = "/")
   parse_srb_data(json, series)
 }
@@ -172,6 +190,7 @@ srb_cross_rates = function(series1, series2, start_date, end_date = NULL) {
 #' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   End date of the range. If `NULL`, data up to the latest available date is returned.
 #'   Default `NULL`.
+#' @inheritParams srb_data
 #' @returns A [data.table::data.table()] with the calendar day information.
 #' @source <https://developer.api.riksbank.se/>
 #' @family metadata
@@ -180,11 +199,12 @@ srb_cross_rates = function(series1, series2, start_date, end_date = NULL) {
 #' \donttest{
 #' srb_calendar("2024-01-01", "2024-01-31")
 #' }
-srb_calendar = function(start_date, end_date = NULL) {
+srb_calendar = function(start_date, end_date = NULL, api_key = srb_key()) {
   start_date = assert_dateish(start_date)
   end_date = assert_dateish(end_date, null.ok = TRUE)
+  assert_string(api_key, min.chars = 1L, null.ok = TRUE)
 
-  json = srb("CalendarDays", format(start_date), end_date %&&% format(end_date))
+  json = srb("CalendarDays", format(start_date), end_date %&&% format(end_date), api_key = api_key)
   parse_srb_calendar(json)
 }
 
@@ -235,10 +255,11 @@ parse_srb_calendar = function(json) {
 #' # fetch the index
 #' srb_swestr("SWESTRINDEX", start_date = "2024-01-01", end_date = "2024-01-31")
 #' }
-srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL) {
+srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL, api_key = srb_key()) {
   assert_choice(series, srb_swestr_series)
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
+  assert_string(api_key, min.chars = 1L, null.ok = TRUE)
 
   start_date = start_date %||% as.Date("1900-01-01")
   path = switch(
@@ -251,7 +272,8 @@ srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL) {
     "https://api.riksbank.se/swestr/v1",
     path,
     fromDate = format(start_date),
-    toDate = end_date %&&% format(end_date)
+    toDate = end_date %&&% format(end_date),
+    api_key = api_key
   )
   parse_srb_swestr(json, series)
 }
@@ -396,10 +418,11 @@ srb_policy_url = "https://api.riksbank.se/monetary_policy_data/v1"
 
 # the SWESTR and monetary policy data APIs answer 404 without a body when nothing matches, and the
 # latter sends its JSON without a content type
-srb_query = function(url, path, ...) {
+srb_query = function(url, path, ..., api_key = NULL) {
   resp = base_request(url) |>
     req_url_path_append(path) |>
     req_url_query(...) |>
+    req_headers_redacted(`Ocp-Apim-Subscription-Key` = api_key) |>
     req_error(is_error = srb_is_error, body = srb_error_body) |>
     req_perform()
   if (!resp_has_body(resp)) {
@@ -415,15 +438,21 @@ srb_is_error = function(resp) {
   resp_is_error(resp)
 }
 
-srb = function(...) {
+srb = function(..., api_key = NULL) {
   resp = base_request("https://api.riksbank.se/swea/v1") |>
     req_url_path_append(...) |>
+    req_headers_redacted(`Ocp-Apim-Subscription-Key` = api_key) |>
     req_error(body = srb_error_body) |>
     req_perform()
   if (!resp_has_body(resp)) {
     return(list())
   }
   resp_body_json(resp)
+}
+
+srb_key = function() {
+  key = Sys.getenv("RIKSBANK_KEY")
+  if (nzchar(key)) key else NULL
 }
 
 srb_error_body = function(resp) {

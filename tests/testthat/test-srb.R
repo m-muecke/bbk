@@ -10,6 +10,30 @@ test_that("srb_data input validation works", {
   # end_date
   expect_error(srb_data("SEKUSDPMI", end_date = TRUE))
   expect_error(srb_data("SEKUSDPMI", end_date = c("a", "b")))
+  # api_key
+  expect_error(srb_data("SEKUSDPMI", api_key = ""))
+  expect_error(srb_data("SEKUSDPMI", api_key = 1L))
+})
+
+test_that("srb_key reads RIKSBANK_KEY and is NULL when it isn't set", {
+  withr::local_envvar(RIKSBANK_KEY = "abc")
+  expect_identical(srb_key(), "abc")
+  withr::local_envvar(RIKSBANK_KEY = "")
+  expect_null(srb_key())
+})
+
+test_that("srb_data and srb_swestr send the API key header only when a key is supplied", {
+  keys = character()
+  httr2::local_mocked_responses(function(req) {
+    key = httr2::req_get_headers(req, "reveal")[["Ocp-Apim-Subscription-Key"]]
+    keys <<- c(keys, key %||% NA_character_)
+    httr2::response(204L)
+  })
+  srb_data("SEKEURPMI", "2024-01-01", "2024-01-31", api_key = "abc")
+  srb_swestr(api_key = "abc")
+  srb_data("SEKEURPMI", "2024-01-01", "2024-01-31", api_key = NULL)
+  srb_swestr(api_key = NULL)
+  expect_identical(keys, c("abc", "abc", NA, NA))
 })
 
 test_that("parse_srb_data works", {

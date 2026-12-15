@@ -7,7 +7,13 @@
 \url{https://developer.api.riksbank.se/}
 }
 \usage{
-srb_cross_rates(series1, series2, start_date, end_date = NULL)
+srb_cross_rates(
+  series1,
+  series2,
+  start_date,
+  end_date = NULL,
+  api_key = srb_key()
+)
 }
 \arguments{
 \item{series1}{(\code{character(1)})\cr
@@ -23,6 +29,12 @@ Default \code{NULL}.}
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
 End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest
 available date is returned. Default \code{NULL}.}
+
+\item{api_key}{(\code{character(1)} | \code{NULL})\cr
+An optional key for the Riksbank API portal. Without a key, the SWEA and SWESTR APIs allow 5
+calls per minute and 1,000 per day per IP address, and a free key from
+\url{https://developer.api.riksbank.se/} raises this to 200 calls per minute and 30,000 per week.
+Defaults to the \code{RIKSBANK_KEY} environment variable, or \code{NULL} if it isn't set.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the cross rate data.

@@ -13,15 +13,14 @@ sdmx_request = function(base_url, resource, ..., accept = NULL, error_body = sdm
 sdmx_error_body = function(resp) {
   tryCatch(
     {
-      type = resp_content_type(resp)
       if (resp_is_xml(resp)) {
         xml = resp_body_xml(resp, check_type = FALSE)
         trimws(xml2::xml_text(xml2::xml_find_all(xml, "//*[local-name() = 'Text']")))
-      } else if (grepl("[+/]json$", type)) {
+      } else if (resp_is_json(resp)) {
         json = resp_body_json(resp, check_type = FALSE)
         msg = json$detail %||% json$title %||% json$message
         trimws(sub("[[:space:]:]*<\\?xml.*$", "", msg))
-      } else if (identical(type, "text/plain")) {
+      } else if (identical(resp_content_type(resp), "text/plain")) {
         resp_body_string(resp, "UTF-8")
       }
     },

@@ -11,7 +11,7 @@ req_bbk_retry = function(req) {
 }
 
 resp_is_json = function(resp) {
-  identical(resp_content_type(resp), "application/json")
+  grepl("[+/]json$", resp_content_type(resp))
 }
 
 resp_is_xml = function(resp) {

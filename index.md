@@ -89,6 +89,8 @@ yield_curve = bbk_data(
 
 ## Related work
 
+- [BacenAPI](https://cran.r-project.org/package=BacenAPI): R package for
+  downloading data from the Banco Central do Brasil (BCB).
 - [BIS](https://github.com/stefanangrick/BIS): R package for downloading
   data from the Bank for International Settlements (BIS).
 - [BISdata](https://github.com/enricoschumann/BISdata): R package for
@@ -105,6 +107,10 @@ yield_curve = bbk_data(
   Czech National Bank (CNB) foreign exchange and interest rates.
 - [ecb](https://github.com/expersso/ecb): R interface to the European
   Central Bank’s Statistical Data Warehouse (SDW) API.
+- [fredr](https://github.com/sboysel/fredr): R client for the Federal
+  Reserve Bank of St. Louis’ FRED API.
+- [GetBCBData](https://github.com/msperlin/GetBCBData): R package for
+  downloading data from the Banco Central do Brasil (BCB).
 - [oenb](https://github.com/franzmohr/oenb): R package for accessing the
   OeNB’s API.
 - [pdfetch](https://github.com/abielr/pdfetch): R package for
@@ -117,8 +123,9 @@ yield_curve = bbk_data(
   reading SDMX data and metadata.
 - [rsdmx](https://github.com/eblondel/rsdmx): R package for reading SDMX
   data and metadata.
-- [rwebstat](https://github.com/cran/rwebstat): R package for accessing
-  the Banque de France’s Webstat API.
+- [samadb](https://cran.r-project.org/package=samadb): R package for the
+  South Africa Macroeconomic Database, which includes South African
+  Reserve Bank (SARB) data.
 - [siebanxicor](https://github.com/cran/siebanxicor): R package for
   querying data series from the Banco de México (Banxico) SIE API.
 - [tidyBdE](https://github.com/rOpenSpain/tidyBdE): R package for

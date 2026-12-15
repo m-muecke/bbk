@@ -2,6 +2,9 @@
 
 ## bbk (development version)
 
+- bbk now requires xml2 1.2.0 or later. Earlier versions fail on the
+  node sets that the OeNB and SDMX parsers pass to `xml_length()` and
+  `xml_find_first()`.
 - [`banxico_data()`](https://m-muecke.github.io/bbk/reference/banxico_data.md),
   [`banxico_metadata()`](https://m-muecke.github.io/bbk/reference/banxico_metadata.md),
   [`bdf_data()`](https://m-muecke.github.io/bbk/reference/bdf_data.md),

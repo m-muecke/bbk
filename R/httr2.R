@@ -14,6 +14,10 @@ resp_is_json = function(resp) {
   identical(resp_content_type(resp), "application/json")
 }
 
+resp_is_xml = function(resp) {
+  grepl("[+/]xml$", resp_content_type(resp))
+}
+
 base_request = function(url) {
   request(url) |>
     req_user_agent(bbk_user_agent()) |>

@@ -274,8 +274,7 @@ onb = function(resource, ..., lang = "en") {
 }
 
 onb_error_body = function(resp) {
-  content_type = resp_content_type(resp)
-  if (grepl("[+/]xml$", content_type)) {
+  if (resp_is_xml(resp)) {
     trimws(xml2::xml_text(resp_body_xml(resp)))
   }
 }

@@ -14,7 +14,7 @@ sdmx_error_body = function(resp) {
   tryCatch(
     {
       type = resp_content_type(resp)
-      if (grepl("[+/]xml$", type)) {
+      if (resp_is_xml(resp)) {
         xml = resp_body_xml(resp, check_type = FALSE)
         trimws(xml2::xml_text(xml2::xml_find_all(xml, "//*[local-name() = 'Text']")))
       } else if (grepl("[+/]json$", type)) {

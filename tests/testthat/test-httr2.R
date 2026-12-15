@@ -13,3 +13,9 @@ test_that("resp_is_json detects JSON responses", {
   expect_identical(resp_is_json(html), FALSE)
   expect_identical(resp_is_json(httr2::response(500L)), FALSE)
 })
+
+test_that("resp_is_xml detects XML responses", {
+  xml = httr2::response(400L, headers = list("content-type" = "application/vnd.sdmx+xml"))
+  expect_identical(resp_is_xml(xml), TRUE)
+  expect_identical(resp_is_xml(httr2::response_json(400L)), FALSE)
+})

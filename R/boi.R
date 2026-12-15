@@ -125,7 +125,7 @@ parse_boi_data = function(xml) {
     function(x) {
       dims = sdmx_values(x, "SeriesKey", ns)
       key = paste(dims, collapse = ".")
-      freq = if ("freq" %in% names(dims)) sdmx_freq(dims[["freq"]]) else NA_character_
+      freq = sdmx_freq(dims[["freq"]])
       obs = sdmx_obs(x, freq, ns)
 
       extra = dims[names(dims) != "freq"]

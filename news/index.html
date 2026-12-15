@@ -72,6 +72,8 @@
 <li>
 <code><a href="../reference/sarb_releases.html">sarb_releases()</a></code> and <code><a href="../reference/sarb_release_data.html">sarb_release_data()</a></code> return the data sets of the SARB monthly release of selected data and their latest values.</li>
 <li>
+<code><a href="../reference/srb_data.html">srb_data()</a></code>, <code><a href="../reference/srb_calendar.html">srb_calendar()</a></code>, <code><a href="../reference/srb_cross_rates.html">srb_cross_rates()</a></code>, <code><a href="../reference/srb_series.html">srb_series()</a></code>, and <code><a href="../reference/srb_swestr.html">srb_swestr()</a></code> gain an <code>api_key</code> argument, which defaults to the <code>RIKSBANK_KEY</code> environment variable. A free key from the Riksbank API portal raises the rate limit of the SWEA and SWESTR APIs from 5 to 200 calls per minute. Without a key, the functions work as before.</li>
+<li>
 <code><a href="../reference/srb_forecasts.html">srb_forecasts()</a></code> returns the forecasts and outcomes of each Riksbank policy round from the Sveriges Riksbank monetary policy data API, and <code><a href="../reference/srb_series.html">srb_series()</a></code> gains <code>type = "forecasts"</code> to list their series.</li>
 <li>
 <code><a href="../reference/srb_swestr.html">srb_swestr()</a></code> returns the Swedish krona Short Term Rate (SWESTR), its compounded averages, and its index from the Sveriges Riksbank SWESTR API.</li>

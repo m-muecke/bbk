@@ -6,7 +6,7 @@ SWEA API.
 ## Usage
 
 ``` r
-srb_calendar(start_date, end_date = NULL)
+srb_calendar(start_date, end_date = NULL, api_key = srb_key())
 ```
 
 ## Source
@@ -25,6 +25,15 @@ srb_calendar(start_date, end_date = NULL)
   (`Date(1)` \| `character(1)` \| `NULL`)  
   End date of the range. If `NULL`, data up to the latest available date
   is returned. Default `NULL`.
+
+- api_key:
+
+  (`character(1)` \| `NULL`)  
+  An optional key for the Riksbank API portal. Without a key, the SWEA
+  and SWESTR APIs allow 5 calls per minute and 1,000 per day per IP
+  address, and a free key from <https://developer.api.riksbank.se/>
+  raises this to 200 calls per minute and 30,000 per week. Defaults to
+  the `RIKSBANK_KEY` environment variable, or `NULL` if it isn't set.
 
 ## Value
 

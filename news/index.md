@@ -79,6 +79,16 @@
   [`sarb_release_data()`](https://m-muecke.github.io/bbk/reference/sarb_release_data.md)
   return the data sets of the SARB monthly release of selected data and
   their latest values.
+- [`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md),
+  [`srb_calendar()`](https://m-muecke.github.io/bbk/reference/srb_calendar.md),
+  [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md),
+  [`srb_series()`](https://m-muecke.github.io/bbk/reference/srb_series.md),
+  and
+  [`srb_swestr()`](https://m-muecke.github.io/bbk/reference/srb_swestr.md)
+  gain an `api_key` argument, which defaults to the `RIKSBANK_KEY`
+  environment variable. A free key from the Riksbank API portal raises
+  the rate limit of the SWEA and SWESTR APIs from 5 to 200 calls per
+  minute. Without a key, the functions work as before.
 - [`srb_forecasts()`](https://m-muecke.github.io/bbk/reference/srb_forecasts.md)
   returns the forecasts and outcomes of each Riksbank policy round from
   the Sveriges Riksbank monetary policy data API, and

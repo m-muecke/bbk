@@ -6,7 +6,7 @@ SWEA API, or the series of the monetary policy data API.
 ## Usage
 
 ``` r
-srb_series(type = "series")
+srb_series(type = "series", api_key = srb_key())
 ```
 
 ## Source
@@ -24,6 +24,15 @@ srb_series(type = "series")
   accepts and their groups, or `"forecasts"` for the series that
   [`srb_forecasts()`](https://m-muecke.github.io/bbk/reference/srb_forecasts.md)
   accepts. Default `"series"`.
+
+- api_key:
+
+  (`character(1)` \| `NULL`)  
+  An optional key for the Riksbank API portal, used for `"series"` and
+  `"groups"`. See
+  [`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md).
+  Defaults to the `RIKSBANK_KEY` environment variable, or `NULL` if it
+  isn't set.
 
 ## Value
 

@@ -295,11 +295,5 @@ bbk_build_request = function(resource, accept = NULL) {
 }
 
 bbk_make_request = function(resource, ..., accept = NULL) {
-  sdmx_request(
-    bbk_base_url,
-    resource,
-    bbk_error_body,
-    ...,
-    accept = accept
-  )
+  sdmx_request(bbk_base_url, resource, ..., accept = accept, error_body = bbk_error_body)
 }

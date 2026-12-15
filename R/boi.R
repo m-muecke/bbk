@@ -142,7 +142,6 @@ boi = function(resource, ..., accept = NULL) {
   sdmx_request(
     "https://edge.boi.gov.il/FusionEdgeServer/ws/public/sdmxapi/rest",
     resource,
-    \(resp) sdmx_error_body(resp),
     ...,
     accept = accept
   )

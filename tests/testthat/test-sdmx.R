@@ -268,10 +268,7 @@ test_that("sdmx_error_body extracts the detail from a JSON problem response", {
     headers = "Content-Type: application/problem+json",
     body = charToRaw(body)
   )
-  expect_identical(
-    sdmx_error_body(resp, docs = "See docs"),
-    c("No Series was returned for the query", "See docs")
-  )
+  expect_identical(sdmx_error_body(resp), "No Series was returned for the query")
 })
 
 test_that("sdmx_error_body suppresses html and empty bodies", {
@@ -281,7 +278,6 @@ test_that("sdmx_error_body suppresses html and empty bodies", {
     body = charToRaw("<!DOCTYPE html> <html>Connection timed out</html>")
   )
   expect_null(sdmx_error_body(html))
-  expect_identical(sdmx_error_body(html, docs = "See docs"), "See docs")
   expect_null(sdmx_error_body(httr2::response(500L)))
 })
 

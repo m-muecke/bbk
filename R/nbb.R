@@ -123,11 +123,5 @@ nbb_dimension = function(id) {
 }
 
 nbb = function(resource, ..., accept = NULL) {
-  sdmx_request(
-    "https://nsidisseminate-stat.nbb.be/rest",
-    resource,
-    \(resp) sdmx_error_body(resp),
-    ...,
-    accept = accept
-  )
+  sdmx_request("https://nsidisseminate-stat.nbb.be/rest", resource, ..., accept = accept)
 }

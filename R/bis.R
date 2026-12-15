@@ -153,11 +153,5 @@ parse_bis_data = function(xml) {
 }
 
 bis = function(resource, ..., accept = NULL) {
-  sdmx_request(
-    "https://stats.bis.org/api/v1",
-    resource,
-    \(resp) sdmx_error_body(resp),
-    ...,
-    accept = accept
-  )
+  sdmx_request("https://stats.bis.org/api/v1", resource, ..., accept = accept)
 }

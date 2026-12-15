@@ -1,6 +1,6 @@
 sdmx_generic_data = "application/vnd.sdmx.genericdata+xml;version=2.1"
 
-sdmx_request = function(base_url, resource, error_body, ..., accept = NULL) {
+sdmx_request = function(base_url, resource, ..., accept = NULL, error_body = sdmx_error_body) {
   base_request(base_url) |>
     req_headers(accept = accept) |>
     req_url_path_append(resource) |>
@@ -10,11 +10,11 @@ sdmx_request = function(base_url, resource, error_body, ..., accept = NULL) {
     resp_body_xml()
 }
 
-sdmx_error_body = function(resp, docs = NULL) {
+sdmx_error_body = function(resp) {
   tryCatch(
     {
       type = resp_content_type(resp)
-      msg = if (grepl("[+/]xml$", type)) {
+      if (grepl("[+/]xml$", type)) {
         xml = resp_body_xml(resp, check_type = FALSE)
         trimws(xml2::xml_text(xml2::xml_find_all(xml, "//*[local-name() = 'Text']")))
       } else if (grepl("[+/]json$", type)) {
@@ -24,9 +24,8 @@ sdmx_error_body = function(resp, docs = NULL) {
       } else if (identical(type, "text/plain")) {
         resp_body_string(resp, "UTF-8")
       }
-      c(msg, docs)
     },
-    error = \(e) docs
+    error = \(e) NULL
   )
 }
 

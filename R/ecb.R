@@ -169,15 +169,15 @@ parse_ecb_metadata = function(entries) {
 }
 
 ecb_error_body = function(resp) {
-  sdmx_error_body(resp, docs = "See docs at <https://data.ecb.europa.eu/help/api/status-codes>")
+  c(sdmx_error_body(resp), "See docs at <https://data.ecb.europa.eu/help/api/status-codes>")
 }
 
 ecb = function(resource, ..., accept = NULL) {
   sdmx_request(
     "https://data-api.ecb.europa.eu/service/",
     resource,
-    ecb_error_body,
     ...,
-    accept = accept
+    accept = accept,
+    error_body = ecb_error_body
   )
 }

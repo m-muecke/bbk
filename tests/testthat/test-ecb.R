@@ -135,6 +135,12 @@ test_that("parse_ecb_data ignores observation level attributes", {
   expect_names(names(actual), disjunct.from = "obs_status")
 })
 
+test_that("ecb_error_body appends the docs link", {
+  html = httr2::response(522L, headers = "Content-Type: text/html", body = charToRaw("<html/>"))
+  docs = "See docs at <https://data.ecb.europa.eu/help/api/status-codes>"
+  expect_identical(ecb_error_body(html), docs)
+})
+
 test_that("ecb_dimension input validation works", {
   expect_error(ecb_dimension(1L))
   expect_error(ecb_dimension(TRUE))

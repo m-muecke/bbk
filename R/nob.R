@@ -125,11 +125,5 @@ nob_dimension = function(id) {
 }
 
 nob = function(resource, ..., accept = NULL) {
-  sdmx_request(
-    "https://data.norges-bank.no/api",
-    resource,
-    \(resp) sdmx_error_body(resp),
-    ...,
-    accept = accept
-  )
+  sdmx_request("https://data.norges-bank.no/api", resource, ..., accept = accept)
 }

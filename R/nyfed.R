@@ -308,7 +308,7 @@ nyfed_as_numeric = function(x) {
 }
 
 nyfed_names = function(x) {
-  sub("^percent_(?=.*(rate|percentile))", "", convert_camel_case(x), perl = TRUE)
+  sub("^percent_(?=.*(rate|percentile))", "", to_snake_case(x), perl = TRUE)
 }
 
 nyfed = function(path, ...) {

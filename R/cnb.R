@@ -329,7 +329,7 @@ parse_cnb_omo = function(json) {
   }
   dt = json$operations |>
     map_dtr(\(x) x[lengths(x) == 1L], .fill = TRUE) |>
-    setnames(\(x) sub("_in_(percent|cz_kbln)$", "", convert_camel_case(x))) |>
+    setnames(\(x) sub("_in_(percent|cz_kbln)$", "", to_snake_case(x))) |>
     setnames("trade_date", "date")
   dt[, names(.SD) := map(.SD, as.Date, "%Y-%m-%d"), .SDcols = patterns("date$")]
   fill_schema(dt, empty)
@@ -407,7 +407,7 @@ parse_cnb_fx_rates = function(json) {
 
   dt = json$rates |>
     rbindlist(fill = TRUE) |>
-    setnames(convert_camel_case) |>
+    setnames(to_snake_case) |>
     setnames("valid_for", "date")
   dt[, let(date = as.Date(date))]
   cols = c("date", "currency_code", "currency", "country", "amount", "rate")
@@ -421,7 +421,7 @@ parse_cnb_pribor = function(json) {
 
   dt = json$pribs |>
     map_dtr(\(x) x[lengths(x) == 1L], .fill = TRUE) |>
-    setnames(convert_camel_case) |>
+    setnames(to_snake_case) |>
     setnames("valid_for", "date")
   dt[, let(date = as.Date(date))]
   dt[, c("date", "period", "pribor")]

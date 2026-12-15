@@ -105,7 +105,7 @@ parse_srb_data = function(json, series) {
 parse_srb_series = function(json) {
   dt = json |>
     map_dtr(\(x) map(x, \(v) v %||% NA_character_)) |>
-    setnames(convert_camel_case)
+    setnames(to_snake_case)
   dt[]
 }
 
@@ -130,7 +130,7 @@ parse_srb_groups = function(json) {
   dt = json |>
     flatten_groups() |>
     rbindlist() |>
-    setnames(convert_camel_case)
+    setnames(to_snake_case)
   dt[]
 }
 
@@ -199,7 +199,7 @@ parse_srb_calendar = function(json) {
       ultimo = logical()
     ))
   }
-  dt = setnames(rbindlist(json), convert_camel_case)
+  dt = setnames(rbindlist(json), to_snake_case)
   calendar_date = NULL
   dt[, let(calendar_date = as.Date(calendar_date))]
   dt[]
@@ -273,7 +273,7 @@ parse_srb_swestr = function(json, series) {
   value = publication_time = alternative_calculation_reason = start_date = NULL
   dt = json |>
     map_dtr(\(x) map(x, \(v) v %||% NA)) |>
-    setnames(convert_camel_case) |>
+    setnames(to_snake_case) |>
     setnames("rate", "value", skip_absent = TRUE)
   dt[, let(
     date = as.Date(date),

@@ -97,7 +97,7 @@ parse_onb_data = function(xml) {
       },
       .fill = TRUE
     ) |>
-    setnames(convert_camel_case) |>
+    setnames(to_snake_case) |>
     setnames(c("pos", "pos_title"), c("key", "title")) |>
     setcolorder(col_order, skip_absent = TRUE)
   dt[]

@@ -44,14 +44,13 @@ parse_bcb_data = function(json, series) {
   if (length(json) == 0L) {
     return(as.data.table(list(date = as.Date(character()), key = character(), value = numeric())))
   }
-  data = valor = NULL
-  dt = rbindlist(json, fill = TRUE)
+  value = NULL
+  dt = setnames(rbindlist(json, fill = TRUE), c("data", "valor"), c("date", "value"))
   dt[, let(
-    date = as.Date(data, "%d/%m/%Y"),
+    date = as.Date(date, "%d/%m/%Y"),
     key = as.character(series),
-    value = as.numeric(valor)
+    value = as.numeric(value)
   )]
-  dt[, c("data", "valor") := NULL]
   setcolorder(dt, c("date", "key", "value"))
   dt[]
 }

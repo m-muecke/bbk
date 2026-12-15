@@ -83,9 +83,7 @@ parse_nbp_fx_rates = function(json, table, code) {
 }
 
 parse_nbp_tables = function(json) {
-  first = json[[1L]]
-  tables = if (is.null(first$table)) list(json) else json # nolint
-  map_dtr(tables, function(tbl) {
+  map_dtr(json, function(tbl) {
     dt = rbindlist(tbl$rates)
     dt[, let(date = as.Date(tbl$effectiveDate))]
   })

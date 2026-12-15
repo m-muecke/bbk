@@ -100,11 +100,11 @@ sarb_indicators()
 #>   4: 2026-09-30 NRI6632L 525469.3              Mining and quarrying
 #>   5: 2026-06-30 NRI6634L 926815.3                     Manufacturing
 #>  ---                                                               
-#> 122: 2026-09-30 CPI7001F      4.0                    One year ahead
-#> 123: 2026-06-30 CPI7002F      3.9                   Two years ahead
-#> 124: 2026-09-30 CPI7002F      3.8                   Two years ahead
-#> 125: 2026-06-30 CPI7003F      4.1                  Five years ahead
-#> 126: 2026-09-30 CPI7003F      4.0                  Five years ahead
+#> 122: 2026-12-31 CPI7001F      4.3                    One year ahead
+#> 123: 2026-09-30 CPI7002F      3.8                   Two years ahead
+#> 124: 2026-12-31 CPI7002F      3.8                   Two years ahead
+#> 125: 2026-09-30 CPI7003F      4.0                  Five years ahead
+#> 126: 2026-12-31 CPI7003F      4.0                  Five years ahead
 #>                                                                                 section
 #>                                                                                  <char>
 #>   1: GDP at current prices, by production approach (seasonally adjusted and annualised)
@@ -135,11 +135,11 @@ sarb_indicators()
 sarb_indicators("external")
 #>            date      key       value
 #>          <Date>   <char>       <num>
-#>   1: 2026-03-31 KBP5007K  -9837.5854
-#>   2: 2026-06-30 KBP5007K -18446.5865
-#>   3: 2026-03-31 KBP5000K 469968.5843
-#>   4: 2026-06-30 KBP5000K 512264.8077
-#>   5: 2026-03-31 KBP5003K 428953.2955
+#>   1: 2026-06-30 KBP5007K -21344.3939
+#>   2: 2026-09-30 KBP5007K -29346.4832
+#>   3: 2026-06-30 KBP5000K 511922.6230
+#>   4: 2026-09-30 KBP5000K 514997.0309
+#>   5: 2026-06-30 KBP5003K 521766.4246
 #>  ---                                
 #> 100: 2026-11-30 BOP5329M     16.9673
 #> 101: 2026-10-31 BOP5396M     99.8378

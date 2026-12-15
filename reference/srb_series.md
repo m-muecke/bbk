@@ -117,17 +117,17 @@ srb_series()
 #> 117:                                                                                                                                                                                                                                                                              SEK/USD Forward Premium Maturity 6-Months
 #>      group_id observation_max_date observation_min_date series_closed
 #>         <int>               <char>               <char>        <lgcl>
-#>   1:        2           2026-12-14           1994-06-01         FALSE
-#>   2:        2           2026-12-14           1994-06-01         FALSE
-#>   3:        2           2026-12-14           1994-06-01         FALSE
-#>   4:        2           2026-12-14           2022-06-08         FALSE
+#>   1:        2           2026-12-15           1994-06-01         FALSE
+#>   2:        2           2026-12-15           1994-06-01         FALSE
+#>   3:        2           2026-12-15           1994-06-01         FALSE
+#>   4:        2           2026-12-15           2022-06-08         FALSE
 #>   5:        2           1994-05-31           1987-01-30          TRUE
 #>  ---                                                                 
 #> 113:      130           2026-12-14           1994-03-01         FALSE
-#> 114:      138           2026-12-11           2011-06-27         FALSE
+#> 114:      138           2026-12-14           2011-06-27         FALSE
 #> 115:      151           2026-12-14           1992-11-18         FALSE
-#> 116:      155           2026-12-11           1980-01-02         FALSE
-#> 117:      155           2026-12-11           1980-01-02         FALSE
+#> 116:      155           2026-12-14           1980-01-02         FALSE
+#> 117:      155           2026-12-14           1980-01-02         FALSE
 
 # series with forecasts
 srb_series("forecasts")

@@ -114,6 +114,6 @@ Other data:
 nbp_fx_rates("a", "eur")
 #>          date   code currency    mid
 #>        <Date> <char>   <char>  <num>
-#> 1: 2026-12-14    EUR     euro 4.4621
+#> 1: 2026-12-15    EUR     euro 4.4595
 # }
 ```

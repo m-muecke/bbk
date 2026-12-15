@@ -93,36 +93,21 @@ Other data:
 # \donttest{
 # latest operations
 cnb_omo()
-#>          date     operation_type liquidity_impact settlement_date maturity_date
-#>        <Date>             <char>           <char>          <Date>        <Date>
-#> 1: 2026-12-14 Depozitní facilita          Stažení      2026-12-14    2026-12-15
-#> 2: 2026-12-14               Repo          Stažení      2026-12-14    2026-12-28
-#> 3: 2026-12-14               Repo          Stažení      2026-12-14    2026-12-28
-#> 4: 2026-12-14               Repo           Dodání      2026-12-16    2026-12-30
+#>          date operation_type liquidity_impact settlement_date maturity_date
+#>        <Date>         <char>           <char>          <Date>        <Date>
+#> 1: 2026-12-15           Repo           Dodání      2026-12-17    2026-12-31
 #>    marginal_rate total_bid_volume total_number_of_bids minimum_bid_rate
 #>            <num>            <num>                <int>            <num>
-#> 1:           3.0            2.165                    4             3.00
-#> 2:           4.0          370.400                   29             3.99
-#> 3:           4.0            0.000                    0             0.00
-#> 4:           4.1            0.000                    0             0.00
+#> 1:           4.2                0                    0                0
 #>    average_bid_rate maximum_bid_rate total_alloted_volume
 #>               <num>            <num>                <num>
-#> 1:                3                3                2.165
-#> 2:                4                4              370.400
-#> 3:                0                0                0.000
-#> 4:                0                0                0.000
+#> 1:                0                0                    0
 #>    total_number_of_alloted_bids minimum_alloted_rate average_alloted_rate
 #>                           <int>                <num>                <num>
-#> 1:                            4                 3.00                    3
-#> 2:                           29                 3.99                    4
-#> 3:                            0                 0.00                    0
-#> 4:                            0                 0.00                    0
+#> 1:                            0                    0                    0
 #>    maximum_alloted_rate allotment_percentage
 #>                   <num>                <num>
-#> 1:                    3                  100
-#> 2:                    4                  100
-#> 3:                    0                  100
-#> 4:                    0                  100
+#> 1:                    0                  100
 
 # all operations for a given year
 cnb_omo(year = 2024L)

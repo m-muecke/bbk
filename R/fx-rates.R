@@ -43,9 +43,9 @@ ecb_fx_rates = function(x = "latest") {
       id.vars = "Date",
       variable.name = "currency",
       value.name = "rate",
+      na.rm = TRUE,
       variable.factor = FALSE
     ) |>
-    na.omit() |>
     setnames(tolower)
   dt[]
 }

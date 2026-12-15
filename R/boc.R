@@ -97,10 +97,10 @@ boc_details_group = function(name) {
   json = boc("groups", name)
   grp = json$groupDetail
   meta = setDT(boc_scalars(grp))
-  setnames(meta, \(x) paste("group", x, sep = "_"))
+  setnames(meta, \(x) paste0("group_", x))
   series = rbindlist(grp$groupSeries)
   series[, let(name = names(grp$groupSeries))]
-  setnames(series, \(x) paste("series", x, sep = "_"))
+  setnames(series, \(x) paste0("series_", x))
   series[, names(meta) := meta]
   setcolorder(series, names(meta))
   series[]
@@ -148,10 +148,10 @@ boc_series_obs = function(name, start_date, end_date) {
 boc_group_obs = function(name = "FX_RATES_DAILY", start_date = NULL, end_date = NULL) {
   json = boc("observations/group", name, start_date = start_date, end_date = end_date)
   grp = setDT(boc_scalars(map(json$groupDetail, \(x) x %||% NA_character_)))
-  setnames(grp, \(x) paste("group", x, sep = "_"))
+  setnames(grp, \(x) paste0("group_", x))
   meta = map_dtr(json$seriesDetail, boc_scalars)
   meta[, let(name = names(json$seriesDetail))]
-  setnames(meta, \(x) paste("series", x, sep = "_"))
+  setnames(meta, \(x) paste0("series_", x))
 
   obs = boc_obs(json$observations)
   value = NULL

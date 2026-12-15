@@ -105,11 +105,11 @@ srb_data("SEKUSDPMI", start_date = "2024-01-01")
 #>   4: 2024-01-05 SEKUSDPMI 10.28752
 #>   5: 2024-01-08 SEKUSDPMI 10.24073
 #>  ---                              
-#> 737: 2026-12-08 SEKUSDPMI 10.35543
 #> 738: 2026-12-09 SEKUSDPMI 10.33364
 #> 739: 2026-12-10 SEKUSDPMI 10.38646
 #> 740: 2026-12-11 SEKUSDPMI 10.42375
 #> 741: 2026-12-14 SEKUSDPMI 10.49981
+#> 742: 2026-12-15 SEKUSDPMI 10.57160
 
 # fetch EUR/SEK exchange rate
 srb_data("SEKEURPMI", start_date = "2024-01-01")
@@ -121,7 +121,7 @@ srb_data("SEKEURPMI", start_date = "2024-01-01")
 #> Waiting 59s for retry backoff ■■■■■■■■                        
 #> Waiting 59s for retry backoff ■■■■■■■■■                       
 #> Waiting 59s for retry backoff ■■■■■■■■■■■                     
-#> Waiting 59s for retry backoff ■■■■■■■■■■■■■                   
+#> Waiting 59s for retry backoff ■■■■■■■■■■■■                    
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■                  
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■                
 #> Waiting 59s for retry backoff ■■■■■■■■■■■■■■■■■               
@@ -143,10 +143,10 @@ srb_data("SEKEURPMI", start_date = "2024-01-01")
 #>   4: 2024-01-05 SEKEURPMI 11.2350
 #>   5: 2024-01-08 SEKEURPMI 11.2095
 #>  ---                             
-#> 737: 2026-12-08 SEKEURPMI 11.2315
 #> 738: 2026-12-09 SEKEURPMI 11.2430
 #> 739: 2026-12-10 SEKEURPMI 11.2745
 #> 740: 2026-12-11 SEKEURPMI 11.2785
 #> 741: 2026-12-14 SEKEURPMI 11.2915
+#> 742: 2026-12-15 SEKEURPMI 11.3465
 # }
 ```

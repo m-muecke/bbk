@@ -22,6 +22,11 @@
   and
   [`onb_data()`](https://m-muecke.github.io/bbk/reference/onb_data.md)
   parse responses with many series about ten times faster.
+- [`bbk_data()`](https://m-muecke.github.io/bbk/reference/bbk_data.md),
+  [`bdp_data()`](https://m-muecke.github.io/bbk/reference/bdp_data.md),
+  and the other functions that show the message of a JSON error now also
+  find it when the API answers with a JSON media type such as
+  `application/problem+json`, instead of showing only the HTTP status.
 - [`bcb_data()`](https://m-muecke.github.io/bbk/reference/bcb_data.md)
   and the other BCB functions no longer include the HTML page that the
   BCB serves during outages in their error message, which now shows only

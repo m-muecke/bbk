@@ -66,7 +66,7 @@ Other metadata:
 ``` r
 # \donttest{
 bcra_series()
-#> iterating ■■■■■■■■■■■■■■■■                  50% | ETA:  1s
+#> iterating ■■■■■■■■■■■■■■■■                  50% | ETA:  2s
 #> iterating ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #>         key
 #>       <int>

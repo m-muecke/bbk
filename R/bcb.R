@@ -175,13 +175,13 @@ parse_bcb_expectations = function(json) {
     indicator = map_chr(value, "Indicador"),
     detail = pluck_chr(value, "IndicadorDetalhe"),
     reference = map_chr(value, "DataReferencia"),
-    mean = map_dbl(value, \(x) as.numeric(x$Media)),
-    median = map_dbl(value, \(x) as.numeric(x$Mediana)),
-    sd = map_dbl(value, \(x) as.numeric(x$DesvioPadrao %||% NA_real_)),
-    min = map_dbl(value, \(x) as.numeric(x$Minimo %||% NA_real_)),
-    max = map_dbl(value, \(x) as.numeric(x$Maximo %||% NA_real_)),
-    respondents = map_int(value, \(x) as.integer(x$numeroRespondentes %||% NA_integer_)),
-    base = map_int(value, \(x) as.integer(x$baseCalculo %||% NA_integer_))
+    mean = pluck_dbl(value, "Media"),
+    median = pluck_dbl(value, "Mediana"),
+    sd = pluck_dbl(value, "DesvioPadrao"),
+    min = pluck_dbl(value, "Minimo"),
+    max = pluck_dbl(value, "Maximo"),
+    respondents = pluck_int(value, "numeroRespondentes"),
+    base = pluck_int(value, "baseCalculo")
   )
 }
 
@@ -237,11 +237,11 @@ parse_bcb_top5 = function(json) {
     indicator = map_chr(value, \(x) x$Indicador %||% x$indicador),
     type_calc = pluck_chr(value, "tipoCalculo"),
     reference = map_chr(value, \(x) x$DataReferencia %||% x$reuniao %||% NA_character_),
-    mean = map_dbl(value, \(x) as.numeric(x$Media %||% x$media %||% NA_real_)),
-    median = map_dbl(value, \(x) as.numeric(x$Mediana %||% x$mediana %||% NA_real_)),
-    sd = map_dbl(value, \(x) as.numeric(x$DesvioPadrao %||% x$desvioPadrao %||% NA_real_)),
-    min = map_dbl(value, \(x) as.numeric(x$Minimo %||% x$minimo %||% NA_real_)),
-    max = map_dbl(value, \(x) as.numeric(x$Maximo %||% x$maximo %||% NA_real_))
+    mean = map_dbl(value, \(x) x$Media %||% x$media %||% NA_real_),
+    median = map_dbl(value, \(x) x$Mediana %||% x$mediana %||% NA_real_),
+    sd = map_dbl(value, \(x) x$DesvioPadrao %||% x$desvioPadrao %||% NA_real_),
+    min = map_dbl(value, \(x) x$Minimo %||% x$minimo %||% NA_real_),
+    max = map_dbl(value, \(x) x$Maximo %||% x$maximo %||% NA_real_)
   )
 }
 
@@ -286,13 +286,13 @@ parse_bcb_inflation = function(json) {
     date = as.Date(map_chr(value, "Data")),
     indicator = map_chr(value, "Indicador"),
     smoothed = pluck_chr(value, "Suavizada") == "S",
-    mean = map_dbl(value, \(x) as.numeric(x$Media)),
-    median = map_dbl(value, \(x) as.numeric(x$Mediana)),
-    sd = map_dbl(value, \(x) as.numeric(x$DesvioPadrao %||% NA_real_)),
-    min = map_dbl(value, \(x) as.numeric(x$Minimo %||% NA_real_)),
-    max = map_dbl(value, \(x) as.numeric(x$Maximo %||% NA_real_)),
-    respondents = map_int(value, \(x) as.integer(x$numeroRespondentes %||% NA_integer_)),
-    base = map_int(value, \(x) as.integer(x$baseCalculo %||% NA_integer_))
+    mean = pluck_dbl(value, "Media"),
+    median = pluck_dbl(value, "Mediana"),
+    sd = pluck_dbl(value, "DesvioPadrao"),
+    min = pluck_dbl(value, "Minimo"),
+    max = pluck_dbl(value, "Maximo"),
+    respondents = pluck_int(value, "numeroRespondentes"),
+    base = pluck_int(value, "baseCalculo")
   )
 }
 
@@ -331,13 +331,13 @@ parse_bcb_selic = function(json) {
   data.table(
     date = as.Date(map_chr(value, "Data")),
     meeting = pluck_chr(value, "Reuniao"),
-    mean = map_dbl(value, \(x) as.numeric(x$Media)),
-    median = map_dbl(value, \(x) as.numeric(x$Mediana)),
-    sd = map_dbl(value, \(x) as.numeric(x$DesvioPadrao %||% NA_real_)),
-    min = map_dbl(value, \(x) as.numeric(x$Minimo %||% NA_real_)),
-    max = map_dbl(value, \(x) as.numeric(x$Maximo %||% NA_real_)),
-    respondents = map_int(value, \(x) as.integer(x$numeroRespondentes %||% NA_integer_)),
-    base = map_int(value, \(x) as.integer(x$baseCalculo %||% NA_integer_))
+    mean = pluck_dbl(value, "Media"),
+    median = pluck_dbl(value, "Mediana"),
+    sd = pluck_dbl(value, "DesvioPadrao"),
+    min = pluck_dbl(value, "Minimo"),
+    max = pluck_dbl(value, "Maximo"),
+    respondents = pluck_int(value, "numeroRespondentes"),
+    base = pluck_int(value, "baseCalculo")
   )
 }
 

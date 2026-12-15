@@ -15,6 +15,7 @@
 #' @importFrom httr2 req_cache
 #' @importFrom httr2 req_error
 #' @importFrom httr2 req_headers
+#' @importFrom httr2 req_headers_redacted
 #' @importFrom httr2 req_perform
 #' @importFrom httr2 req_perform_iterative
 #' @importFrom httr2 req_retry

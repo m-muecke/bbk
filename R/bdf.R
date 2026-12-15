@@ -175,7 +175,7 @@ bdf = function(resource, ..., api_key = bdf_key()) {
   on.exit(unlink(tf), add = TRUE)
   base_request("https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets") |>
     req_url_path_append(resource) |>
-    req_headers(Authorization = paste("Apikey", api_key), .redact = "Authorization") |>
+    req_headers_redacted(Authorization = paste("Apikey", api_key)) |>
     req_error(body = bdf_error_body) |>
     req_url_query(..., delimiter = ";", compressed = TRUE) |>
     req_perform(path = tf)

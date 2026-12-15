@@ -79,7 +79,7 @@ bbk_data = function(
   resource = sdmx_data_resource(flow, key)
   xml = bbk_make_request(
     resource = resource,
-    accept = "application/vnd.sdmx.genericdata+xml;version=2.1",
+    accept = sdmx_generic_data,
     startPeriod = start_period,
     endPeriod = end_period,
     firstNObservations = first_n,

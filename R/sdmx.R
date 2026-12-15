@@ -1,3 +1,5 @@
+sdmx_generic_data = "application/vnd.sdmx.genericdata+xml;version=2.1"
+
 sdmx_request = function(base_url, resource, error_body, ..., accept = NULL) {
   base_request(base_url) |>
     req_headers(accept = accept) |>

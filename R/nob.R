@@ -58,7 +58,7 @@ nob_data = function(
     endPeriod = end_period,
     firstNObservations = first_n,
     lastNObservations = last_n,
-    accept = "application/vnd.sdmx.genericdata+xml;version=2.1"
+    accept = sdmx_generic_data
   )
   parse_sdmx_data(xml)
 }

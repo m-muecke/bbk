@@ -45,12 +45,7 @@ boj_data = function(db, code, start_date = NULL, end_date = NULL, lang = "en") {
     endDate = end_date,
     lang = lang
   )
-  resps = req_perform_iterative(
-    req,
-    next_req = iterate_with_cursor("startPosition", boj_next_position),
-    max_reqs = Inf,
-    progress = bbk_progress()
-  )
+  resps = req_perform_pages(req, iterate_with_cursor("startPosition", boj_next_position))
   series = resps_data(resps, \(resp) resp_body_json(resp)$RESULTSET)
   parse_boj_data(list(RESULTSET = series))
 }

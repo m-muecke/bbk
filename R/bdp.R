@@ -78,7 +78,7 @@ bdp_data = function(
     obs_last_n = last_n,
     obs_published_since = updated_after
   ) |>
-    bdp_pages() |>
+    req_perform_pages(bdp_next_req) |>
     resps_data(\(resp) list(resp_body_json(resp)))
   map_dtr(jsons, parse_bdp_data, .fill = TRUE)
 }
@@ -263,13 +263,9 @@ bdp_dataset = function(domain_id, lang = "en") {
 
   req = bdp_request("domains", domain_id, "datasets", lang = lang)
   items = req |>
-    bdp_pages() |>
+    req_perform_pages(bdp_next_req) |>
     resps_data(\(resp) resp_body_json(resp)$link$item)
   parse_bdp_dataset(items)
-}
-
-bdp_pages = function(req) {
-  req_perform_iterative(req, next_req = bdp_next_req, max_reqs = Inf, progress = bbk_progress())
 }
 
 bdp_next_req = function(resp, req) {
@@ -313,7 +309,7 @@ bdp_dimension = function(domain_id, dimension_id = NULL, lang = "en") {
   if (is.null(dimension_id)) {
     req = bdp_request("domains", domain_id, "dimensions", lang = lang)
     items = req |>
-      bdp_pages() |>
+      req_perform_pages(bdp_next_req) |>
       resps_data(\(resp) resp_body_json(resp)$link$item)
     parse_bdp_dimension(items)
   } else {

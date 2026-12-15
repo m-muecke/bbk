@@ -20,3 +20,7 @@ base_request = function(url) {
     req_bbk_retry() |>
     req_bbk_cache()
 }
+
+req_perform_pages = function(req, next_req) {
+  req_perform_iterative(req, next_req = next_req, max_reqs = Inf, progress = bbk_progress())
+}

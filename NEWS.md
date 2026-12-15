@@ -1,5 +1,6 @@
 # bbk (development version)
 
+* bbk now requires xml2 1.2.0 or later. Earlier versions fail on the node sets that the OeNB and SDMX parsers pass to `xml_length()` and `xml_find_first()`.
 * `banxico_data()`, `banxico_metadata()`, `bdf_data()`, `bdf_dataset()`, `bdf_codelist()`, and `bdf_dimension()` now mark the API key header as redacted, so it is no longer shown when the request is printed, for example by `httr2::last_request()`.
 * `bbk_data()`, `bis_data()`, `boe_data()`, `boi_data()`, `ecb_data()`, `nbb_data()`, `nob_data()`, and `onb_data()` parse responses with many series about ten times faster.
 * `bbk_data()`, `bdp_data()`, and the other functions that show the message of a JSON error now also find it when the API answers with a JSON media type such as `application/problem+json`, instead of showing only the HTTP status.

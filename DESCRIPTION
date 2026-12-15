@@ -30,7 +30,7 @@ Imports:
     stats,
     tools,
     utils,
-    xml2 (>= 1.0.0)
+    xml2 (>= 1.2.0)
 Suggests:
     ggplot2 (>= 3.4.0),
     knitr,

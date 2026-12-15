@@ -47,7 +47,7 @@ test_that("boj_data follows NEXTPOSITION across pages", {
       NAME_OF_TIME_SERIES = code,
       UNIT = "x",
       FREQUENCY = "DAILY",
-      VALUES = list(SURVEY_DATES = list("20240101"), VALUES = list("1"))
+      VALUES = list(SURVEY_DATES = list("20240101"), VALUES = list(1))
     )
   }
   httr2::local_mocked_responses(list(

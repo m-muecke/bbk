@@ -100,6 +100,10 @@ is_testing = function() {
   identical(Sys.getenv("TESTTHAT"), "true")
 }
 
+keep_scalars = function(x) {
+  x[lengths(x) == 1L & !map_lgl(x, is.list)]
+}
+
 fill_schema = function(dt, empty) {
   rbindlist(list(empty, dt), use.names = TRUE, fill = TRUE)
 }

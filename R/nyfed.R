@@ -141,7 +141,7 @@ parse_nyfed_repo = function(json) {
     return(empty)
   }
   last_updated = NULL
-  ops = map_dtr(ops, \(x) x[lengths(x) == 1L & !map_lgl(x, is.list)], .fill = TRUE)
+  ops = map_dtr(ops, keep_scalars, .fill = TRUE)
   details = rbindlist(unlist(details, recursive = FALSE), fill = TRUE)
   dt = cbind(ops[rep(seq_len(nrow(ops)), n)], details) |>
     setnames(nyfed_names) |>

@@ -328,7 +328,7 @@ parse_cnb_omo = function(json) {
     return(empty)
   }
   dt = json$operations |>
-    map_dtr(\(x) x[lengths(x) == 1L], .fill = TRUE) |>
+    map_dtr(keep_scalars, .fill = TRUE) |>
     setnames(\(x) sub("_in_(percent|cz_kbln)$", "", to_snake_case(x))) |>
     setnames("trade_date", "date")
   dt[, names(.SD) := map(.SD, as.Date, "%Y-%m-%d"), .SDcols = patterns("date$")]
@@ -383,7 +383,7 @@ parse_cnb_czeonia = function(json) {
   }
 
   dt = recs |>
-    map_dtr(\(x) x[lengths(x) == 1L], .fill = TRUE) |>
+    map_dtr(keep_scalars, .fill = TRUE) |>
     setnames(
       c("validFor", "rate", "volumeInCZKmio"),
       c("date", "czeonia", "volume"),
@@ -420,7 +420,7 @@ parse_cnb_pribor = function(json) {
   }
 
   dt = json$pribs |>
-    map_dtr(\(x) x[lengths(x) == 1L], .fill = TRUE) |>
+    map_dtr(keep_scalars, .fill = TRUE) |>
     setnames(to_snake_case) |>
     setnames("valid_for", "date")
   dt[, let(date = as.Date(date))]

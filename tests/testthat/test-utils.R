@@ -16,3 +16,9 @@ test_that("with_time_locale restores the locale when the code fails", {
   try(with_time_locale("C", stop("boom")), silent = TRUE)
   expect_identical(Sys.getlocale("LC_TIME"), old)
 })
+
+test_that("keep_scalars drops NULL, nested, and longer fields", {
+  x = list(a = 1L, b = NULL, c = list(1L), d = c("x", "y"), e = "z")
+  expect_identical(keep_scalars(x), list(a = 1L, e = "z"))
+  expect_identical(keep_scalars(list()), list())
+})

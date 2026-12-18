@@ -90,13 +90,13 @@ boc_catalog = function(type = "groups") {
 
 boc_details_series = function(name) {
   json = boc("series", name)
-  setDT(boc_scalars(json$seriesDetails))
+  setDT(keep_scalars(json$seriesDetails))
 }
 
 boc_details_group = function(name) {
   json = boc("groups", name)
   grp = json$groupDetail
-  meta = setDT(boc_scalars(grp))
+  meta = setDT(keep_scalars(grp))
   setnames(meta, \(x) paste0("group_", x))
   series = rbindlist(grp$groupSeries)
   series[, let(name = names(grp$groupSeries))]
@@ -135,7 +135,7 @@ boc_series_obs = function(name, start_date, end_date) {
   name = paste(name, collapse = ",")
   json = boc("observations", name, start_date = start_date, end_date = end_date)
 
-  meta = map_dtr(json$seriesDetail, boc_scalars)
+  meta = map_dtr(json$seriesDetail, keep_scalars)
   meta[, let(name = names(json$seriesDetail))]
 
   obs = boc_obs(json$observations)
@@ -147,9 +147,9 @@ boc_series_obs = function(name, start_date, end_date) {
 
 boc_group_obs = function(name = "FX_RATES_DAILY", start_date = NULL, end_date = NULL) {
   json = boc("observations/group", name, start_date = start_date, end_date = end_date)
-  grp = setDT(boc_scalars(map(json$groupDetail, \(x) x %||% NA_character_)))
+  grp = setDT(keep_scalars(map(json$groupDetail, \(x) x %||% NA_character_)))
   setnames(grp, \(x) paste0("group_", x))
-  meta = map_dtr(json$seriesDetail, boc_scalars)
+  meta = map_dtr(json$seriesDetail, keep_scalars)
   meta[, let(name = names(json$seriesDetail))]
   setnames(meta, \(x) paste0("series_", x))
 
@@ -161,10 +161,6 @@ boc_group_obs = function(name = "FX_RATES_DAILY", start_date = NULL, end_date = 
   obs = meta[obs, on = "series_name"]
   obs[, names(grp) := grp]
   obs[]
-}
-
-boc_scalars = function(x) {
-  x[lengths(x) == 1L & !map_lgl(x, is.list)]
 }
 
 boc = function(resource, name, ...) {

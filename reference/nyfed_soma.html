@@ -150,11 +150,11 @@ returns no rows. If <code>NULL</code>, the latest release is returned. Default <
 <span class="r-out co"><span class="r-pr">#&gt;</span>    4: 2003-07-30 0.000000e+00          0  12814483000          NA</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    5: 2003-08-06 0.000000e+00          0  12814483000          NA</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---                                                            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1219: 2026-11-10 1.876204e+12 7318049754 277655585900 22873047100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1220: 2026-11-18 1.876153e+12 7311561325 277655585900 22873047100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1221: 2026-11-25 1.862286e+12 7304269411 277655585900 22873047100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1222: 2026-12-02 1.862286e+12 7304269411 279614125800 22873047100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1223: 2026-12-09 1.862286e+12 7304269411 279614125800 22873047100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1224: 2026-12-16 1.862110e+12 7292393328 279614125800 22873047100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       tips_inflation_compensation   notesbonds        bills  agencies</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                             &lt;num&gt;        &lt;num&gt;        &lt;num&gt;     &lt;num&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    1:                   928695000 3.988528e+11 239304992000 1.000e+07</span>
@@ -163,11 +163,11 @@ returns no rows. If <code>NULL</code>, the latest release is returned. Default <
 <span class="r-out co"><span class="r-pr">#&gt;</span>    4:                   928695000 3.988528e+11 239725686000 1.000e+07</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    5:                  1465167000 3.988528e+11 239891686000 1.000e+07</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---                                                                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1219:                107553674104 3.597865e+12 580659926700 2.347e+09</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1220:                108078446229 3.597865e+12 580659926700 2.347e+09</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1221:                108678170173 3.597865e+12 585926926700 2.347e+09</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1222:                109038006338 3.595906e+12 589438926700 2.347e+09</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1223:                109186431364 3.595906e+12 594705926700 2.347e+09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1224:                109335362118 3.595906e+12 598905926700 2.347e+09</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>              total</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>              &lt;num&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    1: 6.509823e+11</span>
@@ -176,40 +176,40 @@ returns no rows. If <code>NULL</code>, the latest release is returned. Default <
 <span class="r-out co"><span class="r-pr">#&gt;</span>    4: 6.514030e+11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    5: 6.515690e+11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1219: 6.364922e+12</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1220: 6.364865e+12</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1221: 6.356258e+12</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1222: 6.359770e+12</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1223: 6.365037e+12</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1224: 6.369048e+12</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Treasury securities held in the latest release</span></span></span>
 <span class="r-in"><span><span class="fu">nyfed_soma</span><span class="op">(</span><span class="st">"treasury"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            date     cusip maturity_date issuer spread coupon   par_value</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          &lt;Date&gt;    &lt;char&gt;        &lt;Date&gt; &lt;char&gt;  &lt;num&gt;  &lt;num&gt;       &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1: 2026-12-09 912797VG9    2026-12-10            NA     NA 20471557900</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2: 2026-12-09 912797WF0    2026-12-15            NA     NA 26631561700</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3: 2026-12-09 912797VH7    2026-12-17            NA     NA 20893066000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4: 2026-12-09 912797WG8    2026-12-22            NA     NA 22184491600</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5: 2026-12-09 912797TC1    2026-12-24            NA     NA 27676347100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1: 2026-12-16 912797VH7    2026-12-17            NA     NA 20893066000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2: 2026-12-16 912797WG8    2026-12-22            NA     NA 22184491600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3: 2026-12-16 912797TC1    2026-12-24            NA     NA 27676347100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4: 2026-12-16 912797WH6    2026-12-29            NA     NA 19849613300</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5: 2026-12-16 912797VJ3    2026-12-31            NA     NA 24921543200</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 431: 2026-12-09 912810TE8    2052-02-15            NA  0.125  2943369000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 432: 2026-12-09 912810TP3    2053-02-15            NA  1.500  2885998100</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 433: 2026-12-09 912810TY4    2054-02-15            NA  2.125   389372100</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 434: 2026-12-09 912810UH9    2055-02-15            NA  2.375   907113000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 435: 2026-12-09 912810US5    2056-02-15            NA  2.375  1028445800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 430: 2026-12-16 912810TE8    2052-02-15            NA  0.125  2943369000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 431: 2026-12-16 912810TP3    2053-02-15            NA  1.500  2885998100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 432: 2026-12-16 912810TY4    2054-02-15            NA  2.125   389372100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 433: 2026-12-16 912810UH9    2055-02-15            NA  2.375   907113000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 434: 2026-12-16 912810US5    2056-02-15            NA  2.375  1028445800</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      inflation_compensation percent_outstanding change_from_prior_week</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                       &lt;num&gt;               &lt;num&gt;                  &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1:                     NA          0.07196360                      0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2:                     NA          0.08532913                      0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3:                     NA          0.07207659                      0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4:                     NA          0.07092217                      0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5:                     NA          0.08152525                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:                     NA          0.07207662                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:                     NA          0.07092217                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:                     NA          0.08152525                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:                     NA          0.06468992                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:                     NA          0.08438665                      0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 431:              620991992          0.15037914                      0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 432:              386925765          0.15200713                      0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 433:               38318108          0.02251580                      0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 434:               61973960          0.05065976                      0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 435:               41312668          0.05704589                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 430:              622345941          0.15037914                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 431:              388166744          0.15200713                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 432:               38481645          0.02251580                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 433:               62336805          0.05065976                      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 434:               41724046          0.05704589                      0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      change_from_prior_year security_type</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                       &lt;num&gt;        &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   1:                     NA         Bills</span>
@@ -218,11 +218,11 @@ returns no rows. If <code>NULL</code>, the latest release is returned. Default <
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4:                     NA         Bills</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5:                     NA         Bills</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 430:                      0          TIPS</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 431:                      0          TIPS</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 432:                      0          TIPS</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 433:                      0          TIPS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 434:                      0          TIPS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 435:             1028445800          TIPS</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 434:             1028445800          TIPS</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

@@ -127,11 +127,11 @@ Other data:
 nbb_data("DF_EXR", "D.USD", last_n = 5L)
 #>          date    key  value   freq exr_currency
 #>        <Date> <char>  <num> <char>       <char>
-#> 1: 2026-12-09  D.USD 1.0880  daily          USD
-#> 2: 2026-12-10  D.USD 1.0855  daily          USD
-#> 3: 2026-12-11  D.USD 1.0820  daily          USD
-#> 4: 2026-12-14  D.USD 1.0754  daily          USD
-#> 5: 2026-12-15  D.USD 1.0733  daily          USD
+#> 1: 2026-12-11  D.USD 1.0820  daily          USD
+#> 2: 2026-12-14  D.USD 1.0754  daily          USD
+#> 3: 2026-12-15  D.USD 1.0733  daily          USD
+#> 4: 2026-12-16  D.USD 1.0704  daily          USD
+#> 5: 2026-12-17  D.USD 1.0711  daily          USD
 
 # fetch multiple monthly average exchange rates
 nbb_data("DF_EXR", "M.USD+GBP", start_period = "2024-01")
@@ -218,7 +218,7 @@ nbb_data("DF_HICP_2025", "M.BE.000000.2025.HCP.GROWTH_RATE", last_n = 5L)
 #> 2: 2026-08-01 M.BE.000000.2025.HCP.GROWTH_RATE 4.18822 monthly       BE
 #> 3: 2026-09-01 M.BE.000000.2025.HCP.GROWTH_RATE 4.47106 monthly       BE
 #> 4: 2026-10-01 M.BE.000000.2025.HCP.GROWTH_RATE 5.23071 monthly       BE
-#> 5: 2026-11-01 M.BE.000000.2025.HCP.GROWTH_RATE 5.12744 monthly       BE
+#> 5: 2026-11-01 M.BE.000000.2025.HCP.GROWTH_RATE 5.05802 monthly       BE
 #>    nbb_coicop index_base index_type  derivation
 #>        <char>     <char>     <char>      <char>
 #> 1:     000000       2025        HCP GROWTH_RATE

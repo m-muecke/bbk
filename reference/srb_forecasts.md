@@ -135,11 +135,11 @@ srb_forecasts("SEQRATENAYNA")
 #>    4: 1990-12-31 SEQRATENAYNA 14.23       2015:1        2015-02-12  2014-12-31
 #>    5: 1991-03-31 SEQRATENAYNA 12.49       2015:1        2015-02-12  2014-12-31
 #>   ---                                                                         
-#> 8052: 2028-09-30 SEQRATENAYNA  2.41       2026:3        2026-09-24  2026-06-30
-#> 8053: 2028-12-31 SEQRATENAYNA  2.40       2026:3        2026-09-24  2026-06-30
-#> 8054: 2029-03-31 SEQRATENAYNA  2.38       2026:3        2026-09-24  2026-06-30
-#> 8055: 2029-06-30 SEQRATENAYNA  2.37       2026:3        2026-09-24  2026-06-30
-#> 8056: 2029-09-30 SEQRATENAYNA  2.35       2026:3        2026-09-24  2026-06-30
+#> 8212: 2028-12-31 SEQRATENAYNA  2.35       2026:4        2026-12-16  2026-09-30
+#> 8213: 2029-03-31 SEQRATENAYNA  2.34       2026:4        2026-12-16  2026-09-30
+#> 8214: 2029-06-30 SEQRATENAYNA  2.32       2026:4        2026-12-16  2026-09-30
+#> 8215: 2029-09-30 SEQRATENAYNA  2.31       2026:4        2026-12-16  2026-09-30
+#> 8216: 2029-12-31 SEQRATENAYNA  2.30       2026:4        2026-12-16  2026-09-30
 #>       forecast       title     unit
 #>         <lgcl>      <char>   <char>
 #>    1:    FALSE Policy Rate Per cent
@@ -148,10 +148,10 @@ srb_forecasts("SEQRATENAYNA")
 #>    4:    FALSE Policy Rate Per cent
 #>    5:    FALSE Policy Rate Per cent
 #>   ---                              
-#> 8052:     TRUE Policy Rate Per cent
-#> 8053:     TRUE Policy Rate Per cent
-#> 8054:     TRUE Policy Rate Per cent
-#> 8055:     TRUE Policy Rate Per cent
-#> 8056:     TRUE Policy Rate Per cent
+#> 8212:     TRUE Policy Rate Per cent
+#> 8213:     TRUE Policy Rate Per cent
+#> 8214:     TRUE Policy Rate Per cent
+#> 8215:     TRUE Policy Rate Per cent
+#> 8216:     TRUE Policy Rate Per cent
 # }
 ```

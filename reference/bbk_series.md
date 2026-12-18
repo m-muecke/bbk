@@ -199,11 +199,11 @@ bbk_series("BBBK11.D.TTA000")
 #>    4: 1999-01-15 BBBK11.D.TTA000  27475  daily
 #>    5: 1999-01-22 BBBK11.D.TTA000  27475  daily
 #>   ---                                         
-#> 1455: 2026-11-06 BBBK11.D.TTA000 397205  daily
 #> 1456: 2026-11-13 BBBK11.D.TTA000 397205  daily
 #> 1457: 2026-11-20 BBBK11.D.TTA000 397205  daily
 #> 1458: 2026-11-27 BBBK11.D.TTA000 397205  daily
 #> 1459: 2026-12-04 BBBK11.D.TTA000 397205  daily
+#> 1460: 2026-12-11 BBBK11.D.TTA000 397205  daily
 #>                                                              title category
 #>                                                             <char>   <char>
 #>    1: Gold and gold receivables / unadjusted / Deutsche Bundesbank   BABA11
@@ -212,23 +212,23 @@ bbk_series("BBBK11.D.TTA000")
 #>    4: Gold and gold receivables / unadjusted / Deutsche Bundesbank   BABA11
 #>    5: Gold and gold receivables / unadjusted / Deutsche Bundesbank   BABA11
 #>   ---                                                                      
-#> 1455: Gold and gold receivables / unadjusted / Deutsche Bundesbank   BABA11
 #> 1456: Gold and gold receivables / unadjusted / Deutsche Bundesbank   BABA11
 #> 1457: Gold and gold receivables / unadjusted / Deutsche Bundesbank   BABA11
 #> 1458: Gold and gold receivables / unadjusted / Deutsche Bundesbank   BABA11
 #> 1459: Gold and gold receivables / unadjusted / Deutsche Bundesbank   BABA11
+#> 1460: Gold and gold receivables / unadjusted / Deutsche Bundesbank   BABA11
 #>         unit unit_mult         last_update comment source
 #>       <char>    <char>              <char>  <char> <char>
-#>    1:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
-#>    2:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
-#>    3:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
-#>    4:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
-#>    5:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
+#>    1:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
+#>    2:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
+#>    3:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
+#>    4:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
+#>    5:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
 #>   ---                                                    
-#> 1455:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
-#> 1456:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
-#> 1457:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
-#> 1458:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
-#> 1459:   EURO  Millions 2026-12-10 16:16:11    <NA>   <NA>
+#> 1456:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
+#> 1457:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
+#> 1458:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
+#> 1459:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
+#> 1460:   EURO  Millions 2026-12-16 12:15:41    <NA>   <NA>
 # }
 ```

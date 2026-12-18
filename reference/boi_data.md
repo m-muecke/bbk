@@ -125,11 +125,11 @@ Other data:
 boi_data("EXR", "RER_GBP_ILS", last_n = 5L)
 #>          date                            key  value   freq series_code
 #>        <Date>                         <char>  <num> <char>      <char>
-#> 1: 2026-12-09 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2846  daily RER_GBP_ILS
-#> 2: 2026-12-10 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2773  daily RER_GBP_ILS
-#> 3: 2026-12-11 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3126  daily RER_GBP_ILS
-#> 4: 2026-12-14 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2698  daily RER_GBP_ILS
-#> 5: 2026-12-15 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3047  daily RER_GBP_ILS
+#> 1: 2026-12-11 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3126  daily RER_GBP_ILS
+#> 2: 2026-12-14 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2698  daily RER_GBP_ILS
+#> 3: 2026-12-15 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3047  daily RER_GBP_ILS
+#> 4: 2026-12-16 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3120  daily RER_GBP_ILS
+#> 5: 2026-12-17 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2962  daily RER_GBP_ILS
 #>    base_currency counter_currency unit_measure data_type
 #>           <char>           <char>       <char>    <char>
 #> 1:           GBP              ILS          ILS      OF00

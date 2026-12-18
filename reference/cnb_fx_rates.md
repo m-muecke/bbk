@@ -102,36 +102,36 @@ Other data:
 cnb_fx_rates()
 #>           date currency_code   currency        country amount   rate
 #>         <Date>        <char>     <char>         <char>  <int>  <num>
-#>  1: 2026-12-15           AUD     dollar      Australia      1 14.704
-#>  2: 2026-12-15           BRL       real         Brazil      1  3.944
-#>  3: 2026-12-15           CAD     dollar         Canada      1 15.814
-#>  4: 2026-12-15           CNY   renminbi          China      1  3.406
-#>  5: 2026-12-15           DKK      krone        Denmark      1  3.276
-#>  6: 2026-12-15           EUR       euro            EMU      1 24.490
-#>  7: 2026-12-15           HKD     dollar       Hongkong      1  2.912
-#>  8: 2026-12-15           HUF     forint        Hungary    100  6.646
-#>  9: 2026-12-15           ISK      krona        Iceland    100 17.928
-#> 10: 2026-12-15           XDR        SDR            IMF      1 30.379
-#> 11: 2026-12-15           INR      rupee          India    100 24.801
-#> 12: 2026-12-15           IDR     rupiah      Indonesia   1000  1.239
-#> 13: 2026-12-15           ILS new shekel         Israel      1  6.798
-#> 14: 2026-12-15           JPY        yen          Japan    100 14.077
-#> 15: 2026-12-15           MYR    ringgit       Malaysia      1  5.458
-#> 16: 2026-12-15           MXN       peso         Mexico      1  1.152
-#> 17: 2026-12-15           NZD     dollar    New Zealand      1 12.213
-#> 18: 2026-12-15           NOK      krone         Norway      1  2.259
-#> 19: 2026-12-15           PHP       peso    Philippines    100 35.622
-#> 20: 2026-12-15           PLN      zloty         Poland      1  5.484
-#> 21: 2026-12-15           RON        leu        Romania      1  4.580
-#> 22: 2026-12-15           SGD     dollar      Singapore      1 17.537
-#> 23: 2026-12-15           ZAR       rand   South Africa      1  1.297
-#> 24: 2026-12-15           KRW        won    South Korea    100  1.701
-#> 25: 2026-12-15           SEK      krona         Sweden      1  2.158
-#> 26: 2026-12-15           CHF      franc    Switzerland      1 26.279
-#> 27: 2026-12-15           THB       baht       Thailand    100 67.152
-#> 28: 2026-12-15           TRY       lira         Turkey    100 44.517
-#> 29: 2026-12-15           GBP      pound United Kingdom      1 29.263
-#> 30: 2026-12-15           USD     dollar            USA      1 22.815
+#>  1: 2026-12-17           AUD     dollar      Australia      1 14.715
+#>  2: 2026-12-17           BRL       real         Brazil      1  3.995
+#>  3: 2026-12-17           CAD     dollar         Canada      1 15.838
+#>  4: 2026-12-17           CNY   renminbi          China      1  3.411
+#>  5: 2026-12-17           DKK      krone        Denmark      1  3.276
+#>  6: 2026-12-17           EUR       euro            EMU      1 24.490
+#>  7: 2026-12-17           HKD     dollar       Hongkong      1  2.919
+#>  8: 2026-12-17           HUF     forint        Hungary    100  6.699
+#>  9: 2026-12-17           ISK      krona        Iceland    100 17.955
+#> 10: 2026-12-17           XDR        SDR            IMF      1 30.369
+#> 11: 2026-12-17           INR      rupee          India    100 24.776
+#> 12: 2026-12-17           IDR     rupiah      Indonesia   1000  1.241
+#> 13: 2026-12-17           ILS new shekel         Israel      1  6.800
+#> 14: 2026-12-17           JPY        yen          Japan    100 14.184
+#> 15: 2026-12-17           MYR    ringgit       Malaysia      1  5.467
+#> 16: 2026-12-17           MXN       peso         Mexico      1  1.152
+#> 17: 2026-12-17           NZD     dollar    New Zealand      1 12.199
+#> 18: 2026-12-17           NOK      krone         Norway      1  2.274
+#> 19: 2026-12-17           PHP       peso    Philippines    100 35.644
+#> 20: 2026-12-17           PLN      zloty         Poland      1  5.496
+#> 21: 2026-12-17           RON        leu        Romania      1  4.578
+#> 22: 2026-12-17           SGD     dollar      Singapore      1 17.566
+#> 23: 2026-12-17           ZAR       rand   South Africa      1  1.293
+#> 24: 2026-12-17           KRW        won    South Korea    100  1.700
+#> 25: 2026-12-17           SEK      krona         Sweden      1  2.160
+#> 26: 2026-12-17           CHF      franc    Switzerland      1 26.330
+#> 27: 2026-12-17           THB       baht       Thailand    100 67.158
+#> 28: 2026-12-17           TRY       lira         Turkey    100 44.570
+#> 29: 2026-12-17           GBP      pound United Kingdom      1 29.212
+#> 30: 2026-12-17           USD     dollar            USA      1 22.868
 #>           date currency_code   currency        country amount   rate
 #>         <Date>        <char>     <char>         <char>  <int>  <num>
 

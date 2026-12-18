@@ -122,11 +122,11 @@ boj_data("FM08", "FXERD01", start_date = "202401")
 #>   4: 2024-01-10 FXERD01 144.43  daily
 #>   5: 2024-01-11 FXERD01 145.73  daily
 #>  ---                                 
-#> 713: 2026-12-07 FXERD01 160.74  daily
-#> 714: 2026-12-08 FXERD01 160.33  daily
-#> 715: 2026-12-09 FXERD01 160.75  daily
 #> 716: 2026-12-10 FXERD01 161.09  daily
 #> 717: 2026-12-11 FXERD01 161.57  daily
+#> 718: 2026-12-14 FXERD01 161.42  daily
+#> 719: 2026-12-15 FXERD01 161.77  daily
+#> 720: 2026-12-16 FXERD01 161.79  daily
 #>                                                      name                unit
 #>                                                    <char>              <char>
 #>   1: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
@@ -135,11 +135,11 @@ boj_data("FM08", "FXERD01", start_date = "202401")
 #>   4: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #>   5: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #>  ---                                                                         
-#> 713: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
-#> 714: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
-#> 715: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #> 716: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #> 717: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
+#> 718: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
+#> 719: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
+#> 720: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 
 # fetch multiple exchange rates
 boj_data("FM08", c("FXERD01", "FXERD02"), start_date = "202401")
@@ -151,11 +151,11 @@ boj_data("FM08", c("FXERD01", "FXERD02"), start_date = "202401")
 #>    4: 2024-01-10 FXERD01 144.43  daily
 #>    5: 2024-01-11 FXERD01 145.73  daily
 #>   ---                                 
-#> 1430: 2026-12-07 FXERD02 160.97  daily
-#> 1431: 2026-12-08 FXERD02 160.63  daily
-#> 1432: 2026-12-09 FXERD02 161.32  daily
-#> 1433: 2026-12-10 FXERD02 161.17  daily
-#> 1434: 2026-12-11 FXERD02 161.70  daily
+#> 1436: 2026-12-10 FXERD02 161.17  daily
+#> 1437: 2026-12-11 FXERD02 161.70  daily
+#> 1438: 2026-12-14 FXERD02 161.65  daily
+#> 1439: 2026-12-15 FXERD02 162.01  daily
+#> 1440: 2026-12-16 FXERD02 162.12  daily
 #>                                                       name                unit
 #>                                                     <char>              <char>
 #>    1: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
@@ -164,10 +164,10 @@ boj_data("FM08", c("FXERD01", "FXERD02"), start_date = "202401")
 #>    4: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #>    5: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #>   ---                                                                         
-#> 1430:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
-#> 1431:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
-#> 1432:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
-#> 1433:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
-#> 1434:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1436:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1437:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1438:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1439:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1440:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
 # }
 ```

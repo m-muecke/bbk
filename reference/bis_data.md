@@ -267,6 +267,7 @@ bis_data("WS_EER", "M.N.B.CH", start_period = "2020-01")
 #> 80: 2026-08-01 M.N.B.CH 120.88 monthly
 #> 81: 2026-09-01 M.N.B.CH 119.72 monthly
 #> 82: 2026-10-01 M.N.B.CH 120.37 monthly
+#> 83: 2026-11-01 M.N.B.CH 121.04 monthly
 #>           date      key  value    freq
 #>         <Date>   <char>  <num>  <char>
 #>                                            title eer_type eer_basket ref_area
@@ -353,6 +354,7 @@ bis_data("WS_EER", "M.N.B.CH", start_period = "2020-01")
 #> 80: Switzerland - Nominal - Broad (64 economies)        N          B       CH
 #> 81: Switzerland - Nominal - Broad (64 economies)        N          B       CH
 #> 82: Switzerland - Nominal - Broad (64 economies)        N          B       CH
+#> 83: Switzerland - Nominal - Broad (64 economies)        N          B       CH
 #>                                            title eer_type eer_basket ref_area
 #>                                           <char>   <char>     <char>   <char>
 #>     collection                                     title_ts
@@ -439,6 +441,7 @@ bis_data("WS_EER", "M.N.B.CH", start_period = "2020-01")
 #> 80:          A Switzerland - Nominal - Broad (64 economies)
 #> 81:          A Switzerland - Nominal - Broad (64 economies)
 #> 82:          A Switzerland - Nominal - Broad (64 economies)
+#> 83:          A Switzerland - Nominal - Broad (64 economies)
 #>     collection                                     title_ts
 #>         <char>                                       <char>
 # }

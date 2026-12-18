@@ -107,11 +107,11 @@ bcra_series()
 #> 4037: Tasas de interés de préstamos Tasa de interés monthly
 #>                                            unit currency first_date  last_date
 #>                                          <char>   <char>     <Date>     <Date>
-#>    1:                        En millones de USD       ME 1996-01-03 2026-12-10
-#>    2: Pesos argentinos por dólar estadounidense       ML 2010-06-01 2026-12-14
-#>    3: Pesos argentinos por dólar estadounidense       ML 2002-03-04 2026-12-14
-#>    4:               En porcentaje nominal anual       ML 1999-01-04 2026-12-11
-#>    5:               En porcentaje nominal anual       ML 2017-01-02 2026-12-11
+#>    1:                        En millones de USD       ME 1996-01-03 2026-12-15
+#>    2: Pesos argentinos por dólar estadounidense       ML 2010-06-01 2026-12-17
+#>    3: Pesos argentinos por dólar estadounidense       ML 2002-03-04 2026-12-17
+#>    4:               En porcentaje nominal anual       ML 1999-01-04 2026-12-16
+#>    5:               En porcentaje nominal anual       ML 2017-01-02 2026-12-16
 #>   ---                                                                         
 #> 4033:               En porcentaje nominal anual       ME 2010-07-31       <NA>
 #> 4034:               En porcentaje nominal anual       ME 2010-07-31 2026-11-30
@@ -120,11 +120,11 @@ bcra_series()
 #> 4037:               En porcentaje nominal anual       ME 2010-07-31       <NA>
 #>       last_value
 #>            <num>
-#>    1: 49601.0000
-#>    2:  1654.5100
-#>    3:  1629.4082
-#>    4:    22.8750
-#>    5:    23.4375
+#>    1: 50127.0000
+#>    2:  1644.6900
+#>    3:  1617.6793
+#>    4:    23.9375
+#>    5:    24.4375
 #>   ---           
 #> 4033:         NA
 #> 4034:     5.2800

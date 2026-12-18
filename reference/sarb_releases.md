@@ -80,7 +80,7 @@ sarb_releases()
 #>  8:  MRGIE        International economic data graphs 2026-10-31 2026-12-03
 #>  9:  MRGCM                     Capital market graphs 2026-10-31 2026-11-28
 #> 10:  MRGFG        National government finance graphs 2026-10-31 2026-11-30
-#> 11:  MRGEI                Economic indicators graphs 2026-12-31 2026-12-15
+#> 11:  MRGEI                Economic indicators graphs 2026-12-31 2026-12-17
 #> 12: CDACSQ                 Credit detail (Quarterly) 2026-09-30 2026-10-29
 #> 13: CDACSM                   Credit detail (Monthly) 2026-10-31 2026-11-30
 #> 14:  CDASA     Seasonally adjusted credit aggregates 2026-10-31 2026-11-30

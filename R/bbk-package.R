@@ -36,5 +36,3 @@
 #' @importFrom httr2 resps_data
 #' @importFrom stats median na.omit setNames
 "_PACKAGE"
-
-col_order = c("date", "key", "value", "freq", "title", "description")

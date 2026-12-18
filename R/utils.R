@@ -1,3 +1,5 @@
+col_order = c("date", "key", "value", "freq", "title", "description")
+
 `%nin%` = function(x, y) {
   !match(x, y, nomatch = 0L)
 }

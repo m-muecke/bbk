@@ -96,7 +96,7 @@ sdmx_metadata = function(entries, lang = "en", ns_prefix = "com") {
 parse_sdmx_data = function(xml) {
   ns = xml2::xml_ns(xml)
   series = xml2::xml_find_all(xml, ".//generic:Series", ns)
-  res = map_dtr(
+  dt = map_dtr(
     series,
     function(x) {
       series_key = sdmx_values(x, "SeriesKey", ns)
@@ -111,8 +111,8 @@ parse_sdmx_data = function(xml) {
     },
     .fill = TRUE
   )
-  setcolorder(res, col_order, skip_absent = TRUE)
-  res[]
+  setcolorder(dt, col_order, skip_absent = TRUE)
+  dt[]
 }
 
 sdmx_values = function(x, name, ns) {

@@ -54,11 +54,11 @@ nbb_data = function(
   resource = sdmx_data_resource(flow, key)
   xml = nbb(
     resource,
+    accept = sdmx_generic_data,
     startPeriod = start_period,
     endPeriod = end_period,
     firstNObservations = first_n,
-    lastNObservations = last_n,
-    accept = sdmx_generic_data
+    lastNObservations = last_n
   )
   parse_sdmx_data(xml)
 }

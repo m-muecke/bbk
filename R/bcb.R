@@ -271,7 +271,11 @@ bcb_inflation = function(horizon = "12m", indicator = NULL, start_date = NULL, e
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
 
-  resource = switch(horizon, `12m` = "ExpectativasMercadoInflacao12Meses", `24m` = "ExpectativasMercadoInflacao24Meses")
+  resource = switch(
+    horizon,
+    `12m` = "ExpectativasMercadoInflacao12Meses",
+    `24m` = "ExpectativasMercadoInflacao24Meses"
+  )
   json = bcb_focus(resource, indicator, start_date, end_date)
   parse_bcb_inflation(json)
 }
@@ -377,7 +381,7 @@ bcb = function(series, ...) {
 }
 
 bcb_ptax = function(currency, start_date, end_date) {
-  resource = paste0("CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,", "dataFinalCotacao=@dataFinalCotacao)")
+  resource = "CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)"
   bcb_olinda(
     "PTAX",
     resource,

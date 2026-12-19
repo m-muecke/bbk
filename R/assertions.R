@@ -57,7 +57,12 @@ assert_timestampish = function(x, null.ok = FALSE, .var.name = vname(x), add = N
 }
 
 assert_period = function(x, .var.name = vname(x)) {
-  assert(check_null(x), check_string(x, min.chars = 1L), check_count(x, positive = TRUE), .var.name = .var.name)
+  assert(
+    check_null(x),
+    check_string(x, min.chars = 1L),
+    check_count(x, positive = TRUE),
+    .var.name = .var.name
+  )
   invisible(x)
 }
 

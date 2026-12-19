@@ -142,7 +142,11 @@ parse_bdf_dimension = function(dt) {
   if (length(obj) == 0L) {
     return(empty)
   }
-  data.table(id = names(obj), position = seq_along(obj), codelist = unname(map_chr(obj, \(x) x %||% NA_character_)))
+  data.table(
+    id = names(obj),
+    position = seq_along(obj),
+    codelist = unname(map_chr(obj, \(x) x %||% NA_character_))
+  )
 }
 
 parse_bdf_data = function(dt) {

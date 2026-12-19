@@ -88,7 +88,12 @@ parse_snb_dimension = function(json) {
 
   map_dtr(json$dimensions, function(x) {
     items = flatten_items(x$dimensionItems)
-    data.table(dim_id = x$id, dim_name = x$name, item_id = map_chr(items, "id"), item_name = map_chr(items, "name"))
+    data.table(
+      dim_id = x$id,
+      dim_name = x$name,
+      item_id = map_chr(items, "id"),
+      item_name = map_chr(items, "name")
+    )
   })
 }
 

@@ -83,3 +83,16 @@ test_that("boc_metadata works for a group with a single series", {
   expect_named(dt, c("group_name", "group_label", "group_description", "series_label", "series_link", "series_name"))
   expect_identical(dt$series_name, "S1")
 })
+
+test_that("boc_fx_rates returns an empty table when there are no rates", {
+  httr2::local_mocked_responses(function(req) {
+    httr2::response(200L, headers = "content-type: application/json", body = charToRaw('{"ForeignExchangeRates":[]}'))
+  })
+  actual = boc_fx_rates(start_date = "2030-01-01", end_date = "2030-01-02")
+  expect_data_table(actual, nrows = 0L)
+  expect_names(
+    names(actual),
+    must.include = c("rate", "from_currency", "to_currency")
+  )
+  expect_posixct(actual$exchange_rate_effective_timestamp)
+})

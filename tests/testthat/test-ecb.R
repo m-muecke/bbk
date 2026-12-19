@@ -159,3 +159,39 @@ test_that("metadata input validation works", {
   expect_error(ecb_metadata("datastructure", id = TRUE))
   expect_error(ecb_metadata("datastructure", id = c("a", "b")))
 })
+
+test_that("parse_ecb_fx_date parses both file layouts", {
+  expect_identical(parse_ecb_fx_date(c("2026-07-29", "2026-07-28")), as.Date(c("2026-07-29", "2026-07-28")))
+  expect_identical(parse_ecb_fx_date("29 July 2026"), as.Date("2026-07-29"))
+})
+
+test_that("parse_ecb_fx_date does not depend on the session locale", {
+  suppressWarnings(withr::local_locale(c(LC_TIME = "de_DE.UTF-8")))
+  skip_if_not(Sys.getlocale("LC_TIME") == "de_DE.UTF-8", "no German locale available")
+  expect_identical(parse_ecb_fx_date("29 July 2026"), as.Date("2026-07-29"))
+  expect_identical(Sys.getlocale("LC_TIME"), "de_DE.UTF-8")
+})
+
+test_that("ecb_fx_rates works", {
+  skip_if_offline()
+  skip_on_cran()
+  skip_on_ci()
+
+  expect_error(ecb_fx_rates("monthly"))
+  expect_error(ecb_fx_rates(NA))
+  expect_error(ecb_fx_rates(""))
+
+  x = ecb_fx_rates("latest")
+  expect_data_table(x, min.rows = 1L, ncols = 3L)
+  expect_named(x, c("date", "currency", "rate"))
+  expect_date(x$date)
+  expect_character(x$currency)
+  expect_double(x$rate)
+
+  x = ecb_fx_rates("history")
+  expect_data_table(x, min.rows = 31L)
+  expect_named(x, c("date", "currency", "rate"))
+  expect_date(x$date)
+  expect_character(x$currency)
+  expect_double(x$rate)
+})

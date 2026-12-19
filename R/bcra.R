@@ -42,16 +42,6 @@ bcra_data = function(key, start_date = NULL, end_date = NULL) {
   })
 }
 
-parse_bcra_data = function(json, key) {
-  dt = as.data.table(list(
-    date = as.Date(map_chr(json, "fecha"), "%Y-%m-%d"),
-    key = key,
-    value = pluck_dbl(json, "valor")
-  ))
-  setorderv(dt, "date")
-  dt[]
-}
-
 #' Fetch Banco Central de la República Argentina (BCRA) series
 #'
 #' Retrieve the series available from the monetary statistics API of the Banco Central de la
@@ -71,22 +61,6 @@ bcra_series = function() {
     bcra_pages(limit = 3000L) |>
     resps_data(\(resp) resp_body_json(resp)$results)
   parse_bcra_series(json)
-}
-
-parse_bcra_series = function(json) {
-  freq = c(D = "daily", M = "monthly")[pluck_chr(json, "periodicidad")]
-  as.data.table(list(
-    key = map_int(json, "idVariable"),
-    title = pluck_chr(json, "descripcion"),
-    category = pluck_chr(json, "categoria"),
-    type = pluck_chr(json, "tipoSerie"),
-    freq = unname(fcoalesce(freq, pluck_chr(json, "periodicidad"))),
-    unit = pluck_chr(json, "unidadExpresion"),
-    currency = pluck_chr(json, "moneda"),
-    first_date = as.Date(pluck_chr(json, "primerFechaInformada"), "%Y-%m-%d"),
-    last_date = as.Date(pluck_chr(json, "ultFechaInformada"), "%Y-%m-%d"),
-    last_value = pluck_dbl(json, "ultValorInformado")
-  ))
 }
 
 #' Fetch Banco Central de la República Argentina (BCRA) exchange rates
@@ -147,23 +121,6 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
   parse_bcra_fx_rates(json)
 }
 
-parse_bcra_fx_rates = function(json) {
-  rates = map(json, "detalle")
-  n = lengths(rates)
-  rates = unlist(rates, recursive = FALSE)
-  dt = data.table(
-    date = as.Date(rep(pluck_chr(json, "fecha"), n), "%Y-%m-%d"),
-    currency = map_chr(rates, "codigoMoneda"),
-    name = trimws(pluck_chr(rates, "descripcion")),
-    rate = pluck_dbl(rates, "tipoCotizacion"),
-    usd_rate = pluck_dbl(rates, "tipoPase")
-  )
-  # the API repeats some early quotations
-  dt = unique(dt)
-  setorderv(dt, c("date", "currency"))
-  dt[]
-}
-
 #' Fetch Banco Central de la República Argentina (BCRA) currencies
 #'
 #' Retrieve the list of currencies available from the exchange rate statistics API of the Banco
@@ -180,6 +137,49 @@ parse_bcra_fx_rates = function(json) {
 bcra_currencies = function() {
   json = bcra("estadisticascambiarias/v1.0/Maestros/Divisas")
   parse_bcra_currencies(json$results)
+}
+
+parse_bcra_data = function(json, key) {
+  dt = as.data.table(list(
+    date = as.Date(map_chr(json, "fecha"), "%Y-%m-%d"),
+    key = key,
+    value = pluck_dbl(json, "valor")
+  ))
+  setorderv(dt, "date")
+  dt[]
+}
+
+parse_bcra_series = function(json) {
+  freq = c(D = "daily", M = "monthly")[pluck_chr(json, "periodicidad")]
+  as.data.table(list(
+    key = map_int(json, "idVariable"),
+    title = pluck_chr(json, "descripcion"),
+    category = pluck_chr(json, "categoria"),
+    type = pluck_chr(json, "tipoSerie"),
+    freq = unname(fcoalesce(freq, pluck_chr(json, "periodicidad"))),
+    unit = pluck_chr(json, "unidadExpresion"),
+    currency = pluck_chr(json, "moneda"),
+    first_date = as.Date(pluck_chr(json, "primerFechaInformada"), "%Y-%m-%d"),
+    last_date = as.Date(pluck_chr(json, "ultFechaInformada"), "%Y-%m-%d"),
+    last_value = pluck_dbl(json, "ultValorInformado")
+  ))
+}
+
+parse_bcra_fx_rates = function(json) {
+  rates = map(json, "detalle")
+  n = lengths(rates)
+  rates = unlist(rates, recursive = FALSE)
+  dt = data.table(
+    date = as.Date(rep(pluck_chr(json, "fecha"), n), "%Y-%m-%d"),
+    currency = map_chr(rates, "codigoMoneda"),
+    name = trimws(pluck_chr(rates, "descripcion")),
+    rate = pluck_dbl(rates, "tipoCotizacion"),
+    usd_rate = pluck_dbl(rates, "tipoPase")
+  )
+  # the API repeats some early quotations
+  dt = unique(dt)
+  setorderv(dt, c("date", "currency"))
+  dt[]
 }
 
 parse_bcra_currencies = function(json) {

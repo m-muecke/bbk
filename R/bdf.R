@@ -133,6 +133,27 @@ bdf_dimension = function(dataset_id, lang = "en", api_key = bdf_key()) {
   parse_bdf_dimension(dt)
 }
 
+parse_bdf_data = function(dt) {
+  path_cols = grepv("^path_", names(dt))
+  dt[, (path_cols) := map(.SD, strsplit, ",", fixed = TRUE), .SDcols = path_cols]
+  json_cols = intersect("observations_attributes_and_values", names(dt))
+  dt[, (json_cols) := map(.SD, parse_bdf_json), .SDcols = json_cols]
+  dt[]
+}
+
+# the CSV export doubles the quotes of the JSON it embeds
+parse_bdf_json = function(x) {
+  map(gsub('""', '"', x, fixed = TRUE), jsonlite::fromJSON)
+}
+
+parse_bdf_dataset = function(dt) {
+  paths_cols = grepv("^paths_", names(dt))
+  dt[, (paths_cols) := map(.SD, strsplit, ",", fixed = TRUE), .SDcols = paths_cols]
+  codelist_cols = grepv("_codelists$", names(dt))
+  dt[, (codelist_cols) := map(.SD, parse_bdf_json), .SDcols = codelist_cols]
+  dt[]
+}
+
 parse_bdf_dimension = function(dt) {
   empty = data.table(id = character(), position = integer(), codelist = character())
   if (nrow(dt) == 0L || "dimensions_and_codelists" %nin% names(dt)) {
@@ -149,27 +170,6 @@ parse_bdf_dimension = function(dt) {
   )
 }
 
-parse_bdf_data = function(dt) {
-  path_cols = grepv("^path_", names(dt))
-  dt[, (path_cols) := map(.SD, strsplit, ",", fixed = TRUE), .SDcols = path_cols]
-  json_cols = intersect("observations_attributes_and_values", names(dt))
-  dt[, (json_cols) := map(.SD, parse_bdf_json), .SDcols = json_cols]
-  dt[]
-}
-
-parse_bdf_dataset = function(dt) {
-  paths_cols = grepv("^paths_", names(dt))
-  dt[, (paths_cols) := map(.SD, strsplit, ",", fixed = TRUE), .SDcols = paths_cols]
-  codelist_cols = grepv("_codelists$", names(dt))
-  dt[, (codelist_cols) := map(.SD, parse_bdf_json), .SDcols = codelist_cols]
-  dt[]
-}
-
-# the CSV export doubles the quotes of the JSON it embeds
-parse_bdf_json = function(x) {
-  map(gsub('""', '"', x, fixed = TRUE), jsonlite::fromJSON)
-}
-
 bdf = function(resource, ..., api_key = bdf_key()) {
   tf = tempfile()
   on.exit(unlink(tf), add = TRUE)
@@ -182,6 +182,10 @@ bdf = function(resource, ..., api_key = bdf_key()) {
   fread(file = tf, sep = ";")
 }
 
+bdf_key = function() {
+  get_api_key("BANQUEDEFRANCE_KEY")
+}
+
 bdf_error_body = function(resp) {
   if (resp_is_json(resp)) {
     json = resp_body_json(resp)
@@ -189,8 +193,4 @@ bdf_error_body = function(resp) {
     docs = "See docs at <https://webstat.banque-france.fr/en/pages/guide-migration-api>" # nolint
     c(msg, docs)
   }
-}
-
-bdf_key = function() {
-  get_api_key("BANQUEDEFRANCE_KEY")
 }

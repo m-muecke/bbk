@@ -44,6 +44,75 @@ nyfed_rates = function(rate = NULL, start_date = NULL, end_date = NULL) {
   parse_nyfed_rates(json, rate)
 }
 
+#' Fetch Federal Reserve Bank of New York (NY Fed) repo operations
+#'
+#' Retrieve the results of the repo and reverse repo operations that the Federal Reserve Bank of
+#' New York conducts from its Markets Data API.
+#'
+#' @inheritParams nyfed_rates
+#' @returns A [data.table::data.table()] with one row per operation and security type. The `date`
+#'   column holds the operation date and `operation_type` distinguishes repo from reverse repo
+#'   operations. Amounts are in US dollars and rates in percent. The `total_amt_submitted` and
+#'   `total_amt_accepted` columns hold the totals of the operation across its security types.
+#' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' nyfed_repo(start_date = "2024-01-01", end_date = "2024-01-31")
+#' }
+nyfed_repo = function(start_date = NULL, end_date = NULL) {
+  start_date = assert_dateish(start_date, null.ok = TRUE)
+  end_date = assert_dateish(end_date, null.ok = TRUE)
+
+  json = nyfed("rp/results/search.json", startDate = start_date %||% as.Date("1900-01-01"), endDate = end_date)
+  parse_nyfed_repo(json)
+}
+
+#' Fetch Federal Reserve Bank of New York (NY Fed) SOMA holdings
+#'
+#' Retrieve the securities that the Federal Reserve holds in its System Open Market Account (SOMA)
+#' from the Markets Data API of the Federal Reserve Bank of New York. The holdings are published
+#' weekly as of each Wednesday.
+#'
+#' @param type (`character(1)`)\cr
+#'   The holdings to query. One of:
+#'   * `"summary"`: the total holdings by security type on every weekly date.
+#'   * `"treasury"`: the individual Treasury securities held on `date`.
+#'   * `"agency"`: the individual agency debt and agency mortgage-backed securities held on `date`.
+#'
+#'   Default `"summary"`.
+#' @param date (`Date(1)` | `character(1)` | `NULL`)\cr
+#'   The weekly date of the holdings for `"treasury"` and `"agency"`. A date without a release
+#'   returns no rows. If `NULL`, the latest release is returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested holdings in US dollars.
+#' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' # weekly totals by security type
+#' nyfed_soma()
+#'
+#' # Treasury securities held in the latest release
+#' nyfed_soma("treasury")
+#' }
+nyfed_soma = function(type = "summary", date = NULL) {
+  assert_choice(type, c("summary", "treasury", "agency"))
+  date = assert_dateish(date, null.ok = TRUE)
+
+  if (type == "summary") {
+    if (!is.null(date)) {
+      stop("`date` is only supported for `type` \"treasury\" and \"agency\".", call. = FALSE)
+    }
+    return(parse_nyfed_soma(nyfed("soma/summary.json")$soma$summary, type))
+  }
+  date = date %||% as.Date(nyfed("soma/asofdates/latest.json")$soma$asOfDates[[1L]])
+  resource = if (type == "treasury") "tsy" else "agency"
+  json = nyfed(c("soma", resource, "get/asof", sprintf("%s.json", format(date))))
+  parse_nyfed_soma(json$soma$holdings, type)
+}
+
 parse_nyfed_rates = function(json, rate = NULL) {
   empty = nyfed_rates_empty(rate)
   if (length(json$refRates) == 0L) {
@@ -99,29 +168,16 @@ nyfed_rates_empty = function(rate = NULL) {
   dt[, cols, with = FALSE]
 }
 
-#' Fetch Federal Reserve Bank of New York (NY Fed) repo operations
-#'
-#' Retrieve the results of the repo and reverse repo operations that the Federal Reserve Bank of
-#' New York conducts from its Markets Data API.
-#'
-#' @inheritParams nyfed_rates
-#' @returns A [data.table::data.table()] with one row per operation and security type. The `date`
-#'   column holds the operation date and `operation_type` distinguishes repo from reverse repo
-#'   operations. Amounts are in US dollars and rates in percent. The `total_amt_submitted` and
-#'   `total_amt_accepted` columns hold the totals of the operation across its security types.
-#' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
-#' @family data
-#' @export
-#' @examplesIf curl::has_internet()
-#' \donttest{
-#' nyfed_repo(start_date = "2024-01-01", end_date = "2024-01-31")
-#' }
-nyfed_repo = function(start_date = NULL, end_date = NULL) {
-  start_date = assert_dateish(start_date, null.ok = TRUE)
-  end_date = assert_dateish(end_date, null.ok = TRUE)
+nyfed_names = function(x) {
+  sub("^percent_(?=.*(rate|percentile))", "", to_snake_case(x), perl = TRUE)
+}
 
-  json = nyfed("rp/results/search.json", startDate = start_date %||% as.Date("1900-01-01"), endDate = end_date)
-  parse_nyfed_repo(json)
+# the API marks missing numbers with "" or "NA"
+nyfed_as_numeric = function(x) {
+  if (is.character(x)) {
+    x[x %in% c("", "NA")] = NA_character_
+  }
+  as.numeric(x)
 }
 
 parse_nyfed_repo = function(json) {
@@ -180,50 +236,6 @@ nyfed_repo_empty = function() {
     weighted_average_rate = numeric(),
     percent_amt_at_stop_out = numeric()
   )
-}
-
-#' Fetch Federal Reserve Bank of New York (NY Fed) SOMA holdings
-#'
-#' Retrieve the securities that the Federal Reserve holds in its System Open Market Account (SOMA)
-#' from the Markets Data API of the Federal Reserve Bank of New York. The holdings are published
-#' weekly as of each Wednesday.
-#'
-#' @param type (`character(1)`)\cr
-#'   The holdings to query. One of:
-#'   * `"summary"`: the total holdings by security type on every weekly date.
-#'   * `"treasury"`: the individual Treasury securities held on `date`.
-#'   * `"agency"`: the individual agency debt and agency mortgage-backed securities held on `date`.
-#'
-#'   Default `"summary"`.
-#' @param date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   The weekly date of the holdings for `"treasury"` and `"agency"`. A date without a release
-#'   returns no rows. If `NULL`, the latest release is returned. Default `NULL`.
-#' @returns A [data.table::data.table()] with the requested holdings in US dollars.
-#' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
-#' @family data
-#' @export
-#' @examplesIf curl::has_internet()
-#' \donttest{
-#' # weekly totals by security type
-#' nyfed_soma()
-#'
-#' # Treasury securities held in the latest release
-#' nyfed_soma("treasury")
-#' }
-nyfed_soma = function(type = "summary", date = NULL) {
-  assert_choice(type, c("summary", "treasury", "agency"))
-  date = assert_dateish(date, null.ok = TRUE)
-
-  if (type == "summary") {
-    if (!is.null(date)) {
-      stop("`date` is only supported for `type` \"treasury\" and \"agency\".", call. = FALSE)
-    }
-    return(parse_nyfed_soma(nyfed("soma/summary.json")$soma$summary, type))
-  }
-  date = date %||% as.Date(nyfed("soma/asofdates/latest.json")$soma$asOfDates[[1L]])
-  resource = if (type == "treasury") "tsy" else "agency"
-  json = nyfed(c("soma", resource, "get/asof", sprintf("%s.json", format(date))))
-  parse_nyfed_soma(json$soma$holdings, type)
 }
 
 parse_nyfed_soma = function(json, type) {
@@ -285,18 +297,6 @@ nyfed_soma_empty = function(type) {
     )]
   }
   dt[]
-}
-
-# the API marks missing numbers with "" or "NA"
-nyfed_as_numeric = function(x) {
-  if (is.character(x)) {
-    x[x %in% c("", "NA")] = NA_character_
-  }
-  as.numeric(x)
-}
-
-nyfed_names = function(x) {
-  sub("^percent_(?=.*(rate|percentile))", "", to_snake_case(x), perl = TRUE)
 }
 
 nyfed = function(path, ...) {

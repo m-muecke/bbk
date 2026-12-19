@@ -37,18 +37,6 @@ sarb_data = function(key, start_date = NULL, end_date = NULL) {
   })
 }
 
-parse_sarb_data = function(json, key) {
-  dt = as.data.table(list(
-    date = as.Date(map_chr(json, "Period")),
-    key = key,
-    value = pluck_dbl(json, "Value"),
-    title = trimws(pluck_chr(json, "Timeseries")),
-    description = trimws(pluck_chr(json, "Description"))
-  ))
-  setorderv(dt, "date")
-  dt[]
-}
-
 #' Fetch South African Reserve Bank (SARB) rates
 #'
 #' Retrieve the latest value of selected interest rates, exchange rates, and price indices from
@@ -88,23 +76,6 @@ sarb_rates = function(type = "home") {
     fx_monthly = "HistoricalExchangeRatesMonthly"
   )
   parse_sarb_rates(sarb(resource))
-}
-
-parse_sarb_rates = function(json) {
-  as.data.table(list(
-    date = parse_sarb_date(map_chr(json, "Date")),
-    key = map_chr(json, "TimeseriesCode"),
-    value = pluck_dbl(json, "Value"),
-    title = trimws(map_chr(json, "Name")),
-    section = trimws(map_chr(json, "SectionName"))
-  ))
-}
-
-# monthly rates are labelled like "Nov, 2026" and dated at the end of the month elsewhere
-parse_sarb_date = function(x) {
-  first = with_time_locale("C", as.Date(sprintf("01 %s", x), "%d %b, %Y"))
-  last = as.Date(format(first + 31L, "%Y-%m-01")) - 1L
-  fcoalesce(last, as.Date(x, "%Y-%m-%d"))
 }
 
 #' Fetch South African Reserve Bank (SARB) economic indicators
@@ -152,18 +123,6 @@ sarb_indicators = function(type = "real") {
   parse_sarb_indicators(sarb(resource))
 }
 
-parse_sarb_indicators = function(json) {
-  as.data.table(list(
-    date = as.Date(map_chr(json, "ValueDate")),
-    key = map_chr(json, "TsCode"),
-    value = pluck_dbl(json, "TheValue"),
-    title = trimws(map_chr(json, "MeasureName")),
-    section = trimws(map_chr(json, "SectionName")),
-    unit = trimws(pluck_chr(json, "UnitOfMeasure")),
-    source = trimws(pluck_chr(json, "PublishingAgency"))
-  ))
-}
-
 #' Fetch South African Reserve Bank (SARB) releases
 #'
 #' Retrieve the data sets of the monthly release of selected data from the South African Reserve
@@ -181,15 +140,6 @@ parse_sarb_indicators = function(json) {
 #' }
 sarb_releases = function() {
   parse_sarb_releases(sarb("ReleaseOfSelectedData"))
-}
-
-parse_sarb_releases = function(json) {
-  data.table(
-    type = map_chr(json, "DataType"),
-    title = trimws(pluck_chr(json, "Indicator")),
-    date = parse_sarb_date(pluck_chr(json, "LatestDate")),
-    updated = as.Date(pluck_chr(json, "LastPeriod"), "%Y-%m-%d")
-  )
 }
 
 #' Fetch South African Reserve Bank (SARB) release data
@@ -216,6 +166,56 @@ sarb_release_data = function(type) {
   assert_string(type, min.chars = 1L)
   json = sarb("ReleaseOfSelectedData/MonthlyIndicators", toupper(type))
   parse_sarb_release_data(json)
+}
+
+parse_sarb_data = function(json, key) {
+  dt = as.data.table(list(
+    date = as.Date(map_chr(json, "Period")),
+    key = key,
+    value = pluck_dbl(json, "Value"),
+    title = trimws(pluck_chr(json, "Timeseries")),
+    description = trimws(pluck_chr(json, "Description"))
+  ))
+  setorderv(dt, "date")
+  dt[]
+}
+
+parse_sarb_rates = function(json) {
+  as.data.table(list(
+    date = parse_sarb_date(map_chr(json, "Date")),
+    key = map_chr(json, "TimeseriesCode"),
+    value = pluck_dbl(json, "Value"),
+    title = trimws(map_chr(json, "Name")),
+    section = trimws(map_chr(json, "SectionName"))
+  ))
+}
+
+# monthly rates are labelled like "Nov, 2026" and dated at the end of the month elsewhere
+parse_sarb_date = function(x) {
+  first = with_time_locale("C", as.Date(sprintf("01 %s", x), "%d %b, %Y"))
+  last = as.Date(format(first + 31L, "%Y-%m-01")) - 1L
+  fcoalesce(last, as.Date(x, "%Y-%m-%d"))
+}
+
+parse_sarb_indicators = function(json) {
+  as.data.table(list(
+    date = as.Date(map_chr(json, "ValueDate")),
+    key = map_chr(json, "TsCode"),
+    value = pluck_dbl(json, "TheValue"),
+    title = trimws(map_chr(json, "MeasureName")),
+    section = trimws(map_chr(json, "SectionName")),
+    unit = trimws(pluck_chr(json, "UnitOfMeasure")),
+    source = trimws(pluck_chr(json, "PublishingAgency"))
+  ))
+}
+
+parse_sarb_releases = function(json) {
+  data.table(
+    type = map_chr(json, "DataType"),
+    title = trimws(pluck_chr(json, "Indicator")),
+    date = parse_sarb_date(pluck_chr(json, "LatestDate")),
+    updated = as.Date(pluck_chr(json, "LastPeriod"), "%Y-%m-%d")
+  )
 }
 
 parse_sarb_release_data = function(json) {

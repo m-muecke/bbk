@@ -83,6 +83,124 @@ bdp_data = function(
   map_dtr(jsons, parse_bdp_data, .fill = TRUE)
 }
 
+#' Fetch Banco de Portugal (BdP) series metadata
+#'
+#' Retrieve metadata for one or more series from the BPstat API. This is useful to discover the
+#' `domain_id` and `dataset_id` needed for [bdp_data()].
+#'
+#' @param series_ids (`integer()`)\cr
+#'   One or more series IDs to look up.
+#' @param lang (`character(1)`)\cr
+#'   Language for labels, either `"en"` or `"pt"`.
+#' @returns A [data.table::data.table()] with series metadata including `domain_id` and
+#'   `dataset_id`.
+#' @source <https://bpstat.bportugal.pt/data/docs>
+#' @family metadata
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' bdp_series(12518356L)
+#' }
+bdp_series = function(series_ids, lang = "en") {
+  series_ids = assert_integerish(series_ids, lower = 1L, min.len = 1L, any.missing = FALSE, coerce = TRUE)
+  assert_choice(lang, c("en", "pt"))
+
+  json = bdp("series", lang = lang, series_ids = series_ids)
+  parse_bdp_series(json)
+}
+
+#' Fetch Banco de Portugal (BdP) datasets
+#'
+#' Retrieve the list of datasets for a given domain from the BPstat API.
+#'
+#' @inheritParams bdp_data
+#' @returns A [data.table::data.table()] with available datasets.
+#' @source <https://bpstat.bportugal.pt/data/docs>
+#' @family metadata
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' bdp_dataset(54L)
+#' }
+bdp_dataset = function(domain_id, lang = "en") {
+  domain_id = assert_count(domain_id, positive = TRUE, coerce = TRUE)
+  assert_choice(lang, c("en", "pt"))
+
+  req = bdp_request("domains", domain_id, "datasets", lang = lang)
+  items = req |>
+    req_perform_pages(bdp_next_req) |>
+    resps_data(\(resp) resp_body_json(resp)$link$item)
+  parse_bdp_dataset(items)
+}
+
+#' Fetch Banco de Portugal (BdP) dimensions
+#'
+#' Retrieve the list of dimensions for a given domain, or the categories within a single dimension.
+#'
+#' @inheritParams bdp_data
+#' @param dimension_id (`integer(1)` | `NULL`)\cr
+#'   Optional dimension ID. If `NULL`, all dimensions for the domain are returned. If specified,
+#'   the categories within that dimension are returned.
+#' @returns A [data.table::data.table()] with dimensions or categories.
+#' @source <https://bpstat.bportugal.pt/data/docs>
+#' @family metadata
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' bdp_dimension(54L)
+#' }
+bdp_dimension = function(domain_id, dimension_id = NULL, lang = "en") {
+  domain_id = assert_count(domain_id, positive = TRUE, coerce = TRUE)
+  dimension_id = assert_count(dimension_id, positive = TRUE, null.ok = TRUE, coerce = TRUE)
+  assert_choice(lang, c("en", "pt"))
+
+  if (is.null(dimension_id)) {
+    req = bdp_request("domains", domain_id, "dimensions", lang = lang)
+    items = req |>
+      req_perform_pages(bdp_next_req) |>
+      resps_data(\(resp) resp_body_json(resp)$link$item)
+    parse_bdp_dimension(items)
+  } else {
+    json = bdp("domains", domain_id, "dimensions", dimension_id, lang = lang)
+    parse_bdp_category(json)
+  }
+}
+
+#' Fetch Banco de Portugal (BdP) domains
+#'
+#' Retrieve the list of available statistical domains from the BPstat API, or details for a single
+#' domain.
+#'
+#' @param domain_id (`integer(1)` | `NULL`)\cr
+#'   Optional domain ID. If `NULL`, all domains are returned.
+#' @inheritParams bdp_series
+#' @returns A [data.table::data.table()] with available domains.
+#' @source <https://bpstat.bportugal.pt/data/docs>
+#' @family metadata
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' bdp_domain()
+#' }
+bdp_domain = function(domain_id = NULL, lang = "en") {
+  domain_id = assert_count(domain_id, positive = TRUE, null.ok = TRUE, coerce = TRUE)
+  assert_choice(lang, c("en", "pt"))
+
+  json = bdp("domains", domain_id, lang = lang)
+  if (!is.null(domain_id)) {
+    json = list(json)
+  }
+  parse_bdp_domain(json)
+}
+
+bdp_next_req = function(resp, req) {
+  next_url = resp_body_json(resp)$extension$next_page
+  if (is.null(next_url)) {
+    return()
+  }
+  req_url(req, next_url)
+}
+
 parse_bdp_data = function(json) {
   time_dim = json$role$time[[1L]]
   dates = bdp_category_ids(json$dimension[[time_dim]])
@@ -120,16 +238,6 @@ parse_bdp_data = function(json) {
   dt[]
 }
 
-bdp_data_empty = function() {
-  as.data.table(list(
-    date = as.Date(character()),
-    key = integer(),
-    value = numeric(),
-    freq = character(),
-    title = character()
-  ))
-}
-
 # the category index is either an array of ids or an object mapping id to position
 bdp_category_ids = function(dimension) {
   index = dimension$category$index
@@ -141,6 +249,16 @@ bdp_category_ids = function(dimension) {
   } else {
     names(index)[order(unlist(index, use.names = FALSE))]
   }
+}
+
+bdp_data_empty = function() {
+  as.data.table(list(
+    date = as.Date(character()),
+    key = integer(),
+    value = numeric(),
+    freq = character(),
+    title = character()
+  ))
 }
 
 # the offset of a series is its position in the grid spanned by the non-time dimensions
@@ -200,32 +318,6 @@ bdp_freq = function(dates) {
   }
 }
 
-#' Fetch Banco de Portugal (BdP) series metadata
-#'
-#' Retrieve metadata for one or more series from the BPstat API. This is useful to discover the
-#' `domain_id` and `dataset_id` needed for [bdp_data()].
-#'
-#' @param series_ids (`integer()`)\cr
-#'   One or more series IDs to look up.
-#' @param lang (`character(1)`)\cr
-#'   Language for labels, either `"en"` or `"pt"`.
-#' @returns A [data.table::data.table()] with series metadata including `domain_id` and
-#'   `dataset_id`.
-#' @source <https://bpstat.bportugal.pt/data/docs>
-#' @family metadata
-#' @export
-#' @examplesIf curl::has_internet()
-#' \donttest{
-#' bdp_series(12518356L)
-#' }
-bdp_series = function(series_ids, lang = "en") {
-  series_ids = assert_integerish(series_ids, lower = 1L, min.len = 1L, any.missing = FALSE, coerce = TRUE)
-  assert_choice(lang, c("en", "pt"))
-
-  json = bdp("series", lang = lang, series_ids = series_ids)
-  parse_bdp_series(json)
-}
-
 parse_bdp_series = function(json) {
   data.table(
     id = map_int(json, "id"),
@@ -238,38 +330,6 @@ parse_bdp_series = function(json) {
   )
 }
 
-#' Fetch Banco de Portugal (BdP) datasets
-#'
-#' Retrieve the list of datasets for a given domain from the BPstat API.
-#'
-#' @inheritParams bdp_data
-#' @returns A [data.table::data.table()] with available datasets.
-#' @source <https://bpstat.bportugal.pt/data/docs>
-#' @family metadata
-#' @export
-#' @examplesIf curl::has_internet()
-#' \donttest{
-#' bdp_dataset(54L)
-#' }
-bdp_dataset = function(domain_id, lang = "en") {
-  domain_id = assert_count(domain_id, positive = TRUE, coerce = TRUE)
-  assert_choice(lang, c("en", "pt"))
-
-  req = bdp_request("domains", domain_id, "datasets", lang = lang)
-  items = req |>
-    req_perform_pages(bdp_next_req) |>
-    resps_data(\(resp) resp_body_json(resp)$link$item)
-  parse_bdp_dataset(items)
-}
-
-bdp_next_req = function(resp, req) {
-  next_url = resp_body_json(resp)$extension$next_page
-  if (is.null(next_url)) {
-    return()
-  }
-  req_url(req, next_url)
-}
-
 parse_bdp_dataset = function(items) {
   data.table(
     id = map_chr(items, \(x) x$extension$id),
@@ -277,39 +337,6 @@ parse_bdp_dataset = function(items) {
     num_series = map_int(items, \(x) x$extension$num_series),
     obs_updated_at = parse_timestamp(map_chr(items, \(x) x$extension$obs_updated_at))
   )
-}
-
-#' Fetch Banco de Portugal (BdP) dimensions
-#'
-#' Retrieve the list of dimensions for a given domain, or the categories within a single dimension.
-#'
-#' @inheritParams bdp_data
-#' @param dimension_id (`integer(1)` | `NULL`)\cr
-#'   Optional dimension ID. If `NULL`, all dimensions for the domain are returned. If specified,
-#'   the categories within that dimension are returned.
-#' @returns A [data.table::data.table()] with dimensions or categories.
-#' @source <https://bpstat.bportugal.pt/data/docs>
-#' @family metadata
-#' @export
-#' @examplesIf curl::has_internet()
-#' \donttest{
-#' bdp_dimension(54L)
-#' }
-bdp_dimension = function(domain_id, dimension_id = NULL, lang = "en") {
-  domain_id = assert_count(domain_id, positive = TRUE, coerce = TRUE)
-  dimension_id = assert_count(dimension_id, positive = TRUE, null.ok = TRUE, coerce = TRUE)
-  assert_choice(lang, c("en", "pt"))
-
-  if (is.null(dimension_id)) {
-    req = bdp_request("domains", domain_id, "dimensions", lang = lang)
-    items = req |>
-      req_perform_pages(bdp_next_req) |>
-      resps_data(\(resp) resp_body_json(resp)$link$item)
-    parse_bdp_dimension(items)
-  } else {
-    json = bdp("domains", domain_id, "dimensions", dimension_id, lang = lang)
-    parse_bdp_category(json)
-  }
 }
 
 parse_bdp_dimension = function(items) {
@@ -326,33 +353,6 @@ parse_bdp_category = function(json) {
     id = as.integer(names(labels)),
     label = unlist(labels, use.names = FALSE)
   )
-}
-
-#' Fetch Banco de Portugal (BdP) domains
-#'
-#' Retrieve the list of available statistical domains from the BPstat API, or details for a single
-#' domain.
-#'
-#' @param domain_id (`integer(1)` | `NULL`)\cr
-#'   Optional domain ID. If `NULL`, all domains are returned.
-#' @inheritParams bdp_series
-#' @returns A [data.table::data.table()] with available domains.
-#' @source <https://bpstat.bportugal.pt/data/docs>
-#' @family metadata
-#' @export
-#' @examplesIf curl::has_internet()
-#' \donttest{
-#' bdp_domain()
-#' }
-bdp_domain = function(domain_id = NULL, lang = "en") {
-  domain_id = assert_count(domain_id, positive = TRUE, null.ok = TRUE, coerce = TRUE)
-  assert_choice(lang, c("en", "pt"))
-
-  json = bdp("domains", domain_id, lang = lang)
-  if (!is.null(domain_id)) {
-    json = list(json)
-  }
-  parse_bdp_domain(json)
 }
 
 parse_bdp_domain = function(json) {

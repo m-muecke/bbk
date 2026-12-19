@@ -50,25 +50,6 @@ banxico_data = function(series, start_date = NULL, end_date = NULL, api_key = ba
   parse_banxico_data(json)
 }
 
-parse_banxico_data = function(json) {
-  series = json$bmx$series
-  empty = as.data.table(list(date = as.Date(character()), key = character(), value = numeric()))
-  if (length(series) == 0L) {
-    return(empty)
-  }
-  map_dtr(series, function(s) {
-    datos = s$datos
-    if (length(datos) == 0L) {
-      return(empty)
-    }
-    as.data.table(list(
-      date = as.Date(map_chr(datos, "fecha"), "%d/%m/%Y"),
-      key = s$idSerie,
-      value = banxico_as_numeric(map_chr(datos, "dato"))
-    ))
-  })
-}
-
 #' Fetch Banco de México (Banxico) metadata
 #'
 #' Retrieve series metadata from the Banco de México Sistema de Información Económica (SIE) API.
@@ -90,6 +71,30 @@ banxico_metadata = function(series, api_key = banxico_key()) {
   ids = paste(series, collapse = ",")
   json = banxico(paste0("series/", ids), api_key = api_key)
   parse_banxico_metadata(json)
+}
+
+parse_banxico_data = function(json) {
+  series = json$bmx$series
+  empty = as.data.table(list(date = as.Date(character()), key = character(), value = numeric()))
+  if (length(series) == 0L) {
+    return(empty)
+  }
+  map_dtr(series, function(s) {
+    datos = s$datos
+    if (length(datos) == 0L) {
+      return(empty)
+    }
+    as.data.table(list(
+      date = as.Date(map_chr(datos, "fecha"), "%d/%m/%Y"),
+      key = s$idSerie,
+      value = banxico_as_numeric(map_chr(datos, "dato"))
+    ))
+  })
+}
+
+banxico_as_numeric = function(x) {
+  x[x == "N/E"] = NA_character_
+  as.numeric(gsub(",", "", x, fixed = TRUE))
 }
 
 parse_banxico_metadata = function(json) {
@@ -116,11 +121,6 @@ banxico_freq = function(x) {
     Anual = "annual"
   )
   fcoalesce(unname(freq[x]), x)
-}
-
-banxico_as_numeric = function(x) {
-  x[x == "N/E"] = NA_character_
-  as.numeric(gsub(",", "", x, fixed = TRUE))
 }
 
 banxico = function(resource, ..., api_key = banxico_key()) {

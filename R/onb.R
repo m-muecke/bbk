@@ -70,39 +70,6 @@ onb_data = function(
   parse_onb_data(xml)
 }
 
-parse_onb_data = function(xml) {
-  ns = xml2::xml_ns(xml)
-  datasets = xml2::xml_find_all(xml, ".//dataSet", ns)
-  if (length(datasets) == 0L) {
-    return(as.data.table(list(
-      date = as.Date(character()),
-      key = character(),
-      value = numeric(),
-      freq = character(),
-      title = character()
-    )))
-  }
-
-  dt = datasets |>
-    map_dtr(
-      function(x) {
-        obs = xml2::xml_find_all(x, ".//obs", ns)
-        attrs = xml2::xml_attrs(x)
-        attrs["freq"] = sdmx_freq(unname(attrs["freq"]))
-        dt = data.table(
-          date = parse_date(xml2::xml_attr(obs, "periode"), attrs[["freq"]]),
-          value = as.numeric(xml2::xml_attr(obs, "value"))
-        )
-        dt[, names(attrs) := as.list(attrs)]
-      },
-      .fill = TRUE
-    ) |>
-    setnames(to_snake_case) |>
-    setnames(c("pos", "pos_title"), c("key", "title")) |>
-    setcolorder(col_order, skip_absent = TRUE)
-  dt[]
-}
-
 #' Fetch Österreichische Nationalbank (OeNB) metadata
 #'
 #' @inheritParams onb_data
@@ -120,18 +87,6 @@ onb_metadata = function(hier_id, key, ..., lang = "en") {
 
   xml = onb(resource = "meta", hierid = hier_id, pos = key, lang = lang, ...)
   parse_onb_metadata(xml)
-}
-
-parse_onb_metadata = function(xml) {
-  meta = xml |> xml2::xml_find_all("meta") |> xml2::xml_children()
-  # <data_available> and <releases> hold repeated sub-elements rather than a scalar, and are
-  # dropped even when empty so that the columns do not depend on the series
-  nested = c("data_available", "releases")
-  meta = meta[xml2::xml_length(meta) == 0L & xml2::xml_name(meta) %nin% nested]
-  text = trimws(xml2::xml_text(meta))
-  text[text == "-"] = NA_character_
-  dt = setDT(setNames(as.list(text), xml2::xml_name(meta)))
-  dt[]
 }
 
 #' Fetch Österreichische Nationalbank (OeNB) data frequency
@@ -152,24 +107,6 @@ onb_frequency = function(hier_id, key, ..., lang = "en") {
 
   xml = onb(resource = "datafrequency", hierid = hier_id, pos = key, lang = lang, ...)
   parse_onb_frequency(xml)
-}
-
-parse_onb_frequency = function(xml) {
-  ns = xml2::xml_ns(xml)
-  dt = xml |>
-    xml2::xml_find_all(".//dataSet", ns) |>
-    map_dtr(
-      function(x) {
-        freq = x |> xml2::xml_find_all(".//periods", ns) |> xml2::xml_attr("frequency")
-        avail = x |> xml2::xml_find_all(".//periods/available", ns) |> xml2::xml_text()
-        dt = data.table(freq = freq, available = avail)
-        attrs = xml2::xml_attrs(x)
-        dt[, names(attrs) := as.list(attrs)]
-      },
-      .fill = TRUE
-    ) |>
-    setnames(\(x) sub("_code", "", tolower(x), fixed = TRUE))
-  dt
 }
 
 #' Fetch Österreichische Nationalbank (OeNB) table of contents
@@ -222,6 +159,69 @@ onb_dimension = function(hier_id, key, lang = "en") {
 
   xml = onb(resource = "content", hierid = hier_id, pos = key, lang = lang)
   parse_onb_dimension(xml)
+}
+
+parse_onb_data = function(xml) {
+  ns = xml2::xml_ns(xml)
+  datasets = xml2::xml_find_all(xml, ".//dataSet", ns)
+  if (length(datasets) == 0L) {
+    return(as.data.table(list(
+      date = as.Date(character()),
+      key = character(),
+      value = numeric(),
+      freq = character(),
+      title = character()
+    )))
+  }
+
+  dt = datasets |>
+    map_dtr(
+      function(x) {
+        obs = xml2::xml_find_all(x, ".//obs", ns)
+        attrs = xml2::xml_attrs(x)
+        attrs["freq"] = sdmx_freq(unname(attrs["freq"]))
+        dt = data.table(
+          date = parse_date(xml2::xml_attr(obs, "periode"), attrs[["freq"]]),
+          value = as.numeric(xml2::xml_attr(obs, "value"))
+        )
+        dt[, names(attrs) := as.list(attrs)]
+      },
+      .fill = TRUE
+    ) |>
+    setnames(to_snake_case) |>
+    setnames(c("pos", "pos_title"), c("key", "title")) |>
+    setcolorder(col_order, skip_absent = TRUE)
+  dt[]
+}
+
+parse_onb_metadata = function(xml) {
+  meta = xml |> xml2::xml_find_all("meta") |> xml2::xml_children()
+  # <data_available> and <releases> hold repeated sub-elements rather than a scalar, and are
+  # dropped even when empty so that the columns do not depend on the series
+  nested = c("data_available", "releases")
+  meta = meta[xml2::xml_length(meta) == 0L & xml2::xml_name(meta) %nin% nested]
+  text = trimws(xml2::xml_text(meta))
+  text[text == "-"] = NA_character_
+  dt = setDT(setNames(as.list(text), xml2::xml_name(meta)))
+  dt[]
+}
+
+parse_onb_frequency = function(xml) {
+  ns = xml2::xml_ns(xml)
+  dt = xml |>
+    xml2::xml_find_all(".//dataSet", ns) |>
+    map_dtr(
+      function(x) {
+        freq = x |> xml2::xml_find_all(".//periods", ns) |> xml2::xml_attr("frequency")
+        avail = x |> xml2::xml_find_all(".//periods/available", ns) |> xml2::xml_text()
+        dt = data.table(freq = freq, available = avail)
+        attrs = xml2::xml_attrs(x)
+        dt[, names(attrs) := as.list(attrs)]
+      },
+      .fill = TRUE
+    ) |>
+    setnames(\(x) sub("_code", "", tolower(x), fixed = TRUE))
+  dt
 }
 
 parse_onb_toc = function(xml) {

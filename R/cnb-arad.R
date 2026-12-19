@@ -183,26 +183,6 @@ cnb_snapshots = function(lang = "en", api_key = cnb_arad_key()) {
   cnb_arad("snapshots", api_key = api_key, lang = lang)
 }
 
-cnb_arad_metadata = function(resource, indicator_id, set_id, base_id, selection_id, lang, api_key) {
-  assert_character(indicator_id, min.chars = 1L, min.len = 1L, any.missing = FALSE, null.ok = TRUE)
-  assert_string(set_id, min.chars = 1L, null.ok = TRUE)
-  assert_string(base_id, min.chars = 1L, null.ok = TRUE)
-  assert_string(selection_id, min.chars = 1L, null.ok = TRUE)
-  assert_choice(lang, c("en", "cs"))
-  assert_string(api_key, min.chars = 1L)
-  indicator_id_list = cnb_arad_scope(indicator_id, set_id, base_id, selection_id)
-
-  cnb_arad(
-    resource,
-    api_key = api_key,
-    lang = lang,
-    indicator_id_list = indicator_id_list,
-    set_id = set_id,
-    base_id = base_id,
-    selection_id = selection_id
-  )
-}
-
 cnb_arad_scope = function(indicator_id, set_id, base_id, selection_id) {
   assert_one_of(indicator_id, set_id, base_id, selection_id)
   indicator_id %&&% paste(indicator_id, collapse = ",")
@@ -231,6 +211,26 @@ parse_cnb_data = function(dt) {
   dt[, cols, with = FALSE]
 }
 
+cnb_arad_metadata = function(resource, indicator_id, set_id, base_id, selection_id, lang, api_key) {
+  assert_character(indicator_id, min.chars = 1L, min.len = 1L, any.missing = FALSE, null.ok = TRUE)
+  assert_string(set_id, min.chars = 1L, null.ok = TRUE)
+  assert_string(base_id, min.chars = 1L, null.ok = TRUE)
+  assert_string(selection_id, min.chars = 1L, null.ok = TRUE)
+  assert_choice(lang, c("en", "cs"))
+  assert_string(api_key, min.chars = 1L)
+  indicator_id_list = cnb_arad_scope(indicator_id, set_id, base_id, selection_id)
+
+  cnb_arad(
+    resource,
+    api_key = api_key,
+    lang = lang,
+    indicator_id_list = indicator_id_list,
+    set_id = set_id,
+    base_id = base_id,
+    selection_id = selection_id
+  )
+}
+
 parse_cnb_dimension = function(dt) {
   if (nrow(dt) > 0L && "dim_rank" %in% names(dt)) {
     dim_rank = NULL
@@ -249,13 +249,13 @@ cnb_arad = function(resource, ..., api_key = cnb_arad_key()) {
   fread(text = body, sep = "|", colClasses = "character")
 }
 
+cnb_arad_key = function() {
+  get_api_key("CNB_ARAD_KEY")
+}
+
 cnb_arad_error_body = function(resp) {
   if (resp_is_json(resp)) {
     json = resp_body_json(resp)
     json$message$en %||% json$message$cs
   }
-}
-
-cnb_arad_key = function() {
-  get_api_key("CNB_ARAD_KEY")
 }

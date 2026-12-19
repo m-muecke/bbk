@@ -118,13 +118,6 @@ ecb_fx_rates = function(x = "latest") {
   dt[]
 }
 
-parse_ecb_fx_date = function(x) {
-  if (all(grepl("^\\d{4}-\\d{2}-\\d{2}$", x))) {
-    return(as.Date(x))
-  }
-  with_time_locale("C", as.Date(x, "%d %B %Y"))
-}
-
 #' @rdname ecb_fx_rates
 #' @export
 ecb_euro_rates = ecb_fx_rates
@@ -185,18 +178,6 @@ ecb_dimension = function(id) {
   sdmx_dimension(xml)
 }
 
-fetch_ecb_metadata = function(resource, xpath, agency = NULL, id = NULL) {
-  assert_string(agency, min.chars = 1L, null.ok = TRUE)
-  assert_string(id, min.chars = 1L, null.ok = TRUE)
-
-  agency = if (is.null(agency)) "all" else toupper(agency)
-  id = if (is.null(id)) "all" else toupper(id)
-  resource = paste(resource, agency, id, sep = "/")
-  xml = ecb(resource)
-  entries = xml2::xml_find_all(xml, xpath)
-  parse_ecb_metadata(entries)
-}
-
 parse_ecb_data = function(xml) {
   ns = xml2::xml_ns(xml)
   series = xml2::xml_find_all(xml, ".//generic:Series", ns)
@@ -218,6 +199,25 @@ parse_ecb_data = function(xml) {
   dt[]
 }
 
+parse_ecb_fx_date = function(x) {
+  if (all(grepl("^\\d{4}-\\d{2}-\\d{2}$", x))) {
+    return(as.Date(x))
+  }
+  with_time_locale("C", as.Date(x, "%d %B %Y"))
+}
+
+fetch_ecb_metadata = function(resource, xpath, agency = NULL, id = NULL) {
+  assert_string(agency, min.chars = 1L, null.ok = TRUE)
+  assert_string(id, min.chars = 1L, null.ok = TRUE)
+
+  agency = if (is.null(agency)) "all" else toupper(agency)
+  id = if (is.null(id)) "all" else toupper(id)
+  resource = paste(resource, agency, id, sep = "/")
+  xml = ecb(resource)
+  entries = xml2::xml_find_all(xml, xpath)
+  parse_ecb_metadata(entries)
+}
+
 parse_ecb_metadata = function(entries) {
   dt = sdmx_metadata(entries)
   dt[, let(agency = xml2::xml_attr(entries, "agencyID"))]
@@ -225,10 +225,10 @@ parse_ecb_metadata = function(entries) {
   dt[]
 }
 
-ecb_error_body = function(resp) {
-  c(sdmx_error_body(resp), "See docs at <https://data.ecb.europa.eu/help/api/status-codes>")
-}
-
 ecb = function(resource, ..., accept = NULL) {
   sdmx_request("https://data-api.ecb.europa.eu/service/", resource, ..., accept = accept, error_body = ecb_error_body)
+}
+
+ecb_error_body = function(resp) {
+  c(sdmx_error_body(resp), "See docs at <https://data.ecb.europa.eu/help/api/status-codes>")
 }

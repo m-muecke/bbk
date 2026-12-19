@@ -39,19 +39,6 @@ cnb_fx_rates = function(date = NULL, year = NULL, lang = "EN") {
   cnb_fx_add_names(dt, lang)
 }
 
-cnb_fx_add_names = function(dt, lang) {
-  if (nrow(dt) == 0L) {
-    return(dt)
-  }
-  dates = rev(unique(range(dt$date)))
-  lookup = dates |>
-    map_dtr(\(x) parse_cnb_fx_rates(cnb("exrates/daily", date = x, lang = lang)))
-  lookup = unique(lookup[, c("currency_code", "currency", "country")], by = "currency_code")
-  dt = lookup[dt, on = "currency_code"]
-  setcolorder(dt, c("date", "currency_code", "currency", "country", "amount", "rate"))
-  dt[]
-}
-
 #' Fetch Czech National Bank (CNB) PRIBOR rates
 #'
 #' Retrieve the Prague Interbank Offered Rate (PRIBOR) reference rates for all maturities from the
@@ -202,24 +189,6 @@ cnb_fx_averages = function(type = "monthly", currency = NULL, year = NULL) {
   parse_cnb_fx_averages(json, type)
 }
 
-parse_cnb_fx_averages = function(json, type) {
-  recs = json$averages
-  period = pluck_chr(recs, "month")
-  # periods are labelled like "JAN" or "JAN_TO_MAR"
-  pattern = if (type == "cumulative") "^.*_" else "_.*$"
-  month = match(sub(pattern, "", period), toupper(month.abb))
-  year = pluck_int(recs, "year")
-  dt = data.table(
-    date = as.Date(sprintf("%d-%02d-01", year, month), "%Y-%m-%d"),
-    period = period,
-    currency_code = pluck_chr(recs, "currencyCode"),
-    amount = pluck_int(recs, "amount"),
-    rate = pluck_dbl(recs, "average")
-  )
-  setorderv(dt, c("currency_code", "date"))
-  dt[]
-}
-
 #' Fetch Czech National Bank (CNB) forward exchange rates
 #'
 #' Retrieve the forward points of the Czech koruna against the euro and the US dollar from the CNB
@@ -261,16 +230,6 @@ cnb_fx_forwards = function(date = NULL, year = NULL) {
   dt[date >= start]
 }
 
-parse_cnb_fx_forwards = function(json) {
-  recs = json$forwardPoints
-  data.table(
-    date = as.Date(map_chr(recs, "validFor"), "%Y-%m-%d"),
-    currency_pair = pluck_chr(recs, "ccyPair"),
-    maturity = pluck_chr(recs, "maturity"),
-    forward_points = pluck_dbl(recs, "forwardPoints")
-  )
-}
-
 #' Fetch Czech National Bank (CNB) open market operations
 #'
 #' Retrieve the results of the open market operations of the Czech National Bank, such as its repo
@@ -304,6 +263,121 @@ cnb_omo = function(date = NULL, year = NULL) {
   parse_cnb_omo(json)
 }
 
+#' Fetch Czech National Bank (CNB) short-term bond prices
+#'
+#' Retrieve the average prices of the securities registered in the Short-Term Bond System (SKD),
+#' such as Treasury bills, from the CNB API.
+#'
+#' @param date (`character(1)` | `Date(1)` | `NULL`)\cr
+#'   The date to query. If `NULL`, the latest available prices are returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with one row per security. The `date` column holds the
+#'   settlement date, `average_price_to_value` the average price in percent of the nominal value,
+#'   and the nominal values are in Czech koruna.
+#' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' cnb_skd()
+#' }
+cnb_skd = function(date = NULL) {
+  date = assert_dateish(date, null.ok = TRUE)
+
+  json = cnb("skd/daily", date = date)
+  parse_cnb_skd(json)
+}
+
+parse_cnb_fx_rates = function(json) {
+  if (length(json$rates) == 0L) {
+    return(data.table(
+      date = as.Date(character()),
+      currency_code = character(),
+      currency = character(),
+      country = character(),
+      amount = integer(),
+      rate = numeric()
+    ))
+  }
+
+  dt = json$rates |>
+    rbindlist(fill = TRUE) |>
+    setnames(to_snake_case) |>
+    setnames("valid_for", "date")
+  dt[, let(date = as.Date(date))]
+  cols = c("date", "currency_code", "currency", "country", "amount", "rate")
+  dt[, intersect(cols, names(dt)), with = FALSE]
+}
+
+cnb_fx_add_names = function(dt, lang) {
+  if (nrow(dt) == 0L) {
+    return(dt)
+  }
+  dates = rev(unique(range(dt$date)))
+  lookup = dates |>
+    map_dtr(\(x) parse_cnb_fx_rates(cnb("exrates/daily", date = x, lang = lang)))
+  lookup = unique(lookup[, c("currency_code", "currency", "country")], by = "currency_code")
+  dt = lookup[dt, on = "currency_code"]
+  setcolorder(dt, c("date", "currency_code", "currency", "country", "amount", "rate"))
+  dt[]
+}
+
+parse_cnb_pribor = function(json) {
+  if (length(json$pribs) == 0L) {
+    return(data.table(date = as.Date(character()), period = character(), pribor = numeric()))
+  }
+
+  dt = json$pribs |>
+    map_dtr(keep_scalars, .fill = TRUE) |>
+    setnames(to_snake_case) |>
+    setnames("valid_for", "date")
+  dt[, let(date = as.Date(date))]
+  dt[, c("date", "period", "pribor")]
+}
+
+parse_cnb_czeonia = function(json) {
+  recs = json$rates %||% json$czeoniaDaily
+  if (!is.null(recs$rate)) {
+    recs = list(recs)
+  }
+  if (length(recs) == 0L) {
+    return(data.table(date = as.Date(character()), czeonia = numeric(), volume = integer()))
+  }
+
+  dt = recs |>
+    map_dtr(keep_scalars, .fill = TRUE) |>
+    setnames(c("validFor", "rate", "volumeInCZKmio"), c("date", "czeonia", "volume"), skip_absent = TRUE)
+  dt[, let(date = as.Date(date))]
+  dt[, intersect(c("date", "czeonia", "volume"), names(dt)), with = FALSE]
+}
+
+parse_cnb_fx_averages = function(json, type) {
+  recs = json$averages
+  period = pluck_chr(recs, "month")
+  # periods are labelled like "JAN" or "JAN_TO_MAR"
+  pattern = if (type == "cumulative") "^.*_" else "_.*$"
+  month = match(sub(pattern, "", period), toupper(month.abb))
+  year = pluck_int(recs, "year")
+  dt = data.table(
+    date = as.Date(sprintf("%d-%02d-01", year, month), "%Y-%m-%d"),
+    period = period,
+    currency_code = pluck_chr(recs, "currencyCode"),
+    amount = pluck_int(recs, "amount"),
+    rate = pluck_dbl(recs, "average")
+  )
+  setorderv(dt, c("currency_code", "date"))
+  dt[]
+}
+
+parse_cnb_fx_forwards = function(json) {
+  recs = json$forwardPoints
+  data.table(
+    date = as.Date(map_chr(recs, "validFor"), "%Y-%m-%d"),
+    currency_pair = pluck_chr(recs, "ccyPair"),
+    maturity = pluck_chr(recs, "maturity"),
+    forward_points = pluck_dbl(recs, "forwardPoints")
+  )
+}
+
 parse_cnb_omo = function(json) {
   empty = data.table(
     date = as.Date(character()),
@@ -335,30 +409,6 @@ parse_cnb_omo = function(json) {
   fill_schema(dt, empty)
 }
 
-#' Fetch Czech National Bank (CNB) short-term bond prices
-#'
-#' Retrieve the average prices of the securities registered in the Short-Term Bond System (SKD),
-#' such as Treasury bills, from the CNB API.
-#'
-#' @param date (`character(1)` | `Date(1)` | `NULL`)\cr
-#'   The date to query. If `NULL`, the latest available prices are returned. Default `NULL`.
-#' @returns A [data.table::data.table()] with one row per security. The `date` column holds the
-#'   settlement date, `average_price_to_value` the average price in percent of the nominal value,
-#'   and the nominal values are in Czech koruna.
-#' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
-#' @family data
-#' @export
-#' @examplesIf curl::has_internet()
-#' \donttest{
-#' cnb_skd()
-#' }
-cnb_skd = function(date = NULL) {
-  date = assert_dateish(date, null.ok = TRUE)
-
-  json = cnb("skd/daily", date = date)
-  parse_cnb_skd(json)
-}
-
 parse_cnb_skd = function(json) {
   recs = json$skds
   num = \(field) as.numeric(map_chr(recs, \(x) as.character(x[[field]] %||% NA)))
@@ -371,56 +421,6 @@ parse_cnb_skd = function(json) {
     average_price_to_value = num("averagePriceToValue"),
     nominal_value_of_settlement = num("nominalValueOfSettlementCZK")
   )
-}
-
-parse_cnb_czeonia = function(json) {
-  recs = json$rates %||% json$czeoniaDaily
-  if (!is.null(recs$rate)) {
-    recs = list(recs)
-  }
-  if (length(recs) == 0L) {
-    return(data.table(date = as.Date(character()), czeonia = numeric(), volume = integer()))
-  }
-
-  dt = recs |>
-    map_dtr(keep_scalars, .fill = TRUE) |>
-    setnames(c("validFor", "rate", "volumeInCZKmio"), c("date", "czeonia", "volume"), skip_absent = TRUE)
-  dt[, let(date = as.Date(date))]
-  dt[, intersect(c("date", "czeonia", "volume"), names(dt)), with = FALSE]
-}
-
-parse_cnb_fx_rates = function(json) {
-  if (length(json$rates) == 0L) {
-    return(data.table(
-      date = as.Date(character()),
-      currency_code = character(),
-      currency = character(),
-      country = character(),
-      amount = integer(),
-      rate = numeric()
-    ))
-  }
-
-  dt = json$rates |>
-    rbindlist(fill = TRUE) |>
-    setnames(to_snake_case) |>
-    setnames("valid_for", "date")
-  dt[, let(date = as.Date(date))]
-  cols = c("date", "currency_code", "currency", "country", "amount", "rate")
-  dt[, intersect(cols, names(dt)), with = FALSE]
-}
-
-parse_cnb_pribor = function(json) {
-  if (length(json$pribs) == 0L) {
-    return(data.table(date = as.Date(character()), period = character(), pribor = numeric()))
-  }
-
-  dt = json$pribs |>
-    map_dtr(keep_scalars, .fill = TRUE) |>
-    setnames(to_snake_case) |>
-    setnames("valid_for", "date")
-  dt[, let(date = as.Date(date))]
-  dt[, c("date", "period", "pribor")]
 }
 
 cnb = function(resource, ...) {

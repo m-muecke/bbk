@@ -175,6 +175,45 @@ bbk_dimension = function(id) {
   sdmx_dimension(xml, ns_prefix = "structure")
 }
 
+parse_bbk_data = function(xml) {
+  ns = xml2::xml_ns(xml)
+  series = xml2::xml_find_all(xml, ".//generic:Series", ns)
+  dt = map_dtr(
+    series,
+    function(x) {
+      data = c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns))
+      nms = names(data)
+      nms = sub("^bbk_(seis_)?", "", nms)
+      nms = sub("^std_", "", nms)
+      has_eng = paste0(nms, "_eng") %in% nms
+      for (i in which(has_eng)) {
+        j = match(paste0(nms[[i]], "_eng"), nms)
+        if (is.na(data[[j]])) {
+          data[[j]] = data[[i]]
+        }
+      }
+      data = data[!has_eng]
+      nms = sub("_eng$", "", nms[!has_eng])
+      # fmt: skip
+      nms = fcase(
+        nms == "id", "key",
+        nms == "web_category", "category",
+        default = nms
+      )
+      names(data) = nms
+
+      data$freq = sdmx_freq(data$time_format)
+      data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
+      as.data.table(data)
+    },
+    .fill = TRUE
+  )
+  decimals = NULL
+  dt[, let(decimals = as.integer(decimals))]
+  setcolorder(dt, col_order, skip_absent = TRUE)
+  dt[]
+}
+
 parse_bbk_series = function(body, key) {
   td = tempfile()
   dir.create(td)
@@ -229,45 +268,6 @@ parse_bbk_series = function(body, key) {
   dt[]
 }
 
-parse_bbk_data = function(xml) {
-  ns = xml2::xml_ns(xml)
-  series = xml2::xml_find_all(xml, ".//generic:Series", ns)
-  dt = map_dtr(
-    series,
-    function(x) {
-      data = c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns))
-      nms = names(data)
-      nms = sub("^bbk_(seis_)?", "", nms)
-      nms = sub("^std_", "", nms)
-      has_eng = paste0(nms, "_eng") %in% nms
-      for (i in which(has_eng)) {
-        j = match(paste0(nms[[i]], "_eng"), nms)
-        if (is.na(data[[j]])) {
-          data[[j]] = data[[i]]
-        }
-      }
-      data = data[!has_eng]
-      nms = sub("_eng$", "", nms[!has_eng])
-      # fmt: skip
-      nms = fcase(
-        nms == "id", "key",
-        nms == "web_category", "category",
-        default = nms
-      )
-      names(data) = nms
-
-      data$freq = sdmx_freq(data$time_format)
-      data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
-      as.data.table(data)
-    },
-    .fill = TRUE
-  )
-  decimals = NULL
-  dt[, let(decimals = as.integer(decimals))]
-  setcolorder(dt, col_order, skip_absent = TRUE)
-  dt[]
-}
-
 fetch_bbk_metadata = function(resource, xpath, id = NULL, lang = "en") {
   assert_choice(lang, c("en", "de"))
   assert_string(id, min.chars = 1L, null.ok = TRUE)
@@ -278,16 +278,16 @@ fetch_bbk_metadata = function(resource, xpath, id = NULL, lang = "en") {
   sdmx_metadata(entries, lang, ns_prefix = "common")
 }
 
+bbk_base_url = "https://api.statistiken.bundesbank.de/rest"
+
+bbk = function(resource, ..., accept = NULL) {
+  sdmx_request(bbk_base_url, resource, ..., accept = accept, error_body = bbk_error_body)
+}
+
 bbk_error_body = function(resp) {
   if (resp_is_json(resp)) {
     msg = resp_body_json(resp)$title
     docs = "See docs at <https://api.statistiken.bundesbank.de/doc/index.html>" # nolint
     c(msg, docs)
   }
-}
-
-bbk_base_url = "https://api.statistiken.bundesbank.de/rest"
-
-bbk = function(resource, ..., accept = NULL) {
-  sdmx_request(bbk_base_url, resource, ..., accept = accept, error_body = bbk_error_body)
 }

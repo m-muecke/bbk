@@ -50,11 +50,6 @@ boj_data = function(db, code, start_date = NULL, end_date = NULL, lang = "en") {
   parse_boj_data(series)
 }
 
-boj_next_position = function(resp) {
-  pos = resp_body_json(resp)$NEXTPOSITION
-  if (length(pos) == 0L) NULL else pos
-}
-
 #' Fetch Bank of Japan (BoJ) metadata
 #'
 #' Retrieve series metadata from the Bank of Japan Statistics API.
@@ -77,6 +72,21 @@ boj_metadata = function(db, lang = "en") {
 
   json = boj("getMetadata", db = toupper(db), lang = lang)
   parse_boj_metadata(json$RESULTSET)
+}
+
+assert_boj_date = function(x, .var.name = vname(x)) {
+  assert(
+    check_null(x),
+    check_string(x, min.chars = 4L, pattern = "^\\d+$"),
+    check_count(x, positive = TRUE),
+    .var.name = .var.name
+  )
+  invisible(x)
+}
+
+boj_next_position = function(resp) {
+  pos = resp_body_json(resp)$NEXTPOSITION
+  if (length(pos) == 0L) NULL else pos
 }
 
 parse_boj_data = function(series) {
@@ -105,33 +115,6 @@ parse_boj_data = function(series) {
       unit = x$UNIT %||% x$UNIT_J %||% NA_character_
     ))
     na.omit(dt, cols = "value")
-  })
-  dt[]
-}
-
-parse_boj_metadata = function(series) {
-  if (length(series) == 0L) {
-    return(data.table(
-      code = character(),
-      name = character(),
-      unit = character(),
-      frequency = character(),
-      category = character()
-    ))
-  }
-
-  dt = map_dtr(series, function(x) {
-    code = x$SERIES_CODE
-    if (is.null(code) || !nzchar(code)) {
-      return()
-    }
-    data.table(
-      code = code,
-      name = x$NAME_OF_TIME_SERIES %||% x$NAME_OF_TIME_SERIES_J %||% NA_character_,
-      unit = x$UNIT %||% x$UNIT_J %||% NA_character_,
-      frequency = x$FREQUENCY %||% NA_character_,
-      category = x$CATEGORY %||% x$CATEGORY_J %||% NA_character_
-    )
   })
   dt[]
 }
@@ -182,20 +165,37 @@ boj_freq = function(freq) {
   )
 }
 
-assert_boj_date = function(x, .var.name = vname(x)) {
-  assert(
-    check_null(x),
-    check_string(x, min.chars = 4L, pattern = "^\\d+$"),
-    check_count(x, positive = TRUE),
-    .var.name = .var.name
-  )
-  invisible(x)
+parse_boj_metadata = function(series) {
+  if (length(series) == 0L) {
+    return(data.table(
+      code = character(),
+      name = character(),
+      unit = character(),
+      frequency = character(),
+      category = character()
+    ))
+  }
+
+  dt = map_dtr(series, function(x) {
+    code = x$SERIES_CODE
+    if (is.null(code) || !nzchar(code)) {
+      return()
+    }
+    data.table(
+      code = code,
+      name = x$NAME_OF_TIME_SERIES %||% x$NAME_OF_TIME_SERIES_J %||% NA_character_,
+      unit = x$UNIT %||% x$UNIT_J %||% NA_character_,
+      frequency = x$FREQUENCY %||% NA_character_,
+      category = x$CATEGORY %||% x$CATEGORY_J %||% NA_character_
+    )
+  })
+  dt[]
 }
 
-boj_error_body = function(resp) {
-  if (resp_is_json(resp)) {
-    resp_body_json(resp)$MESSAGE
-  }
+boj = function(resource, ...) {
+  boj_request(resource, ...) |>
+    req_perform() |>
+    resp_body_json()
 }
 
 boj_request = function(resource, ...) {
@@ -205,8 +205,8 @@ boj_request = function(resource, ...) {
     req_error(body = boj_error_body)
 }
 
-boj = function(resource, ...) {
-  boj_request(resource, ...) |>
-    req_perform() |>
-    resp_body_json()
+boj_error_body = function(resp) {
+  if (resp_is_json(resp)) {
+    resp_body_json(resp)$MESSAGE
+  }
 }

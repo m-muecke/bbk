@@ -72,74 +72,6 @@ srb_series = function(type = "series", api_key = srb_key()) {
   )
 }
 
-parse_srb_forecast_series = function(json) {
-  empty = data.table(
-    series_id = character(),
-    decimals = integer(),
-    start_date = as.Date(character()),
-    description = character(),
-    source_agency = character(),
-    unit = character(),
-    note = character()
-  )
-  start_date = NULL
-  dt = map_dtr(json$data, function(x) {
-    c(list(series_id = x$series_id), map(x$metadata, \(v) v %||% NA_character_))
-  })
-  if (nrow(dt) == 0L) {
-    return(empty)
-  }
-  dt[, let(start_date = as.Date(start_date))]
-  fill_schema(dt, empty)
-}
-
-parse_srb_data = function(json, series) {
-  if (length(json) == 0L) {
-    return(as.data.table(list(date = as.Date(character()), key = character(), value = numeric())))
-  }
-  value = NULL
-  dt = rbindlist(json)
-  dt[, let(
-    date = as.Date(date),
-    key = toupper(series),
-    value = as.numeric(value)
-  )]
-  setcolorder(dt, c("date", "key", "value"))
-  dt[]
-}
-
-parse_srb_series = function(json) {
-  dt = json |>
-    map_dtr(\(x) map(x, \(v) v %||% NA_character_)) |>
-    setnames(to_snake_case)
-  dt[]
-}
-
-parse_srb_groups = function(json) {
-  if (!is.null(json$groupId)) {
-    json = list(json)
-  }
-
-  flatten_groups = function(groups) {
-    res = list()
-    for (g in groups) {
-      children = g$childGroups
-      g$childGroups = NULL
-      res = c(res, list(map(g, \(v) v %||% NA_character_)))
-      if (length(children) > 0L) {
-        res = c(res, flatten_groups(children))
-      }
-    }
-    res
-  }
-
-  dt = json |>
-    flatten_groups() |>
-    rbindlist() |>
-    setnames(to_snake_case)
-  dt[]
-}
-
 #' Fetch Sveriges Riksbank (SRb) cross rates
 #'
 #' Compute cross exchange rates between two currency series from the Sveriges Riksbank SWEA API.
@@ -195,23 +127,6 @@ srb_calendar = function(start_date, end_date = NULL, api_key = srb_key()) {
 
   json = srb("CalendarDays", format(start_date), end_date %&&% format(end_date), api_key = api_key)
   parse_srb_calendar(json)
-}
-
-parse_srb_calendar = function(json) {
-  if (length(json) == 0L) {
-    return(data.table(
-      calendar_date = as.Date(character()),
-      swedish_bankday = logical(),
-      week_year = integer(),
-      week_number = integer(),
-      quarter_number = integer(),
-      ultimo = logical()
-    ))
-  }
-  dt = setnames(rbindlist(json), to_snake_case)
-  calendar_date = NULL
-  dt[, let(calendar_date = as.Date(calendar_date))]
-  dt[]
 }
 
 #' Fetch Sveriges Riksbank (SRb) SWESTR rates
@@ -270,6 +185,133 @@ srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL, api
   parse_srb_swestr(json, series)
 }
 
+#' Fetch Sveriges Riksbank (SRb) forecasts
+#'
+#' Retrieve the forecasts and outcomes that the Riksbank publishes with its monetary policy
+#' decisions from the Sveriges Riksbank monetary policy data API. Each policy round has its own
+#' vintage of a series, which holds the outcomes known at the time and the forecast made from
+#' them.
+#'
+#' @param series (`character(1)`)\cr
+#'   The series ID to query (e.g., `"SEQGDPNAYCA"` for GDP growth). See `srb_series("forecasts")`
+#'   for available series.
+#' @param policy_round (`character(1)` | `NULL`)\cr
+#'   The policy round to query, as the year and the number of the round in that year (e.g.,
+#'   `"2024:3"`). If `NULL`, all policy rounds are returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested data. The `policy_round` and
+#'   `policy_round_date` columns identify the vintage, and `forecast` is `TRUE` for observations
+#'   after its `cutoff_date`, which are forecasts rather than outcomes. A `series` or
+#'   `policy_round` that the Riksbank doesn't know returns no rows.
+#' @source <https://developer.api.riksbank.se/>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' # GDP growth forecast of one policy round
+#' srb_forecasts("SEQGDPNAYCA", policy_round = "2024:3")
+#'
+#' # policy rate forecasts of all policy rounds
+#' srb_forecasts("SEQRATENAYNA")
+#' }
+srb_forecasts = function(series, policy_round = NULL) {
+  assert_string(series, min.chars = 1L)
+  assert_string(policy_round, pattern = "^\\d{4}:\\d+$", null.ok = TRUE)
+
+  # the API rejects a percent-encoded colon
+  json = srb_query(
+    srb_policy_url,
+    "forecasts",
+    series = toupper(series),
+    policy_round_name = policy_round %&&% I(policy_round)
+  )
+  parse_srb_forecasts(json)
+}
+
+parse_srb_data = function(json, series) {
+  if (length(json) == 0L) {
+    return(as.data.table(list(date = as.Date(character()), key = character(), value = numeric())))
+  }
+  value = NULL
+  dt = rbindlist(json)
+  dt[, let(
+    date = as.Date(date),
+    key = toupper(series),
+    value = as.numeric(value)
+  )]
+  setcolorder(dt, c("date", "key", "value"))
+  dt[]
+}
+
+parse_srb_series = function(json) {
+  dt = json |>
+    map_dtr(\(x) map(x, \(v) v %||% NA_character_)) |>
+    setnames(to_snake_case)
+  dt[]
+}
+
+parse_srb_groups = function(json) {
+  if (!is.null(json$groupId)) {
+    json = list(json)
+  }
+
+  flatten_groups = function(groups) {
+    res = list()
+    for (g in groups) {
+      children = g$childGroups
+      g$childGroups = NULL
+      res = c(res, list(map(g, \(v) v %||% NA_character_)))
+      if (length(children) > 0L) {
+        res = c(res, flatten_groups(children))
+      }
+    }
+    res
+  }
+
+  dt = json |>
+    flatten_groups() |>
+    rbindlist() |>
+    setnames(to_snake_case)
+  dt[]
+}
+
+parse_srb_forecast_series = function(json) {
+  empty = data.table(
+    series_id = character(),
+    decimals = integer(),
+    start_date = as.Date(character()),
+    description = character(),
+    source_agency = character(),
+    unit = character(),
+    note = character()
+  )
+  start_date = NULL
+  dt = map_dtr(json$data, function(x) {
+    c(list(series_id = x$series_id), map(x$metadata, \(v) v %||% NA_character_))
+  })
+  if (nrow(dt) == 0L) {
+    return(empty)
+  }
+  dt[, let(start_date = as.Date(start_date))]
+  fill_schema(dt, empty)
+}
+
+parse_srb_calendar = function(json) {
+  if (length(json) == 0L) {
+    return(data.table(
+      calendar_date = as.Date(character()),
+      swedish_bankday = logical(),
+      week_year = integer(),
+      week_number = integer(),
+      quarter_number = integer(),
+      ultimo = logical()
+    ))
+  }
+  dt = setnames(rbindlist(json), to_snake_case)
+  calendar_date = NULL
+  dt[, let(calendar_date = as.Date(calendar_date))]
+  dt[]
+}
+
 parse_srb_swestr = function(json, series) {
   if (length(json) == 0L) {
     return(srb_swestr_empty(series))
@@ -315,48 +357,6 @@ srb_swestr_empty = function(series) {
   dt[]
 }
 
-#' Fetch Sveriges Riksbank (SRb) forecasts
-#'
-#' Retrieve the forecasts and outcomes that the Riksbank publishes with its monetary policy
-#' decisions from the Sveriges Riksbank monetary policy data API. Each policy round has its own
-#' vintage of a series, which holds the outcomes known at the time and the forecast made from
-#' them.
-#'
-#' @param series (`character(1)`)\cr
-#'   The series ID to query (e.g., `"SEQGDPNAYCA"` for GDP growth). See `srb_series("forecasts")`
-#'   for available series.
-#' @param policy_round (`character(1)` | `NULL`)\cr
-#'   The policy round to query, as the year and the number of the round in that year (e.g.,
-#'   `"2024:3"`). If `NULL`, all policy rounds are returned. Default `NULL`.
-#' @returns A [data.table::data.table()] with the requested data. The `policy_round` and
-#'   `policy_round_date` columns identify the vintage, and `forecast` is `TRUE` for observations
-#'   after its `cutoff_date`, which are forecasts rather than outcomes. A `series` or
-#'   `policy_round` that the Riksbank doesn't know returns no rows.
-#' @source <https://developer.api.riksbank.se/>
-#' @family data
-#' @export
-#' @examplesIf curl::has_internet()
-#' \donttest{
-#' # GDP growth forecast of one policy round
-#' srb_forecasts("SEQGDPNAYCA", policy_round = "2024:3")
-#'
-#' # policy rate forecasts of all policy rounds
-#' srb_forecasts("SEQRATENAYNA")
-#' }
-srb_forecasts = function(series, policy_round = NULL) {
-  assert_string(series, min.chars = 1L)
-  assert_string(policy_round, pattern = "^\\d{4}:\\d+$", null.ok = TRUE)
-
-  # the API rejects a percent-encoded colon
-  json = srb_query(
-    srb_policy_url,
-    "forecasts",
-    series = toupper(series),
-    policy_round_name = policy_round %&&% I(policy_round)
-  )
-  parse_srb_forecasts(json)
-}
-
 parse_srb_forecasts = function(json) {
   dt = map_dtr(json$data, function(x) {
     # a single policy round is returned as one vintage rather than a list of them
@@ -396,6 +396,18 @@ parse_srb_forecasts = function(json) {
   dt[]
 }
 
+srb = function(..., api_key = NULL) {
+  resp = base_request("https://api.riksbank.se/swea/v1") |>
+    req_url_path_append(...) |>
+    req_headers_redacted(`Ocp-Apim-Subscription-Key` = api_key) |>
+    req_error(body = srb_error_body) |>
+    req_perform()
+  if (!resp_has_body(resp)) {
+    return(list())
+  }
+  resp_body_json(resp)
+}
+
 srb_policy_url = "https://api.riksbank.se/monetary_policy_data/v1"
 
 # the SWESTR and monetary policy data APIs answer 404 without a body when nothing matches, and the
@@ -418,18 +430,6 @@ srb_is_error = function(resp) {
     return(FALSE)
   }
   resp_is_error(resp)
-}
-
-srb = function(..., api_key = NULL) {
-  resp = base_request("https://api.riksbank.se/swea/v1") |>
-    req_url_path_append(...) |>
-    req_headers_redacted(`Ocp-Apim-Subscription-Key` = api_key) |>
-    req_error(body = srb_error_body) |>
-    req_perform()
-  if (!resp_has_body(resp)) {
-    return(list())
-  }
-  resp_body_json(resp)
 }
 
 srb_key = function() {

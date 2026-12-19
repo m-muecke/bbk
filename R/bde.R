@@ -39,6 +39,28 @@ bde_data = function(key, time_range = NULL, lang = "en") {
   parse_bde_data(json)
 }
 
+#' Fetch latest Banco de España (BdE) data
+#'
+#' Retrieve the most recently published value for one or more series from the BdE statistics API.
+#'
+#' @inheritParams bde_data
+#' @returns A [data.table::data.table()] with the latest observation per series.
+#' @source <https://www.bde.es/webbe/en/estadisticas/recursos/api-estadisticas-bde.html>
+#' @family data
+#' @export
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' bde_latest("D_1NBAF472")
+#' bde_latest(c("D_1NBAF472", "DTNPDE2010_P0000P_PS_APU"))
+#' }
+bde_latest = function(key, lang = "en") {
+  assert_character(key, min.chars = 1L, min.len = 1L, any.missing = FALSE)
+  assert_choice(lang, c("en", "es"))
+
+  json = bde(key, lang = lang, resource = "favoritas")
+  parse_bde_latest(json)
+}
+
 parse_bde_data = function(json) {
   old_cols = c(
     "serie",
@@ -80,44 +102,6 @@ parse_bde_data = function(json) {
   dt[]
 }
 
-#' Fetch latest Banco de España (BdE) data
-#'
-#' Retrieve the most recently published value for one or more series from the BdE statistics API.
-#'
-#' @inheritParams bde_data
-#' @returns A [data.table::data.table()] with the latest observation per series.
-#' @source <https://www.bde.es/webbe/en/estadisticas/recursos/api-estadisticas-bde.html>
-#' @family data
-#' @export
-#' @examplesIf curl::has_internet()
-#' \donttest{
-#' bde_latest("D_1NBAF472")
-#' bde_latest(c("D_1NBAF472", "DTNPDE2010_P0000P_PS_APU"))
-#' }
-bde_latest = function(key, lang = "en") {
-  assert_character(key, min.chars = 1L, min.len = 1L, any.missing = FALSE)
-  assert_choice(lang, c("en", "es"))
-
-  json = bde(key, lang = lang, resource = "favoritas")
-  parse_bde_latest(json)
-}
-
-parse_bde_latest = function(json) {
-  # the favoritas resource reports an unknown series with a 200 and a per-series error object
-  failed = map_lgl(json, \(x) !is.null(x[["errNum"]]))
-  if (any(failed)) {
-    keys = pluck_chr(json[failed], "codigo")
-    stop(sprintf("Series not found: %s.", toString(keys)), call. = FALSE)
-  }
-
-  old_cols = c("serie", "descripcionCorta", "codFrecuencia", "decimales", "simbolo", "tendencia", "fechaValor", "valor")
-  new_cols = c("key", "title", "freq", "decimals", "symbol", "trend", "date", "value")
-  dt = setnames(rbindlist(json), old_cols, new_cols)
-  dt[, let(date = parse_timestamp(date))]
-  setcolorder(dt, col_order, skip_absent = TRUE)
-  dt[]
-}
-
 bde_accents = "\u00c1\u00c9\u00cd\u00d3\u00da\u00e1\u00e9\u00ed\u00f3\u00fa"
 
 # the names are written without accents, see `bde_accents`
@@ -137,6 +121,22 @@ bde_translations = c(
   series_relacionadas_cuadro_pdf = "related_series_pdf_table",
   series_relacionadas_archivo_excel = "related_series_excel_file"
 )
+
+parse_bde_latest = function(json) {
+  # the favoritas resource reports an unknown series with a 200 and a per-series error object
+  failed = map_lgl(json, \(x) !is.null(x[["errNum"]]))
+  if (any(failed)) {
+    keys = pluck_chr(json[failed], "codigo")
+    stop(sprintf("Series not found: %s.", toString(keys)), call. = FALSE)
+  }
+
+  old_cols = c("serie", "descripcionCorta", "codFrecuencia", "decimales", "simbolo", "tendencia", "fechaValor", "valor")
+  new_cols = c("key", "title", "freq", "decimals", "symbol", "trend", "date", "value")
+  dt = setnames(rbindlist(json), old_cols, new_cols)
+  dt[, let(date = parse_timestamp(date))]
+  setcolorder(dt, col_order, skip_absent = TRUE)
+  dt[]
+}
 
 bde = function(key, ..., lang, resource = "listaSeries") {
   url = sprintf("https://app.bde.es/bierest/resources/srdatosapp/%s", resource)

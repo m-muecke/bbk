@@ -107,9 +107,11 @@ bbk_data = function(
 #' }
 bbk_series = function(key) {
   assert_string(key, min.chars = 1L)
-  body = bbk_build_request("data/tsIdList", accept = "application/vnd.bbk.data+csv-zip") |>
+  body = base_request(bbk_base_url) |>
+    req_url_path_append("data/tsIdList") |>
+    req_headers(`Accept-Language` = "en", accept = "application/vnd.bbk.data+csv-zip") |>
     req_body_json(key, auto_unbox = FALSE) |>
-    req_bbk_retry() |>
+    req_error(body = bbk_error_body) |>
     req_perform() |>
     resp_body_raw()
   parse_bbk_series(body, key)
@@ -285,14 +287,6 @@ bbk_error_body = function(resp) {
 }
 
 bbk_base_url = "https://api.statistiken.bundesbank.de/rest"
-
-bbk_build_request = function(resource, accept = NULL) {
-  request(bbk_base_url) |>
-    req_user_agent(bbk_user_agent()) |>
-    req_headers(`Accept-Language` = "en", accept = accept) |>
-    req_url_path_append(resource) |>
-    req_error(body = bbk_error_body)
-}
 
 bbk = function(resource, ..., accept = NULL) {
   sdmx_request(bbk_base_url, resource, ..., accept = accept, error_body = bbk_error_body)

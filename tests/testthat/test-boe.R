@@ -14,16 +14,16 @@ test_that("boe_data input validation works", {
   expect_error(boe_data("abc", end_date = "2020"))
 })
 
-test_that("boe_date() formats dates for the BoE API", {
-  expect_identical(boe_date(as.Date("2015-01-01")), "01/Jan/2015")
-  expect_identical(boe_date("2024-09-30"), "30/Sep/2024")
-  expect_identical(boe_date(as.Date(c("2015-01-01", "2024-12-25"))), c("01/Jan/2015", "25/Dec/2024"))
+test_that("format_boe_date() formats dates for the BoE API", {
+  expect_identical(format_boe_date(as.Date("2015-01-01")), "01/Jan/2015")
+  expect_identical(format_boe_date("2024-09-30"), "30/Sep/2024")
+  expect_identical(format_boe_date(as.Date(c("2015-01-01", "2024-12-25"))), c("01/Jan/2015", "25/Dec/2024"))
 })
 
-test_that("boe_date() does not depend on the session locale", {
+test_that("format_boe_date() does not depend on the session locale", {
   suppressWarnings(withr::local_locale(c(LC_TIME = "de_DE.UTF-8")))
   skip_if_not(Sys.getlocale("LC_TIME") == "de_DE.UTF-8", "no German locale available")
-  expect_identical(boe_date(as.Date("2015-01-01")), "01/Jan/2015")
+  expect_identical(format_boe_date(as.Date("2015-01-01")), "01/Jan/2015")
   expect_identical(Sys.getlocale("LC_TIME"), "de_DE.UTF-8")
 })
 

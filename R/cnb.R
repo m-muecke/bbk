@@ -498,17 +498,17 @@ cnb_data = function(
   end_period = assert_dateish(end_period, null.ok = TRUE)
   assert_character(snapshot_id, min.chars = 1L, min.len = 1L, any.missing = FALSE, null.ok = TRUE)
   assert_string(api_key, min.chars = 1L)
-  indicator_id_list = arad_scope(indicator_id, set_id, base_id, selection_id)
+  indicator_id_list = cnb_arad_scope(indicator_id, set_id, base_id, selection_id)
 
-  dt = arad(
+  dt = cnb_arad(
     "data",
     api_key = api_key,
     indicator_id_list = indicator_id_list,
     set_id = set_id,
     base_id = base_id,
     selection_id = selection_id,
-    period_from = arad_period(start_period),
-    period_to = arad_period(end_period),
+    period_from = cnb_arad_period(start_period),
+    period_to = cnb_arad_period(end_period),
     snapshot_id_list = snapshot_id %&&% paste(snapshot_id, collapse = ",")
   )
   parse_cnb_data(dt)
@@ -540,7 +540,7 @@ cnb_indicators = function(
   lang = "en",
   api_key = cnb_arad_key()
 ) {
-  arad_metadata("indicators", indicator_id, set_id, base_id, selection_id, lang, api_key)
+  cnb_arad_metadata("indicators", indicator_id, set_id, base_id, selection_id, lang, api_key)
 }
 
 #' Fetch Czech National Bank (CNB) ARAD dimensions
@@ -566,7 +566,7 @@ cnb_dimension = function(
   lang = "en",
   api_key = cnb_arad_key()
 ) {
-  dt = arad_metadata(
+  dt = cnb_arad_metadata(
     "indicators-dims",
     indicator_id,
     set_id,
@@ -600,7 +600,7 @@ cnb_tree = function(
   lang = "en",
   api_key = cnb_arad_key()
 ) {
-  arad_metadata("indicators-tree", indicator_id, set_id, base_id, selection_id, lang, api_key)
+  cnb_arad_metadata("indicators-tree", indicator_id, set_id, base_id, selection_id, lang, api_key)
 }
 
 #' Fetch Czech National Bank (CNB) ARAD snapshots
@@ -620,19 +620,19 @@ cnb_tree = function(
 cnb_snapshots = function(lang = "en", api_key = cnb_arad_key()) {
   assert_choice(lang, c("en", "cs"))
   assert_string(api_key, min.chars = 1L)
-  arad("snapshots", api_key = api_key, lang = lang)
+  cnb_arad("snapshots", api_key = api_key, lang = lang)
 }
 
-arad_metadata = function(resource, indicator_id, set_id, base_id, selection_id, lang, api_key) {
+cnb_arad_metadata = function(resource, indicator_id, set_id, base_id, selection_id, lang, api_key) {
   assert_character(indicator_id, min.chars = 1L, min.len = 1L, any.missing = FALSE, null.ok = TRUE)
   assert_string(set_id, min.chars = 1L, null.ok = TRUE)
   assert_string(base_id, min.chars = 1L, null.ok = TRUE)
   assert_string(selection_id, min.chars = 1L, null.ok = TRUE)
   assert_choice(lang, c("en", "cs"))
   assert_string(api_key, min.chars = 1L)
-  indicator_id_list = arad_scope(indicator_id, set_id, base_id, selection_id)
+  indicator_id_list = cnb_arad_scope(indicator_id, set_id, base_id, selection_id)
 
-  arad(
+  cnb_arad(
     resource,
     api_key = api_key,
     lang = lang,
@@ -643,12 +643,12 @@ arad_metadata = function(resource, indicator_id, set_id, base_id, selection_id, 
   )
 }
 
-arad_scope = function(indicator_id, set_id, base_id, selection_id) {
+cnb_arad_scope = function(indicator_id, set_id, base_id, selection_id) {
   assert_one_of(indicator_id, set_id, base_id, selection_id)
   indicator_id %&&% paste(indicator_id, collapse = ",")
 }
 
-arad_period = function(date) {
+cnb_arad_period = function(date) {
   date %&&% format(date, "%Y%m%d")
 }
 
@@ -679,17 +679,17 @@ parse_cnb_dimension = function(dt) {
   dt[]
 }
 
-arad = function(resource, ..., api_key = cnb_arad_key()) {
+cnb_arad = function(resource, ..., api_key = cnb_arad_key()) {
   body = base_request("https://www.cnb.cz/aradb/api/v1") |>
     req_url_path_append(resource) |>
     req_url_query(..., api_key = api_key, delimiter = "pipe") |>
-    req_error(body = arad_error_body) |>
+    req_error(body = cnb_arad_error_body) |>
     req_perform() |>
     resp_body_string(encoding = "windows-1250")
   fread(text = body, sep = "|", colClasses = "character")
 }
 
-arad_error_body = function(resp) {
+cnb_arad_error_body = function(resp) {
   if (resp_is_json(resp)) {
     json = resp_body_json(resp)
     json$message$en %||% json$message$cs

@@ -90,7 +90,7 @@ parse_bdp_data = function(json) {
   n_dates = length(dates)
   n_series = length(series)
   if (n_dates == 0L || n_series == 0L) {
-    return(bdp_empty_data())
+    return(bdp_data_empty())
   }
 
   dims = as.character(unlist(json$id, use.names = FALSE))
@@ -120,7 +120,7 @@ parse_bdp_data = function(json) {
   dt[]
 }
 
-bdp_empty_data = function() {
+bdp_data_empty = function() {
   as.data.table(list(
     date = as.Date(character()),
     key = integer(),

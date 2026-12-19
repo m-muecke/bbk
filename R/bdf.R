@@ -138,7 +138,7 @@ parse_bdf_dimension = function(dt) {
   if (nrow(dt) == 0L || "dimensions_and_codelists" %nin% names(dt)) {
     return(empty)
   }
-  obj = bdf_json(dt$dimensions_and_codelists[[1L]])[[1L]]
+  obj = parse_bdf_json(dt$dimensions_and_codelists[[1L]])[[1L]]
   if (length(obj) == 0L) {
     return(empty)
   }
@@ -153,7 +153,7 @@ parse_bdf_data = function(dt) {
   path_cols = grepv("^path_", names(dt))
   dt[, (path_cols) := map(.SD, strsplit, ",", fixed = TRUE), .SDcols = path_cols]
   json_cols = intersect("observations_attributes_and_values", names(dt))
-  dt[, (json_cols) := map(.SD, bdf_json), .SDcols = json_cols]
+  dt[, (json_cols) := map(.SD, parse_bdf_json), .SDcols = json_cols]
   dt[]
 }
 
@@ -161,12 +161,12 @@ parse_bdf_dataset = function(dt) {
   paths_cols = grepv("^paths_", names(dt))
   dt[, (paths_cols) := map(.SD, strsplit, ",", fixed = TRUE), .SDcols = paths_cols]
   codelist_cols = grepv("_codelists$", names(dt))
-  dt[, (codelist_cols) := map(.SD, bdf_json), .SDcols = codelist_cols]
+  dt[, (codelist_cols) := map(.SD, parse_bdf_json), .SDcols = codelist_cols]
   dt[]
 }
 
 # the CSV export doubles the quotes of the JSON it embeds
-bdf_json = function(x) {
+parse_bdf_json = function(x) {
   map(gsub('""', '"', x, fixed = TRUE), jsonlite::fromJSON)
 }
 

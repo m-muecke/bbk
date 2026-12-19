@@ -33,14 +33,14 @@ boe_data = function(key, start_date, end_date = Sys.Date()) {
 
   xml = boe(
     SeriesCodes = key,
-    Datefrom = boe_date(start_date),
-    Dateto = boe_date(end_date)
+    Datefrom = format_boe_date(start_date),
+    Dateto = format_boe_date(end_date)
   )
   parse_boe_data(xml)
 }
 
 # the BoE expects dd/Mmm/yyyy with English month abbreviations, so avoid the locale-aware %b
-boe_date = function(x) {
+format_boe_date = function(x) {
   lt = as.POSIXlt(x)
   sprintf("%02d/%s/%d", lt$mday, month.abb[lt$mon + 1L], lt$year + 1900L)
 }

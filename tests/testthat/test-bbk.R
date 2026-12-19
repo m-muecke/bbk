@@ -135,19 +135,7 @@ test_that("parse_bbk_series works", {
     body,
     "BBSIS.D.I.ZAR.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A"
   )
-  nms = c(
-    "key",
-    "date",
-    "value",
-    "title",
-    "freq",
-    "category",
-    "unit",
-    "unit_mult",
-    "last_update",
-    "comment",
-    "source"
-  )
+  nms = c("key", "date", "value", "title", "freq", "category", "unit", "unit_mult", "last_update", "comment", "source")
   expect_data_table(actual, min.rows = 1L)
   expect_subset(names(actual), nms)
   expect_identical(

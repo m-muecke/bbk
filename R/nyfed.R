@@ -40,11 +40,7 @@ nyfed_rates = function(rate = NULL, start_date = NULL, end_date = NULL) {
   } else {
     c(if (rate %in% c("EFFR", "OBFR")) "unsecured" else "secured", tolower(rate))
   }
-  json = nyfed(
-    c("rates", path, "search.json"),
-    startDate = start_date %||% as.Date("1900-01-01"),
-    endDate = end_date
-  )
+  json = nyfed(c("rates", path, "search.json"), startDate = start_date %||% as.Date("1900-01-01"), endDate = end_date)
   parse_nyfed_rates(json, rate)
 }
 
@@ -124,11 +120,7 @@ nyfed_repo = function(start_date = NULL, end_date = NULL) {
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
 
-  json = nyfed(
-    "rp/results/search.json",
-    startDate = start_date %||% as.Date("1900-01-01"),
-    endDate = end_date
-  )
+  json = nyfed("rp/results/search.json", startDate = start_date %||% as.Date("1900-01-01"), endDate = end_date)
   parse_nyfed_repo(json)
 }
 
@@ -148,9 +140,7 @@ parse_nyfed_repo = function(json) {
     setnames(c("operation_date", "term_calender_days"), c("date", "term_days"))
   dt[, names(.SD) := map(.SD, as.Date, "%Y-%m-%d"), .SDcols = patterns("date$")]
   dt[, names(.SD) := map(.SD, as.numeric), .SDcols = patterns("amt|rate$|limit$")]
-  dt[, let(
-    last_updated = as.POSIXct(last_updated, tz = "America/New_York", format = "%Y-%m-%d %H:%M:%S")
-  )]
+  dt[, let(last_updated = as.POSIXct(last_updated, tz = "America/New_York", format = "%Y-%m-%d %H:%M:%S"))]
   dt = fill_schema(dt, empty)
   setorderv(dt, c("date", "operation_id"))
   dt[]

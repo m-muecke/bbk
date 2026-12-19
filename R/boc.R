@@ -122,13 +122,7 @@ boc_obs = function(observations) {
       .fill = TRUE
     ) |>
     setnames("d", "date") |>
-    melt(
-      id.vars = "date",
-      variable.name = "name",
-      value.name = "value",
-      na.rm = TRUE,
-      variable.factor = FALSE
-    )
+    melt(id.vars = "date", variable.name = "name", value.name = "value", na.rm = TRUE, variable.factor = FALSE)
 }
 
 boc_series_obs = function(name, start_date, end_date) {

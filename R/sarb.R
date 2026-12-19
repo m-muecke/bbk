@@ -136,16 +136,7 @@ parse_sarb_date = function(x) {
 sarb_indicators = function(type = "real") {
   assert_choice(
     type,
-    c(
-      "real",
-      "fiscal",
-      "financial",
-      "external",
-      "population",
-      "business_cycles",
-      "other",
-      "rate_changes"
-    )
+    c("real", "fiscal", "financial", "external", "population", "business_cycles", "other", "rate_changes")
   )
   resource = switch(
     type,

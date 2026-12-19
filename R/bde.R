@@ -52,18 +52,7 @@ parse_bde_data = function(json) {
     "fechas",
     "valores"
   )
-  new_cols = c(
-    "key",
-    "description",
-    "title",
-    "freq",
-    "decimals",
-    "symbol",
-    "start_date",
-    "end_date",
-    "date",
-    "value"
-  )
+  new_cols = c("key", "description", "title", "freq", "decimals", "symbol", "start_date", "end_date", "date", "value")
   dt = json |>
     map_dtr(
       function(x) {
@@ -74,15 +63,7 @@ parse_bde_data = function(json) {
         meta[, let(name = chartr(bde_accents, "AEIOUaeiou", name))]
         meta[, let(name = gsub("[()]", "", chartr(" ", "_", tolower(name))))]
         meta[name %chin% names(bde_translations), let(name = bde_translations[name])]
-        exclude = c(
-          "name",
-          "decimals",
-          "first_value",
-          "last_value",
-          "number_of_observations",
-          "min_value",
-          "max_value"
-        )
+        exclude = c("name", "decimals", "first_value", "last_value", "number_of_observations", "min_value", "max_value")
         meta = meta[name %nin% exclude]
         meta = transpose(meta, make.names = "name")
         setnames(meta, c("units", "description"), c("unit", "long_description"))
@@ -129,16 +110,7 @@ parse_bde_latest = function(json) {
     stop(sprintf("Series not found: %s.", toString(keys)), call. = FALSE)
   }
 
-  old_cols = c(
-    "serie",
-    "descripcionCorta",
-    "codFrecuencia",
-    "decimales",
-    "simbolo",
-    "tendencia",
-    "fechaValor",
-    "valor"
-  )
+  old_cols = c("serie", "descripcionCorta", "codFrecuencia", "decimales", "simbolo", "tendencia", "fechaValor", "valor")
   new_cols = c("key", "title", "freq", "decimals", "symbol", "trend", "date", "value")
   dt = setnames(rbindlist(json), old_cols, new_cols)
   dt[, let(date = parse_timestamp(date))]

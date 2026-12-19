@@ -205,12 +205,7 @@ bcra_request = function(path, ...) {
 bcra_pages = function(req, limit) {
   req |>
     req_url_query(limit = limit) |>
-    req_perform_pages(iterate_with_offset(
-      "offset",
-      start = 0L,
-      offset = limit,
-      resp_pages = bcra_page_count
-    ))
+    req_perform_pages(iterate_with_offset("offset", start = 0L, offset = limit, resp_pages = bcra_page_count))
 }
 
 bcra_page_count = function(resp) {

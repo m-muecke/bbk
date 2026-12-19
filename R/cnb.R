@@ -384,11 +384,7 @@ parse_cnb_czeonia = function(json) {
 
   dt = recs |>
     map_dtr(keep_scalars, .fill = TRUE) |>
-    setnames(
-      c("validFor", "rate", "volumeInCZKmio"),
-      c("date", "czeonia", "volume"),
-      skip_absent = TRUE
-    )
+    setnames(c("validFor", "rate", "volumeInCZKmio"), c("date", "czeonia", "volume"), skip_absent = TRUE)
   dt[, let(date = as.Date(date))]
   dt[, intersect(c("date", "czeonia", "volume"), names(dt)), with = FALSE]
 }

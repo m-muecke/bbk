@@ -6,22 +6,10 @@ test_that("sdmx_data_resource builds correct paths", {
 })
 
 test_that("sdmx_metadata_type maps types to resources and xpaths", {
-  expect_identical(
-    sdmx_metadata_type("datastructure"),
-    list(resource = "datastructure", xpath = "//str:DataStructure")
-  )
-  expect_identical(
-    sdmx_metadata_type("dataflow"),
-    list(resource = "dataflow", xpath = "//str:Dataflow")
-  )
-  expect_identical(
-    sdmx_metadata_type("codelist"),
-    list(resource = "codelist", xpath = "//str:Codelist")
-  )
-  expect_identical(
-    sdmx_metadata_type("concept"),
-    list(resource = "conceptscheme", xpath = "//str:ConceptScheme")
-  )
+  expect_identical(sdmx_metadata_type("datastructure"), list(resource = "datastructure", xpath = "//str:DataStructure"))
+  expect_identical(sdmx_metadata_type("dataflow"), list(resource = "dataflow", xpath = "//str:Dataflow"))
+  expect_identical(sdmx_metadata_type("codelist"), list(resource = "codelist", xpath = "//str:Codelist"))
+  expect_identical(sdmx_metadata_type("concept"), list(resource = "conceptscheme", xpath = "//str:ConceptScheme"))
   expect_identical(
     sdmx_metadata_type("dataflow", ns_prefix = "structure"),
     list(resource = "dataflow", xpath = "//structure:Dataflow")
@@ -62,18 +50,9 @@ test_that("parse_date maps annual periods to the first day of the year", {
 })
 
 test_that("parse_date maps sub-annual periods to the first day", {
-  expect_identical(
-    parse_date(c("2020-01", "2020-12"), "monthly"),
-    as.Date(c("2020-01-01", "2020-12-01"))
-  )
-  expect_identical(
-    parse_date(c("2020-Q1", "2020-Q4"), "quarterly"),
-    as.Date(c("2020-01-01", "2020-10-01"))
-  )
-  expect_identical(
-    parse_date(c("2020-S1", "2020-S2"), "semi-annual"),
-    as.Date(c("2020-01-01", "2020-07-01"))
-  )
+  expect_identical(parse_date(c("2020-01", "2020-12"), "monthly"), as.Date(c("2020-01-01", "2020-12-01")))
+  expect_identical(parse_date(c("2020-Q1", "2020-Q4"), "quarterly"), as.Date(c("2020-01-01", "2020-10-01")))
+  expect_identical(parse_date(c("2020-S1", "2020-S2"), "semi-annual"), as.Date(c("2020-01-01", "2020-07-01")))
 })
 
 test_that("parse_date parses repeated periods", {
@@ -89,18 +68,12 @@ test_that("parse_date maps weekly periods to the Monday of the ISO week", {
   # ISO week 1 is the week holding 4 January, so it can start in the previous calendar year
   weeks = c("2020-W01", "2020-W53", "2021-W01", "2015-W53", "2026-W33")
   actual = parse_date(weeks, "weekly")
-  expect_identical(
-    actual,
-    as.Date(c("2019-12-30", "2020-12-28", "2021-01-04", "2015-12-28", "2026-08-10"))
-  )
+  expect_identical(actual, as.Date(c("2019-12-30", "2020-12-28", "2021-01-04", "2015-12-28", "2026-08-10")))
   expect_identical(format(actual, "%G-W%V"), weeks)
 })
 
 test_that("parse_date keeps weekly periods labelled with a calendar date", {
-  expect_identical(
-    parse_date(c("2026-08-19", "2026-08-26"), "weekly"),
-    as.Date(c("2026-08-19", "2026-08-26"))
-  )
+  expect_identical(parse_date(c("2026-08-19", "2026-08-26"), "weekly"), as.Date(c("2026-08-19", "2026-08-26")))
 })
 
 test_that("sdmx_metadata parses entries", {
@@ -224,14 +197,8 @@ test_that("sdmx_values reads the series key and attributes", {
   xml = xml2::read_xml(test_path("fixtures", "nob-data.xml"))
   ns = xml2::xml_ns(xml)
   x = xml2::xml_find_first(xml, ".//generic:Series")
-  expect_identical(
-    sdmx_values(x, "SeriesKey", ns),
-    list(freq = "B", base_cur = "USD", quote_cur = "NOK", tenor = "SP")
-  )
-  expect_named(
-    sdmx_values(x, "Attributes", ns),
-    c("collection", "calculated", "decimals", "unit_mult")
-  )
+  expect_identical(sdmx_values(x, "SeriesKey", ns), list(freq = "B", base_cur = "USD", quote_cur = "NOK", tenor = "SP"))
+  expect_named(sdmx_values(x, "Attributes", ns), c("collection", "calculated", "decimals", "unit_mult"))
   expect_length(sdmx_values(x, "Missing", ns), 0L)
 })
 
@@ -253,21 +220,13 @@ test_that("sdmx_error_body extracts the message from an SDMX error response", {
     '<message:ErrorMessage code="100"><com:Text>No data found</com:Text></message:ErrorMessage>',
     "</message:Error>"
   )
-  resp = httr2::response(
-    404L,
-    headers = "Content-Type: application/xml;charset=UTF-8",
-    body = charToRaw(body)
-  )
+  resp = httr2::response(404L, headers = "Content-Type: application/xml;charset=UTF-8", body = charToRaw(body))
   expect_identical(sdmx_error_body(resp), "No data found")
 })
 
 test_that("sdmx_error_body extracts the detail from a JSON problem response", {
   body = '{"title":"Not Found","status":404,"detail":"No Series was returned for the query: <?xml version=\\"1.0\\"?><DataQuery/>"}'
-  resp = httr2::response(
-    404L,
-    headers = "Content-Type: application/problem+json",
-    body = charToRaw(body)
-  )
+  resp = httr2::response(404L, headers = "Content-Type: application/problem+json", body = charToRaw(body))
   expect_identical(sdmx_error_body(resp), "No Series was returned for the query")
 })
 
@@ -282,10 +241,6 @@ test_that("sdmx_error_body suppresses html and empty bodies", {
 })
 
 test_that("sdmx_error_body passes plain text bodies through", {
-  resp = httr2::response(
-    404L,
-    headers = "Content-Type: text/plain",
-    body = charToRaw("No results found for the query")
-  )
+  resp = httr2::response(404L, headers = "Content-Type: text/plain", body = charToRaw("No results found for the query"))
   expect_identical(sdmx_error_body(resp), "No results found for the query")
 })

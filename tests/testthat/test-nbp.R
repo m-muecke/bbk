@@ -17,10 +17,7 @@ test_that("nbp_gold input validation works", {
 test_that("nbp_fx_rates builds path with ISO date strings", {
   local_mocked_bindings(nbp = \(path) path)
   local_mocked_bindings(parse_nbp_fx_rates = \(json, table, code) json)
-  expect_equal(
-    nbp_fx_rates("a", "usd", "2024-01-01", "2024-01-31"),
-    "exchangerates/rates/a/usd/2024-01-01/2024-01-31"
-  )
+  expect_equal(nbp_fx_rates("a", "usd", "2024-01-01", "2024-01-31"), "exchangerates/rates/a/usd/2024-01-01/2024-01-31")
   expect_equal(
     nbp_fx_rates("a", "usd", last_n = 10L),
     "exchangerates/rates/a/usd/last/10"
@@ -30,10 +27,7 @@ test_that("nbp_fx_rates builds path with ISO date strings", {
 test_that("nbp_fx_rates queries a single day when end_date is omitted", {
   local_mocked_bindings(nbp = \(path) path)
   local_mocked_bindings(parse_nbp_fx_rates = \(json, table, code) json)
-  expect_equal(
-    nbp_fx_rates("a", "usd", "2024-01-15"),
-    "exchangerates/rates/a/usd/2024-01-15/2024-01-15"
-  )
+  expect_equal(nbp_fx_rates("a", "usd", "2024-01-15"), "exchangerates/rates/a/usd/2024-01-15/2024-01-15")
 })
 
 test_that("nbp_gold builds path with ISO date strings", {

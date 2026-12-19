@@ -139,10 +139,5 @@ parse_boi_data = function(xml) {
 }
 
 boi = function(resource, ..., accept = NULL) {
-  sdmx_request(
-    "https://edge.boi.gov.il/FusionEdgeServer/ws/public/sdmxapi/rest",
-    resource,
-    ...,
-    accept = accept
-  )
+  sdmx_request("https://edge.boi.gov.il/FusionEdgeServer/ws/public/sdmxapi/rest", resource, ..., accept = accept)
 }

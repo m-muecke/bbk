@@ -34,13 +34,7 @@ srb_data = function(series, start_date = NULL, end_date = NULL, api_key = srb_ke
   assert_string(api_key, min.chars = 1L, null.ok = TRUE)
 
   start_date = start_date %||% as.Date("1900-01-01")
-  json = srb(
-    "Observations",
-    series,
-    format(start_date),
-    end_date %&&% format(end_date),
-    api_key = api_key
-  )
+  json = srb("Observations", series, format(start_date), end_date %&&% format(end_date), api_key = api_key)
   parse_srb_data(json, series)
 }
 
@@ -171,14 +165,7 @@ srb_cross_rates = function(series1, series2, start_date, end_date = NULL, api_ke
   end_date = assert_dateish(end_date, null.ok = TRUE)
   assert_string(api_key, min.chars = 1L, null.ok = TRUE)
 
-  json = srb(
-    "CrossRates",
-    series1,
-    series2,
-    format(start_date),
-    end_date %&&% format(end_date),
-    api_key = api_key
-  )
+  json = srb("CrossRates", series1, series2, format(start_date), end_date %&&% format(end_date), api_key = api_key)
   series = paste(series1, series2, sep = "/")
   parse_srb_data(json, series)
 }
@@ -260,15 +247,7 @@ parse_srb_calendar = function(json) {
 srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL, api_key = srb_key()) {
   assert_choice(
     series,
-    c(
-      "SWESTR",
-      "SWESTRAVG1W",
-      "SWESTRAVG1M",
-      "SWESTRAVG2M",
-      "SWESTRAVG3M",
-      "SWESTRAVG6M",
-      "SWESTRINDEX"
-    )
+    c("SWESTR", "SWESTRAVG1W", "SWESTRAVG1M", "SWESTRAVG2M", "SWESTRAVG3M", "SWESTRAVG6M", "SWESTRINDEX")
   )
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)

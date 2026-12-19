@@ -27,12 +27,7 @@ test_that("parse_onb_data handles empty data", {
 test_that("parse_onb_data parses dates and frequencies", {
   dataset = function(freq, ...) {
     obs = paste(sprintf("<obs value=\"1.0\" periode=\"%s\"/>", c(...)), collapse = "")
-    sprintf(
-      "<dataSet pos=\"K%s\" posTitle=\"t\" freq=\"%s\"><values>%s</values></dataSet>",
-      freq,
-      freq,
-      obs
-    )
+    sprintf("<dataSet pos=\"K%s\" posTitle=\"t\" freq=\"%s\"><values>%s</values></dataSet>", freq, freq, obs)
   }
   xml = xml2::read_xml(paste0(
     "<OeNBData><data>",
@@ -49,10 +44,7 @@ test_that("parse_onb_data parses dates and frequencies", {
     actual$date,
     as.Date(c("1998-01-01", "2005-01-01", "2005-07-01", "1980-07-01", "1998-11-01", "1999-01-04"))
   )
-  expect_identical(
-    actual$freq,
-    c("annual", "semi-annual", "semi-annual", "quarterly", "monthly", "daily")
-  )
+  expect_identical(actual$freq, c("annual", "semi-annual", "semi-annual", "quarterly", "monthly", "daily"))
 })
 
 test_that("parse_onb_metadata keeps the scalar fields", {

@@ -20,10 +20,7 @@ test_that("boc_data returns an empty table for a window without observations", {
     label = "Daily exchange rates",
     description = "The daily average exchange rates",
     link = "https://www.bankofcanada.ca/",
-    metadata = list(
-      unit = "Canadian dollars per foreign currency unit",
-      frequency = "Business daily"
-    )
+    metadata = list(unit = "Canadian dollars per foreign currency unit", frequency = "Business daily")
   )
 
   local_mocked_bindings(
@@ -83,16 +80,6 @@ test_that("boc_metadata works for a group with a single series", {
   )
   local_mocked_bindings(boc = \(...) list(groupDetail = group_detail))
   dt = boc_metadata(group_name = "G")
-  expect_named(
-    dt,
-    c(
-      "group_name",
-      "group_label",
-      "group_description",
-      "series_label",
-      "series_link",
-      "series_name"
-    )
-  )
+  expect_named(dt, c("group_name", "group_label", "group_description", "series_label", "series_link", "series_name"))
   expect_identical(dt$series_name, "S1")
 })

@@ -38,10 +38,7 @@ test_that("parse_snb_dimension() keeps leaf items next to nested groups", {
         list(
           id = "grp",
           name = "Group",
-          dimensionItems = list(
-            list(id = "c1", name = "Child 1"),
-            list(id = "c2", name = "Child 2")
-          )
+          dimensionItems = list(list(id = "c1", name = "Child 1"), list(id = "c2", name = "Child 2"))
         )
       )
     ))
@@ -95,20 +92,14 @@ test_that("parse_snb_toc() works", {
   json = readRDS(test_path("fixtures", "snb-toc.rds"))
   actual = parse_snb_toc(json)
   expect_data_table(actual, min.rows = 1L)
-  expect_names(
-    names(actual),
-    identical.to = c("topic_id", "topic", "sub_topic", "cube_id", "chart_id", "doc_id")
-  )
+  expect_names(names(actual), identical.to = c("topic_id", "topic", "sub_topic", "cube_id", "chart_id", "doc_id"))
   expect_character(actual$topic_id, any.missing = FALSE)
 })
 
 test_that("parse_snb_toc() handles empty input", {
   actual = parse_snb_toc(list(publicationTopics = list()))
   expect_data_table(actual, nrows = 0L)
-  expect_names(
-    names(actual),
-    identical.to = c("topic_id", "topic", "sub_topic", "cube_id", "chart_id", "doc_id")
-  )
+  expect_names(names(actual), identical.to = c("topic_id", "topic", "sub_topic", "cube_id", "chart_id", "doc_id"))
 })
 
 test_that("snb_error_body keeps the HTTP status for bodies without a message", {

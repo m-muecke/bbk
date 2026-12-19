@@ -125,17 +125,7 @@ test_that("parse_bcb_top5 works", {
   expect_numeric(actual$mean)
   expect_names(
     names(actual),
-    permutation.of = c(
-      "date",
-      "indicator",
-      "type_calc",
-      "reference",
-      "mean",
-      "median",
-      "sd",
-      "min",
-      "max"
-    )
+    permutation.of = c("date", "indicator", "type_calc", "reference", "mean", "median", "sd", "min", "max")
   )
   expect_set_equal(actual$indicator, "IPCA")
 })
@@ -182,18 +172,7 @@ test_that("parse_bcb_inflation works", {
   expect_integer(actual$respondents)
   expect_names(
     names(actual),
-    permutation.of = c(
-      "date",
-      "indicator",
-      "smoothed",
-      "mean",
-      "median",
-      "sd",
-      "min",
-      "max",
-      "respondents",
-      "base"
-    )
+    permutation.of = c("date", "indicator", "smoothed", "mean", "median", "sd", "min", "max", "respondents", "base")
   )
   expect_set_equal(actual$indicator, "IPCA")
 })
@@ -219,17 +198,7 @@ test_that("parse_bcb_selic works", {
   expect_integer(actual$respondents)
   expect_names(
     names(actual),
-    permutation.of = c(
-      "date",
-      "meeting",
-      "mean",
-      "median",
-      "sd",
-      "min",
-      "max",
-      "respondents",
-      "base"
-    )
+    permutation.of = c("date", "meeting", "mean", "median", "sd", "min", "max", "respondents", "base")
   )
 })
 
@@ -300,9 +269,6 @@ test_that("bcb_error_body reads the message from JSON error bodies", {
       "Para acessar uma serie de periodicidade diaria, informe a dataInicial"
     )
   )
-  order = httr2::response_json(
-    400L,
-    body = list(erro = "DataFinal deve ser maior ou igual a dataInicial.")
-  )
+  order = httr2::response_json(400L, body = list(erro = "DataFinal deve ser maior ou igual a dataInicial."))
   expect_identical(bcb_error_body(order), "DataFinal deve ser maior ou igual a dataInicial.")
 })

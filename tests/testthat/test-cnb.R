@@ -53,10 +53,7 @@ test_that("parse_cnb_fx_rates works", {
   json = readRDS(test_path("fixtures", "cnb-fx-rates.rds"))
   actual = parse_cnb_fx_rates(json)
   expect_data_table(actual, min.rows = 1L)
-  expect_names(
-    names(actual),
-    identical.to = c("date", "currency_code", "currency", "country", "amount", "rate")
-  )
+  expect_names(names(actual), identical.to = c("date", "currency_code", "currency", "country", "amount", "rate"))
   expect_date(actual$date)
   expect_double(actual$rate)
 })
@@ -64,10 +61,7 @@ test_that("parse_cnb_fx_rates works", {
 test_that("parse_cnb_fx_rates handles no rates", {
   actual = parse_cnb_fx_rates(list(rates = list()))
   expect_data_table(actual, nrows = 0L)
-  expect_names(
-    names(actual),
-    identical.to = c("date", "currency_code", "currency", "country", "amount", "rate")
-  )
+  expect_names(names(actual), identical.to = c("date", "currency_code", "currency", "country", "amount", "rate"))
   expect_date(actual$date)
 })
 
@@ -78,11 +72,7 @@ test_that("cnb_fx_rates adds names to yearly rates", {
   local_mocked_bindings(cnb = function(resource, date = NULL, lang = NULL, ...) {
     if (resource == "exrates/daily-year") {
       return(list(
-        rates = list(
-          rate("2024-01-02", "HRK", 3.1),
-          rate("2024-01-02", "USD", 22.1),
-          rate("2024-12-31", "USD", 24.2)
-        )
+        rates = list(rate("2024-01-02", "HRK", 3.1), rate("2024-01-02", "USD", 22.1), rate("2024-12-31", "USD", 24.2))
       ))
     }
     expect_identical(lang, "CZ")
@@ -98,10 +88,7 @@ test_that("cnb_fx_rates adds names to yearly rates", {
     }
   })
   actual = cnb_fx_rates(year = 2024L, lang = "CZ")
-  expect_names(
-    names(actual),
-    identical.to = c("date", "currency_code", "currency", "country", "amount", "rate")
-  )
+  expect_names(names(actual), identical.to = c("date", "currency_code", "currency", "country", "amount", "rate"))
   expect_identical(actual$currency, c("kuna", "dolar", "dolar"))
   expect_identical(actual$country, c("Chorvatsko", "USA", "USA"))
   expect_identical(actual$rate, c(3.1, 22.1, 24.2))
@@ -192,12 +179,7 @@ test_that("parse_cnb_data parses values and snapshot ids", {
 })
 
 test_that("parse_cnb_data handles empty input", {
-  empty = data.table(
-    indicator_id = character(),
-    snapshot_id = character(),
-    period = character(),
-    value = character()
-  )
+  empty = data.table(indicator_id = character(), snapshot_id = character(), period = character(), value = character())
   actual = parse_cnb_data(empty)
   expect_data_table(actual, nrows = 0L)
   expect_names(names(actual), identical.to = c("date", "indicator_id", "snapshot_id", "value"))
@@ -272,10 +254,7 @@ test_that("cnb_fx_forwards, cnb_omo, and cnb_skd input validation works", {
 test_that("parse_cnb_fx_forwards works", {
   json = jsonlite::fromJSON(test_path("fixtures", "cnb-fx-forwards.json"), simplifyVector = FALSE)
   actual = parse_cnb_fx_forwards(json)
-  expect_names(
-    names(actual),
-    identical.to = c("date", "currency_pair", "maturity", "forward_points")
-  )
+  expect_names(names(actual), identical.to = c("date", "currency_pair", "maturity", "forward_points"))
   expect_set_equal(actual$date, as.Date("2026-12-10"))
   expect_identical(actual$currency_pair, rep(c("EUR_TO_CZK", "USD_TO_CZK"), each = 2L))
   expect_identical(actual$maturity, rep(c("THREE_MONTH", "SIX_MONTH"), 2L))
@@ -296,9 +275,7 @@ test_that("cnb_fx_forwards with year drops the fixing that precedes the year", {
     point = function(date) {
       list(validFor = date, ccyPair = "EUR_TO_CZK", maturity = "THREE_MONTH", forwardPoints = 1)
     }
-    httr2::response_json(
-      body = list(forwardPoints = list(point("2023-12-29"), point("2024-01-02")))
-    )
+    httr2::response_json(body = list(forwardPoints = list(point("2023-12-29"), point("2024-01-02"))))
   })
   actual = cnb_fx_forwards(year = 2024L)
   expect_identical(actual$date, as.Date("2024-01-02"))
@@ -351,12 +328,7 @@ test_that("parse_cnb_omo handles empty response", {
 })
 
 test_that("parse_cnb_omo handles operations without rates and volumes", {
-  op = list(
-    tradeDate = "2026-01-02",
-    operationType = "Repo",
-    liquidityImpact = NULL,
-    marginalRateInPercent = NULL
-  )
+  op = list(tradeDate = "2026-01-02", operationType = "Repo", liquidityImpact = NULL, marginalRateInPercent = NULL)
   actual = parse_cnb_omo(list(operations = list(op)))
   expect_data_table(actual, nrows = 1L)
   expect_identical(lapply(actual, class), lapply(parse_cnb_omo(list()), class))

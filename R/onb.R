@@ -241,11 +241,7 @@ parse_onb_hierarchy = function(xml) {
     xml2::xml_find_all(".//group", ns) |>
     map_dtr(function(grp) {
       pos = xml2::xml_find_all(grp, ".//position", ns)
-      data.table(
-        group = xml2::xml_attr(grp, "name"),
-        id = xml2::xml_attr(pos, "id"),
-        value = xml2::xml_text(pos)
-      )
+      data.table(group = xml2::xml_attr(grp, "name"), id = xml2::xml_attr(pos, "id"), value = xml2::xml_text(pos))
     })
 }
 

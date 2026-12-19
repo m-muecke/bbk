@@ -69,13 +69,7 @@ parse_boe_data = function(xml) {
         vals = xml2::xml_find_all(x, "./Cube[@TIME and @OBS_VALUE]", ns)
         date = as.Date(xml2::xml_attr(vals, "TIME"))
         value = as.numeric(xml2::xml_attr(vals, "OBS_VALUE"))
-        dt = as.data.table(list(
-          date = date,
-          key = id,
-          value = value,
-          description = desc,
-          freq = freq_name
-        ))
+        dt = as.data.table(list(date = date, key = id, value = value, description = desc, freq = freq_name))
         dt[, names(attrs) := attrs]
       },
       .fill = TRUE

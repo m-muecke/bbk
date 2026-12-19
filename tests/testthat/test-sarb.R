@@ -98,10 +98,7 @@ test_that("sarb_indicators input validation works", {
 test_that("parse_sarb_indicators works", {
   json = jsonlite::fromJSON(test_path("fixtures", "sarb-indicators.json"), simplifyVector = FALSE)
   actual = parse_sarb_indicators(json)
-  expect_names(
-    names(actual),
-    identical.to = c("date", "key", "value", "title", "section", "unit", "source")
-  )
+  expect_names(names(actual), identical.to = c("date", "key", "value", "title", "section", "unit", "source"))
   expect_data_table(actual, nrows = 4L)
   expect_date(actual$date, any.missing = FALSE)
   expect_identical(actual$key[[1L]], "NRI6631L")
@@ -158,10 +155,7 @@ test_that("sarb_release_data input validation works", {
 test_that("parse_sarb_release_data works", {
   json = jsonlite::fromJSON(test_path("fixtures", "sarb-release-data.json"), simplifyVector = FALSE)
   actual = parse_sarb_release_data(json)
-  expect_names(
-    names(actual),
-    identical.to = c("date", "key", "value", "title", "section", "description")
-  )
+  expect_names(names(actual), identical.to = c("date", "key", "value", "title", "section", "description"))
   expect_data_table(actual, nrows = 5L)
   expect_set_equal(actual$date, as.Date("2026-07-31"))
   m0 = actual[key == "MON0088A"]

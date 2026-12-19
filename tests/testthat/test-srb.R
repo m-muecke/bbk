@@ -148,22 +148,11 @@ test_that("parse_srb_series works", {
 })
 
 test_that("parse_srb_forecast_series works", {
-  json = jsonlite::fromJSON(
-    test_path("fixtures", "srb-forecast-series.json"),
-    simplifyVector = FALSE
-  )
+  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecast-series.json"), simplifyVector = FALSE)
   actual = parse_srb_forecast_series(json)
   expect_names(
     names(actual),
-    identical.to = c(
-      "series_id",
-      "decimals",
-      "start_date",
-      "description",
-      "source_agency",
-      "unit",
-      "note"
-    )
+    identical.to = c("series_id", "decimals", "start_date", "description", "source_agency", "unit", "note")
   )
   expect_identical(actual$series_id, c("SEQGDPNAASA", "SEQGDPNAYSA", "SEQGDPNAACA"))
   expect_identical(actual$start_date[[1L]], as.Date("1981-03-31"))
@@ -171,10 +160,7 @@ test_that("parse_srb_forecast_series works", {
 })
 
 test_that("parse_srb_forecast_series handles empty response", {
-  json = jsonlite::fromJSON(
-    test_path("fixtures", "srb-forecast-series.json"),
-    simplifyVector = FALSE
-  )
+  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecast-series.json"), simplifyVector = FALSE)
   actual = parse_srb_forecast_series(list())
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_srb_forecast_series(json), class))
@@ -262,19 +248,12 @@ test_that("parse_srb_swestr works for compounded averages", {
 test_that("parse_srb_swestr works for the index", {
   json = jsonlite::fromJSON(test_path("fixtures", "srb-swestr-index.json"), simplifyVector = FALSE)
   actual = parse_srb_swestr(json, "SWESTRINDEX")
-  expect_names(
-    names(actual),
-    identical.to = c("date", "key", "value", "publication_time", "republication")
-  )
+  expect_names(names(actual), identical.to = c("date", "key", "value", "publication_time", "republication"))
   expect_identical(actual$value[[1L]], 103.87101153)
 })
 
 test_that("parse_srb_swestr returns the same columns for an empty response", {
-  fixtures = c(
-    SWESTR = "srb-swestr",
-    SWESTRAVG3M = "srb-swestr-avg",
-    SWESTRINDEX = "srb-swestr-index"
-  )
+  fixtures = c(SWESTR = "srb-swestr", SWESTRAVG3M = "srb-swestr-avg", SWESTRINDEX = "srb-swestr-index")
   for (series in names(fixtures)) {
     file = test_path("fixtures", paste0(fixtures[[series]], ".json"))
     actual = parse_srb_swestr(jsonlite::fromJSON(file, simplifyVector = FALSE), series)

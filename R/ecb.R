@@ -173,11 +173,5 @@ ecb_error_body = function(resp) {
 }
 
 ecb = function(resource, ..., accept = NULL) {
-  sdmx_request(
-    "https://data-api.ecb.europa.eu/service/",
-    resource,
-    ...,
-    accept = accept,
-    error_body = ecb_error_body
-  )
+  sdmx_request("https://data-api.ecb.europa.eu/service/", resource, ..., accept = accept, error_body = ecb_error_body)
 }

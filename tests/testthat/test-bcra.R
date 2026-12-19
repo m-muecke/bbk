@@ -13,10 +13,7 @@ test_that("parse_bcra_data works", {
   json = jsonlite::fromJSON(test_path("fixtures", "bcra-data.json"), simplifyVector = FALSE)
   actual = parse_bcra_data(json$results[[1L]]$detalle, 1L)
   expect_names(names(actual), identical.to = c("date", "key", "value"))
-  expect_identical(
-    actual$date,
-    as.Date(c("2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-09"))
-  )
+  expect_identical(actual$date, as.Date(c("2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-09")))
   expect_set_equal(actual$key, 1L)
   expect_identical(actual$value, c(49371, 48805, 49167, 49259, 49321))
 })
@@ -25,10 +22,7 @@ test_that("parse_bcra_data handles empty response", {
   json = jsonlite::fromJSON(test_path("fixtures", "bcra-data.json"), simplifyVector = FALSE)
   actual = parse_bcra_data(list(), 1L)
   expect_data_table(actual, nrows = 0L)
-  expect_identical(
-    lapply(actual, class),
-    lapply(parse_bcra_data(json$results[[1L]]$detalle, 1L), class)
-  )
+  expect_identical(lapply(actual, class), lapply(parse_bcra_data(json$results[[1L]]$detalle, 1L), class))
 })
 
 test_that("bcra_data requests each key and follows the pages", {
@@ -82,10 +76,7 @@ test_that("bcra_page_count counts the pages of a result", {
 test_that("bcra_error_body reads the messages of the API", {
   resp = httr2::response_json(
     400L,
-    body = list(
-      status = 400L,
-      errorMessages = list("Fecha desde no debe ser mayor a la fecha hasta.")
-    )
+    body = list(status = 400L, errorMessages = list("Fecha desde no debe ser mayor a la fecha hasta."))
   )
   expect_identical(bcra_error_body(resp), "Fecha desde no debe ser mayor a la fecha hasta.")
   expect_null(bcra_error_body(httr2::response(502L, headers = "Content-Type: text/html")))
@@ -153,16 +144,8 @@ test_that("parse_bcra_fx_rates works for all currencies of a day", {
 })
 
 test_that("parse_bcra_fx_rates drops repeated quotations", {
-  quote = list(
-    codigoMoneda = "USD",
-    descripcion = "DOLAR E.E.U.U.",
-    tipoPase = 0,
-    tipoCotizacion = 1
-  )
-  json = list(
-    list(fecha = "2001-01-11", detalle = list(quote)),
-    list(fecha = "2001-01-11", detalle = list(quote))
-  )
+  quote = list(codigoMoneda = "USD", descripcion = "DOLAR E.E.U.U.", tipoPase = 0, tipoCotizacion = 1)
+  json = list(list(fecha = "2001-01-11", detalle = list(quote)), list(fecha = "2001-01-11", detalle = list(quote)))
   expect_data_table(parse_bcra_fx_rates(json), nrows = 1L)
 })
 

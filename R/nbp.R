@@ -30,14 +30,7 @@ nbp_fx_rates = function(table, code = NULL, start_date = NULL, end_date = NULL, 
   last_n = assert_count(last_n, positive = TRUE, null.ok = TRUE, coerce = TRUE)
 
   resource = if (is.null(code)) "exchangerates/tables" else "exchangerates/rates"
-  path = nbp_path(
-    resource,
-    table = table,
-    code = code,
-    start_date = start_date,
-    end_date = end_date,
-    last_n = last_n
-  )
+  path = nbp_path(resource, table = table, code = code, start_date = start_date, end_date = end_date, last_n = last_n)
   json = nbp(path)
   parse_nbp_fx_rates(json, table, code)
 }

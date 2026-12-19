@@ -59,14 +59,7 @@ extract_metadata = function(string, pattern) {
   if (length(x) == 0L) {
     return(NA_character_)
   }
-  fields = scan(
-    text = x[[1L]],
-    what = "",
-    sep = ",",
-    quote = "\"",
-    quiet = TRUE,
-    na.strings = character()
-  )
+  fields = scan(text = x[[1L]], what = "", sep = ",", quote = "\"", quiet = TRUE, na.strings = character())
   if (length(fields) < 2L) NA_character_ else fields[[2L]]
 }
 
@@ -82,13 +75,7 @@ get_api_key = function(env_var) {
   if (is_testing()) {
     testthat::skip(sprintf("%s env var is not configured", env_var))
   }
-  stop(
-    sprintf(
-      "No API key found, please supply with `api_key` argument or with %s env var.",
-      env_var
-    ),
-    call. = FALSE
-  )
+  stop(sprintf("No API key found, please supply with `api_key` argument or with %s env var.", env_var), call. = FALSE)
 }
 
 with_time_locale = function(new, code) {

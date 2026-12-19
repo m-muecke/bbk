@@ -27,11 +27,7 @@ test_that("bdp_data follows next_page and keeps every series", {
   page = function(ids, values, next_page = NULL) {
     extension = list(
       series = lapply(ids, \(i) {
-        list(
-          id = i,
-          label = paste0("s", i),
-          dimension_category = list(list(dimension_id = 7L, category_id = i))
-        )
+        list(id = i, label = paste0("s", i), dimension_category = list(list(dimension_id = 7L, category_id = i)))
       })
     )
     if (!is.null(next_page)) {
@@ -109,9 +105,7 @@ test_that("parse_bdp_data keeps missing observations as NA instead of collapsing
     id = list("reference_date"),
     size = list(3L),
     role = list(time = list("reference_date")),
-    dimension = list(
-      reference_date = list(category = list(index = list("2020-01-01", "2020-02-01", "2020-03-01")))
-    ),
+    dimension = list(reference_date = list(category = list(index = list("2020-01-01", "2020-02-01", "2020-03-01")))),
     value = list(1.5, NULL, 2.0),
     status = list("F", "M", "F"),
     extension = list(series = list(list(id = 1L, label = "s1")))
@@ -153,16 +147,8 @@ test_that("parse_bdp_data drops sparse cells without an observation", {
     status = list(`0` = "F", `1` = "F", `2` = "F", `4` = "M", `5` = "F"),
     extension = list(
       series = list(
-        list(
-          id = 1L,
-          label = "s1",
-          dimension_category = list(list(dimension_id = "s", category_id = "a"))
-        ),
-        list(
-          id = 2L,
-          label = "s2",
-          dimension_category = list(list(dimension_id = "s", category_id = "b"))
-        )
+        list(id = 1L, label = "s1", dimension_category = list(list(dimension_id = "s", category_id = "a"))),
+        list(id = 2L, label = "s2", dimension_category = list(list(dimension_id = "s", category_id = "b")))
       )
     )
   )
@@ -191,16 +177,8 @@ test_that("parse_bdp_data handles a dense value array", {
     value = list(1, 2, 3, 4, 5, 6),
     extension = list(
       series = list(
-        list(
-          id = 1L,
-          label = "s1",
-          dimension_category = list(list(dimension_id = 7L, category_id = 10L))
-        ),
-        list(
-          id = 2L,
-          label = "s2",
-          dimension_category = list(list(dimension_id = 7L, category_id = 20L))
-        )
+        list(id = 1L, label = "s1", dimension_category = list(list(dimension_id = 7L, category_id = 10L))),
+        list(id = 2L, label = "s2", dimension_category = list(list(dimension_id = 7L, category_id = 20L)))
       )
     )
   )

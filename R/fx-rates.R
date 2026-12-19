@@ -39,13 +39,7 @@ ecb_fx_rates = function(x = "latest") {
   dt[, let(Date = parse_ecb_fx_date(Date))]
   dt[, names(.SD) := map(.SD, as.numeric), .SDcols = !"Date"]
   dt = dt |>
-    melt(
-      id.vars = "Date",
-      variable.name = "currency",
-      value.name = "rate",
-      na.rm = TRUE,
-      variable.factor = FALSE
-    ) |>
+    melt(id.vars = "Date", variable.name = "currency", value.name = "rate", na.rm = TRUE, variable.factor = FALSE) |>
     setnames(tolower)
   dt[]
 }

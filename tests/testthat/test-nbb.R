@@ -55,11 +55,7 @@ test_that("nbb_dimension works", {
   actual = nbb_dimension("DSD_EXR")
   expect_identical(
     actual,
-    data.table(
-      id = c("FREQ", "EXR_CURRENCY"),
-      position = 1:2,
-      codelist = c("CL_FREQ", "CL_EXR_CURRENCY")
-    )
+    data.table(id = c("FREQ", "EXR_CURRENCY"), position = 1:2, codelist = c("CL_FREQ", "CL_EXR_CURRENCY"))
   )
 })
 
@@ -81,10 +77,7 @@ test_that("nbb_metadata works", {
   })
   expect_identical(
     nbb_metadata("dataflow", "DF_EXR"),
-    data.table(
-      id = "DF_EXR",
-      name = "Reference exchange rates of the euro in national currency units"
-    )
+    data.table(id = "DF_EXR", name = "Reference exchange rates of the euro in national currency units")
   )
   expect_identical(
     nbb_metadata("dataflow", "DF_EXR", lang = "nl")$name,

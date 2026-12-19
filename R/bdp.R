@@ -219,13 +219,7 @@ bdp_freq = function(dates) {
 #' bdp_series(12518356L)
 #' }
 bdp_series = function(series_ids, lang = "en") {
-  series_ids = assert_integerish(
-    series_ids,
-    lower = 1L,
-    min.len = 1L,
-    any.missing = FALSE,
-    coerce = TRUE
-  )
+  series_ids = assert_integerish(series_ids, lower = 1L, min.len = 1L, any.missing = FALSE, coerce = TRUE)
   assert_choice(lang, c("en", "pt"))
 
   json = bdp("series", lang = lang, series_ids = series_ids)

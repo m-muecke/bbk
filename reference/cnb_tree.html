@@ -69,8 +69,8 @@
 
 <dl><dt id="arg-indicator-id">indicator_id<a class="anchor" aria-label="anchor" href="#arg-indicator-id"></a></dt>
 <dd><p>(<code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code> | <code>NULL</code>)<br>
-One or more indicator identifiers to retrieve (e.g. <code>"SMV5M603"</code>). Exactly one of
-<code>indicator_id</code>, <code>set_id</code>, <code>base_id</code>, or <code>selection_id</code> must be provided.</p></dd>
+One or more indicator identifiers to retrieve (e.g. <code>"SMV5M603"</code>). Exactly one of <code>indicator_id</code>, <code>set_id</code>,
+<code>base_id</code>, or <code>selection_id</code> must be provided.</p></dd>
 
 
 <dt id="arg-set-id">set_id<a class="anchor" aria-label="anchor" href="#arg-set-id"></a></dt>
@@ -95,14 +95,14 @@ Language for the textual attributes, either <code>"en"</code> or <code>"cs"</cod
 
 <dt id="arg-api-key">api_key<a class="anchor" aria-label="anchor" href="#arg-api-key"></a></dt>
 <dd><p>(<code>character(1)</code>)<br>
-API key to use for the request. Defaults to the value returned by <code>cnb_arad_key()</code>, which reads
-from the <code>CNB_ARAD_KEY</code> environment variable.</p></dd>
+API key to use for the request. Defaults to the value returned by <code>cnb_arad_key()</code>, which reads from the
+<code>CNB_ARAD_KEY</code> environment variable.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code> with columns <code>indicator_id</code> and <code>path</code>, where <code>path</code> is the
-slash-separated location of the indicator in the ARAD tree.</p>
+    <p>A <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code> with columns <code>indicator_id</code> and <code>path</code>, where <code>path</code> is the slash-separated
+location of the indicator in the ARAD tree.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

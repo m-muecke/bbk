@@ -67,21 +67,20 @@ The series keys to query. See <code><a href="sarb_rates.html">sarb_rates()</a></
 
 <dt id="arg-start-date">start_date<a class="anchor" aria-label="anchor" href="#arg-start-date"></a></dt>
 <dd><p>(<code>Date(1)</code> | <code>character(1)</code> | <code>NULL</code>)<br>
-Start date of the data (e.g., <code>"2024-01-01"</code>). If <code>NULL</code>, all available data is returned.
-Default <code>NULL</code>.</p></dd>
+Start date of the data (e.g., <code>"2024-01-01"</code>). If <code>NULL</code>, all available data is returned. Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-end-date">end_date<a class="anchor" aria-label="anchor" href="#arg-end-date"></a></dt>
 <dd><p>(<code>Date(1)</code> | <code>character(1)</code> | <code>NULL</code>)<br>
-End date of the data, in the same format as <code>start_date</code>. If <code>NULL</code>, data up to the latest
-available date is returned. Default <code>NULL</code>.</p></dd>
+End date of the data, in the same format as <code>start_date</code>. If <code>NULL</code>, data up to the latest available date is
+returned. Default <code>NULL</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code> with the requested data. Observations below daily
-frequency are dated at the end of their period. A <code>key</code> that the SARB doesn't know returns no
-rows, because the API doesn't report it as an error.</p>
+    <p>A <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code> with the requested data. Observations below daily frequency are dated at the
+end of their period. A <code>key</code> that the SARB doesn't know returns no rows, because the API doesn't report it as an
+error.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

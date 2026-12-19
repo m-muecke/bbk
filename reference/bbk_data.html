@@ -86,33 +86,31 @@ The start date of the data. Supported formats:</p><ul><li><p>YYYY for annual dat
 <li><p>YYYY-MM for monthly data (e.g., <code>"2019-01"</code>)</p></li>
 <li><p>YYYY-W[01-53] for weekly data (e.g., <code>"2019-W01"</code>)</p></li>
 <li><p>YYYY-MM-DD for daily and business data (e.g., <code>"2019-01-01"</code>)</p></li>
-</ul><p>If <code>NULL</code>, no start date restriction is applied (data retrieved from the earliest available
-date). Default <code>NULL</code>.</p></dd>
+</ul><p>If <code>NULL</code>, no start date restriction is applied (data retrieved from the earliest available date). Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-end-period">end_period<a class="anchor" aria-label="anchor" href="#arg-end-period"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>integer(1)</code> | <code>NULL</code>)<br>
-The end date of the data, in the same format as start_period. If <code>NULL</code>, no end date
-restriction is applied (data retrieved up to the most recent available date). Default <code>NULL</code>.</p></dd>
+The end date of the data, in the same format as start_period. If <code>NULL</code>, no end date restriction is applied (data
+retrieved up to the most recent available date). Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-first-n">first_n<a class="anchor" aria-label="anchor" href="#arg-first-n"></a></dt>
 <dd><p>(<code>numeric(1)</code> | <code>NULL</code>)<br>
-Number of observations to retrieve from the start of the series. If <code>NULL</code>, no restriction is
-applied. Default <code>NULL</code>.</p></dd>
+Number of observations to retrieve from the start of the series. If <code>NULL</code>, no restriction is applied.
+Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-last-n">last_n<a class="anchor" aria-label="anchor" href="#arg-last-n"></a></dt>
 <dd><p>(<code>numeric(1)</code> | <code>NULL</code>)<br>
-Number of observations to retrieve from the end of the series. If <code>NULL</code>, no restriction is
-applied. Default <code>NULL</code>.</p></dd>
+Number of observations to retrieve from the end of the series. If <code>NULL</code>, no restriction is applied.
+Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-updated-after">updated_after<a class="anchor" aria-label="anchor" href="#arg-updated-after"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>Date(1)</code> | <code>POSIXct(1)</code> | <code>NULL</code>)<br>
-Retrieve only observations updated after the given timestamp (e.g.,
-<code>"2024-06-01T00:00:00"</code>). Useful for incremental retrieval. If <code>NULL</code>, no restriction is
-applied. Default <code>NULL</code>.</p></dd>
+Retrieve only observations updated after the given timestamp (e.g., <code>"2024-06-01T00:00:00"</code>).
+Useful for incremental retrieval. If <code>NULL</code>, no restriction is applied. Default <code>NULL</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

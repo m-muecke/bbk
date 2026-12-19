@@ -74,34 +74,33 @@ The dataflow to query (e.g., <code>"DF_EXR"</code>). See <code><a href="nbb_meta
 
 <dt id="arg-key">key<a class="anchor" aria-label="anchor" href="#arg-key"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>NULL</code>)<br>
-The series key to query using dot-separated dimension values
-(e.g., <code>"D.USD"</code>). Use <code>+</code> for multiple values in one dimension
-(e.g., <code>"M.USD+GBP"</code>). If <code>NULL</code>, all data for the flow is returned.
+The series key to query using dot-separated dimension values (e.g., <code>"D.USD"</code>).
+Use <code>+</code> for multiple values in one dimension (e.g., <code>"M.USD+GBP"</code>). If <code>NULL</code>, all data for the flow is returned.
 Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-start-period">start_period<a class="anchor" aria-label="anchor" href="#arg-start-period"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>integer(1)</code> | <code>NULL</code>)<br>
-Start date of the data (e.g., <code>"2024-01"</code> or <code>2024</code>). If <code>NULL</code>, no start date restriction
-is applied. Default <code>NULL</code>.</p></dd>
+Start date of the data (e.g., <code>"2024-01"</code> or <code>2024</code>). If <code>NULL</code>, no start date restriction is applied.
+Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-end-period">end_period<a class="anchor" aria-label="anchor" href="#arg-end-period"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>integer(1)</code> | <code>NULL</code>)<br>
-End date of the data, in the same format as start_period. If <code>NULL</code>, no end date restriction is
-applied. Default <code>NULL</code>.</p></dd>
+End date of the data, in the same format as start_period. If <code>NULL</code>, no end date restriction is applied.
+Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-first-n">first_n<a class="anchor" aria-label="anchor" href="#arg-first-n"></a></dt>
 <dd><p>(<code>numeric(1)</code> | <code>NULL</code>)<br>
-Number of observations to retrieve from the start of the series. If <code>NULL</code>, no restriction is
-applied. Default <code>NULL</code>.</p></dd>
+Number of observations to retrieve from the start of the series. If <code>NULL</code>, no restriction is applied.
+Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-last-n">last_n<a class="anchor" aria-label="anchor" href="#arg-last-n"></a></dt>
 <dd><p>(<code>numeric(1)</code> | <code>NULL</code>)<br>
-Number of observations to retrieve from the end of the series. If <code>NULL</code>, no restriction is
-applied. Default <code>NULL</code>.</p></dd>
+Number of observations to retrieve from the end of the series. If <code>NULL</code>, no restriction is applied.
+Default <code>NULL</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

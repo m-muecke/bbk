@@ -62,28 +62,26 @@
 
 <dl><dt id="arg-db">db<a class="anchor" aria-label="anchor" href="#arg-db"></a></dt>
 <dd><p>(<code>character(1)</code>)<br>
-The database code to query (e.g., <code>"FM08"</code> for foreign exchange rates). See the
-<a href="https://www.stat-search.boj.or.jp/info/api_manual_en.pdf" class="external-link">API manual</a> for available databases.</p></dd>
+The database code to query (e.g., <code>"FM08"</code> for foreign exchange rates).
+See the <a href="https://www.stat-search.boj.or.jp/info/api_manual_en.pdf" class="external-link">API manual</a> for available databases.</p></dd>
 
 
 <dt id="arg-code">code<a class="anchor" aria-label="anchor" href="#arg-code"></a></dt>
 <dd><p>(<code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>)<br>
-One or more series codes to query (e.g., <code>"FXERD01"</code> for USD/JPY spot rate). Maximum 250
-codes per request. All codes must have the same frequency. Use <code><a href="boj_metadata.html">boj_metadata()</a></code> to find
-available codes.</p></dd>
+One or more series codes to query (e.g., <code>"FXERD01"</code> for USD/JPY spot rate). Maximum 250 codes per request.
+All codes must have the same frequency. Use <code><a href="boj_metadata.html">boj_metadata()</a></code> to find available codes.</p></dd>
 
 
 <dt id="arg-start-date">start_date<a class="anchor" aria-label="anchor" href="#arg-start-date"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>integer(1)</code> | <code>NULL</code>)<br>
-Start date of the data. Format depends on frequency: <code>"YYYYMM"</code> for daily, weekly, and
-monthly data, <code>"YYYYQQ"</code> for quarterly (where QQ is 01-04), and <code>"YYYY"</code> for annual.
-If <code>NULL</code>, all available data is returned. Default <code>NULL</code>.</p></dd>
+Start date of the data. Format depends on frequency: <code>"YYYYMM"</code> for daily, weekly, and monthly data, <code>"YYYYQQ"</code> for
+quarterly (where QQ is 01-04), and <code>"YYYY"</code> for annual. If <code>NULL</code>, all available data is returned. Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-end-date">end_date<a class="anchor" aria-label="anchor" href="#arg-end-date"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>integer(1)</code> | <code>NULL</code>)<br>
-End date of the data, in the same format as start_date. If <code>NULL</code>, data up to the latest
-available date is returned. Default <code>NULL</code>.</p></dd>
+End date of the data, in the same format as start_date. If <code>NULL</code>, data up to the latest available date is
+returned. Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-lang">lang<a class="anchor" aria-label="anchor" href="#arg-lang"></a></dt>

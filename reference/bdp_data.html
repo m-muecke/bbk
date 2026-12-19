@@ -81,8 +81,7 @@ The dataset ID within the domain.</p></dd>
 
 <dt id="arg-series-ids">series_ids<a class="anchor" aria-label="anchor" href="#arg-series-ids"></a></dt>
 <dd><p>(<code><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer()</a></code> | <code>NULL</code>)<br>
-Optional series IDs to filter the dataset. If <code>NULL</code>, every series in the dataset is
-returned.</p></dd>
+Optional series IDs to filter the dataset. If <code>NULL</code>, every series in the dataset is returned.</p></dd>
 
 
 <dt id="arg-start-date">start_date<a class="anchor" aria-label="anchor" href="#arg-start-date"></a></dt>
@@ -102,9 +101,8 @@ Return only the last <code>n</code> observations per series.</p></dd>
 
 <dt id="arg-updated-after">updated_after<a class="anchor" aria-label="anchor" href="#arg-updated-after"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>Date(1)</code> | <code>POSIXct(1)</code> | <code>NULL</code>)<br>
-Retrieve only observations published after the given timestamp (e.g.,
-<code>"2024-06-01T00:00:00"</code>). Useful for incremental retrieval. If <code>NULL</code>, no restriction is
-applied. Default <code>NULL</code>.</p></dd>
+Retrieve only observations published after the given timestamp (e.g., <code>"2024-06-01T00:00:00"</code>).
+Useful for incremental retrieval. If <code>NULL</code>, no restriction is applied. Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-lang">lang<a class="anchor" aria-label="anchor" href="#arg-lang"></a></dt>
@@ -118,9 +116,8 @@ Language for labels, either <code>"en"</code> or <code>"pt"</code>.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The BPstat API uses a two-step workflow: first look up the series metadata with
-<code><a href="bdp_series.html">bdp_series()</a></code> to find the <code>domain_id</code> and <code>dataset_id</code>, then use those to fetch the actual
-observations.</p>
+    <p>The BPstat API uses a two-step workflow: first look up the series metadata with <code><a href="bdp_series.html">bdp_series()</a></code> to find the
+<code>domain_id</code> and <code>dataset_id</code>, then use those to fetch the actual observations.</p>
 <p>You can browse available series at the <a href="https://bpstat.bportugal.pt" class="external-link">BPstat portal</a>.</p>
     </div>
     <div class="section level2">

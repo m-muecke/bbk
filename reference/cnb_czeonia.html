@@ -62,20 +62,20 @@
 
 <dl><dt id="arg-date">date<a class="anchor" aria-label="anchor" href="#arg-date"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>Date(1)</code> | <code>NULL</code>)<br>
-The date to query. If <code>NULL</code>, the latest available rates are returned. Mutually exclusive with
-<code>year</code>. Default <code>NULL</code>.</p></dd>
+The date to query. If <code>NULL</code>, the latest available rates are returned. Mutually exclusive with <code>year</code>.
+Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-year">year<a class="anchor" aria-label="anchor" href="#arg-year"></a></dt>
 <dd><p>(<code>integer(1)</code> | <code>NULL</code>)<br>
-A calendar year, returning rates for every working day of that year. Mutually exclusive with
-<code>date</code>. Default <code>NULL</code>.</p></dd>
+A calendar year, returning rates for every working day of that year. Mutually exclusive with <code>date</code>.
+Default <code>NULL</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code> with the requested rates. The <code>czeonia</code> column holds the
-rate in percent and <code>volume</code> the trading volume in millions of Czech koruna.</p>
+    <p>A <code><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table::data.table()</a></code> with the requested rates. The <code>czeonia</code> column holds the rate in percent and
+<code>volume</code> the trading volume in millions of Czech koruna.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

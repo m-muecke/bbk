@@ -75,9 +75,8 @@ The dataflow to query. See <code><a href="bis_metadata.html">bis_metadata()</a><
 
 <dt id="arg-key">key<a class="anchor" aria-label="anchor" href="#arg-key"></a></dt>
 <dd><p>(<code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code> | <code>NULL</code>)<br>
-The series keys to query using dot-separated dimension values
-(e.g., <code>"M.CH"</code>). Use <code>+</code> for multiple values in one dimension
-(e.g., <code>"M.CH+US"</code>). If <code>NULL</code>, all data for the flow is returned.
+The series keys to query using dot-separated dimension values (e.g., <code>"M.CH"</code>).
+Use <code>+</code> for multiple values in one dimension (e.g., <code>"M.CH+US"</code>). If <code>NULL</code>, all data for the flow is returned.
 Default <code>NULL</code>.</p></dd>
 
 
@@ -88,33 +87,31 @@ Start date of the data. Supported formats:</p><ul><li><p>YYYY for annual data (e
 <li><p>YYYY-Q[1-4] for quarterly data (e.g., <code>"2019-Q1"</code>)</p></li>
 <li><p>YYYY-MM for monthly data (e.g., <code>"2019-01"</code>)</p></li>
 <li><p>YYYY-MM-DD for daily data (e.g., <code>"2019-01-01"</code>)</p></li>
-</ul><p>If <code>NULL</code>, no start date restriction is applied (data retrieved from the earliest available
-date). Default <code>NULL</code>.</p></dd>
+</ul><p>If <code>NULL</code>, no start date restriction is applied (data retrieved from the earliest available date). Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-end-period">end_period<a class="anchor" aria-label="anchor" href="#arg-end-period"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>integer(1)</code> | <code>NULL</code>)<br>
-End date of the data, in the same format as start_period. If <code>NULL</code>, no end date restriction is
-applied (data retrieved up to the most recent available date). Default <code>NULL</code>.</p></dd>
+End date of the data, in the same format as start_period. If <code>NULL</code>, no end date restriction is applied (data
+retrieved up to the most recent available date). Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-first-n">first_n<a class="anchor" aria-label="anchor" href="#arg-first-n"></a></dt>
 <dd><p>(<code>numeric(1)</code> | <code>NULL</code>)<br>
-Number of observations to retrieve from the start of the series. If <code>NULL</code>, no restriction is
-applied. Default <code>NULL</code>.</p></dd>
+Number of observations to retrieve from the start of the series. If <code>NULL</code>, no restriction is applied.
+Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-last-n">last_n<a class="anchor" aria-label="anchor" href="#arg-last-n"></a></dt>
 <dd><p>(<code>numeric(1)</code> | <code>NULL</code>)<br>
-Number of observations to retrieve from the end of the series. If <code>NULL</code>, no restriction is
-applied. Default <code>NULL</code>.</p></dd>
+Number of observations to retrieve from the end of the series. If <code>NULL</code>, no restriction is applied.
+Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-updated-after">updated_after<a class="anchor" aria-label="anchor" href="#arg-updated-after"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>Date(1)</code> | <code>POSIXct(1)</code> | <code>NULL</code>)<br>
-Retrieve only observations updated after the given timestamp (e.g.,
-<code>"2024-06-01T00:00:00"</code>). Useful for incremental retrieval. If <code>NULL</code>, no restriction is
-applied. Default <code>NULL</code>.</p></dd>
+Retrieve only observations updated after the given timestamp (e.g., <code>"2024-06-01T00:00:00"</code>).
+Useful for incremental retrieval. If <code>NULL</code>, no restriction is applied. Default <code>NULL</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

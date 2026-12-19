@@ -78,22 +78,20 @@ The second series ID (e.g., <code>"SEKEURPMI"</code>).</p></dd>
 
 <dt id="arg-start-date">start_date<a class="anchor" aria-label="anchor" href="#arg-start-date"></a></dt>
 <dd><p>(<code>Date(1)</code> | <code>character(1)</code> | <code>NULL</code>)<br>
-Start date of the data (e.g., <code>"2024-01-01"</code>). If <code>NULL</code>, all available data is returned.
-Default <code>NULL</code>.</p></dd>
+Start date of the data (e.g., <code>"2024-01-01"</code>). If <code>NULL</code>, all available data is returned. Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-end-date">end_date<a class="anchor" aria-label="anchor" href="#arg-end-date"></a></dt>
 <dd><p>(<code>Date(1)</code> | <code>character(1)</code> | <code>NULL</code>)<br>
-End date of the data, in the same format as start_date. If <code>NULL</code>, data up to the latest
-available date is returned. Default <code>NULL</code>.</p></dd>
+End date of the data, in the same format as start_date. If <code>NULL</code>, data up to the latest available date is
+returned. Default <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-api-key">api_key<a class="anchor" aria-label="anchor" href="#arg-api-key"></a></dt>
 <dd><p>(<code>character(1)</code> | <code>NULL</code>)<br>
-An optional key for the Riksbank API portal. Without a key, the SWEA and SWESTR APIs allow 5
-calls per minute and 1,000 per day per IP address, and a free key from
-<a href="https://developer.api.riksbank.se/" class="external-link">https://developer.api.riksbank.se/</a> raises this to 200 calls per minute and 30,000 per week.
-Defaults to the <code>RIKSBANK_KEY</code> environment variable, or <code>NULL</code> if it isn't set.</p></dd>
+An optional key for the Riksbank API portal. Without a key, the SWEA and SWESTR APIs allow 5 calls per minute and
+1,000 per day per IP address, and a free key from <a href="https://developer.api.riksbank.se/" class="external-link">https://developer.api.riksbank.se/</a> raises this to 200 calls per
+minute and 30,000 per week. Defaults to the <code>RIKSBANK_KEY</code> environment variable, or <code>NULL</code> if it isn't set.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -65,10 +65,83 @@ should occur after 7 pm ET to ensure retrieval of the latest updates.
 # \donttest{
 # fetch latest exchange rates
 boc_fx_rates()
-#> Error in req_perform(req_url_query(base_request(url), startDate = start_date,     endDate = end_date, limit = limit, skip = skip)): HTTP 403 Forbidden.
+#>      exchange_rate_id    rate exchange_rate_effective_timestamp
+#>                 <int>   <num>                            <POSc>
+#>   1:          5861733 0.25440                        2026-12-20
+#>   2:          5861734 0.14450                        2026-12-20
+#>   3:          5861735 0.00000                        2026-12-20
+#>   4:          5861736 0.34770                        2026-12-20
+#>   5:          5861737 1.00000                        2026-12-20
+#>  ---                                                           
+#> 151:          5861883 0.00153                        2026-12-20
+#> 152:          5861884 0.45851                        2026-12-20
+#> 153:          5861885 0.00054                        2026-12-20
+#> 154:          5861886 0.06579                        2026-12-20
+#> 155:          5861887 0.20771                        2026-12-20
+#>      exchange_rate_expiry_timestamp exchange_rate_source from_currency
+#>                              <POSc>               <char>        <char>
+#>   1:            2026-12-20 23:59:59                  BoC           BRL
+#>   2:            2026-12-20 23:59:59                  BoC           NOK
+#>   3:            2026-12-20 23:59:59                 CBSA           SYP
+#>   4:            2026-12-20 23:59:59                  BoC           PLN
+#>   5:            2026-12-20 23:59:59                 CBSA           CAD
+#>  ---                                                                  
+#> 151:            2026-12-20 23:59:59                 CBSA           VES
+#> 152:            2026-12-20 23:59:59                 CBSA           TND
+#> 153:            2026-12-20 23:59:59                 CBSA           TZS
+#> 154:            2026-12-20 23:59:59                 CBSA           ZMW
+#> 155:            2026-12-20 23:59:59                 CBSA           TTD
+#>      from_currency_csn to_currency to_currency_csn
+#>                  <int>      <char>           <int>
+#>   1:                30         CAD              36
+#>   2:               148         CAD              36
+#>   3:               188         CAD              36
+#>   4:               159         CAD              36
+#>   5:                36         CAD              36
+#>  ---                                              
+#> 151:               214         CAD              36
+#> 152:               196         CAD              36
+#> 153:               202         CAD              36
+#> 154:               229         CAD              36
+#> 155:               200         CAD              36
 
 # fetch historical exchange rates
 boc_fx_rates(start_date = "2021-10-22", end_date = "2021-10-23", limit = 10, skip = 2)
-#> Error in req_perform(req_url_query(base_request(url), startDate = start_date,     endDate = end_date, limit = limit, skip = skip)): HTTP 403 Forbidden.
+#>     exchange_rate_id     rate exchange_rate_effective_timestamp
+#>                <int>    <num>                            <POSc>
+#>  1:          5546931 0.193100                        2021-10-22
+#>  2:          5546932 1.437200                        2021-10-22
+#>  3:          5546933 0.158900                        2021-10-22
+#>  4:          5546934 0.016500                        2021-10-22
+#>  5:          5546935 0.000087                        2021-10-22
+#>  6:          5546936 0.010850                        2021-10-22
+#>  7:          5546937 0.060900                        2021-10-22
+#>  8:          5546938 0.884600                        2021-10-22
+#>  9:          5546939 0.147900                        2021-10-22
+#> 10:          5546940 0.312500                        2021-10-22
+#>     exchange_rate_expiry_timestamp exchange_rate_source from_currency
+#>                             <POSc>               <char>        <char>
+#>  1:            2021-10-22 23:59:59                  BoC           CNY
+#>  2:            2021-10-22 23:59:59                  BoC           EUR
+#>  3:            2021-10-22 23:59:59                  BoC           HKD
+#>  4:            2021-10-22 23:59:59                  BoC           INR
+#>  5:            2021-10-22 23:59:59                  BoC           IDR
+#>  6:            2021-10-22 23:59:59                  BoC           JPY
+#>  7:            2021-10-22 23:59:59                  BoC           MXN
+#>  8:            2021-10-22 23:59:59                  BoC           NZD
+#>  9:            2021-10-22 23:59:59                  BoC           NOK
+#> 10:            2021-10-22 23:59:59                  BoC           PEN
+#>     from_currency_csn to_currency to_currency_csn
+#>                 <int>      <char>           <int>
+#>  1:                42         CAD              36
+#>  2:                66         CAD              36
+#>  3:                87         CAD              36
+#>  4:                95         CAD              36
+#>  5:                92         CAD              36
+#>  6:               102         CAD              36
+#>  7:               138         CAD              36
+#>  8:               150         CAD              36
+#>  9:               148         CAD              36
+#> 10:               154         CAD              36
 # }
 ```

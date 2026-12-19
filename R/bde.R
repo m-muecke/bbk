@@ -70,6 +70,8 @@ parse_bde_data = function(json) {
         dt = as.data.table(x[names(x) != "informacion"])
         meta = setnames(rbindlist(x$informacion), c("name", "value"))
         name = NULL
+        # accents are folded first, as tolower() leaves accented capitals unchanged in a C locale
+        meta[, let(name = chartr(bde_accents, "AEIOUaeiou", name))]
         meta[, let(name = gsub("[()]", "", chartr(" ", "_", tolower(name))))]
         meta[name %chin% names(bde_translations), let(name = bde_translations[name])]
         exclude = c(
@@ -144,19 +146,20 @@ parse_bde_latest = function(json) {
   dt[]
 }
 
+bde_accents = "\u00c1\u00c9\u00cd\u00d3\u00da\u00e1\u00e9\u00ed\u00f3\u00fa"
+
+# the names are written without accents, see `bde_accents`
 # fmt: skip
 bde_translations = c(
   nombre = "name",
-  "descripci\u00f3n" = "description",
+  descripcion = "description",
   unidades = "units",
   decimales = "decimals",
-  "n\u00famero_de_observaciones" = "number_of_observations",
+  numero_de_observaciones = "number_of_observations",
   primer_valor = "first_value",
-  "\u00faltimo_valor" = "last_value",
-  # tolower() leaves the accented capital unchanged in a C locale
-  "\u00daltimo_valor" = "last_value",
-  "valor_m\u00ednimo" = "min_value",
-  "valor_m\u00e1ximo" = "max_value",
+  ultimo_valor = "last_value",
+  valor_minimo = "min_value",
+  valor_maximo = "max_value",
   fuente = "source",
   notas = "notes",
   series_relacionadas_cuadro_pdf = "related_series_pdf_table",

@@ -51,3 +51,10 @@ test_that("parse_bde_data translates Spanish metadata names", {
   )
   expect_posixct(actual$date)
 })
+
+test_that("parse_bde_data translates Spanish metadata names in a C locale", {
+  json = readRDS(test_path("fixtures", "bde-data-es.rds"))
+  expected = names(parse_bde_data(json))
+  withr::local_locale(c(LC_CTYPE = "C"))
+  expect_named(parse_bde_data(json), expected)
+})

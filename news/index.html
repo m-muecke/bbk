@@ -54,6 +54,8 @@
 <li>
 <code><a href="../reference/bcb_data.html">bcb_data()</a></code> and the other BCB functions no longer include the HTML page that the BCB serves during outages in their error message, which now shows only the HTTP status.</li>
 <li>
+<code><a href="../reference/bcb_data.html">bcb_data()</a></code>, <code><a href="../reference/nbp_fx_rates.html">nbp_fx_rates()</a></code>, <code><a href="../reference/srb_data.html">srb_data()</a></code>, and the other BCB, NBP, and SRb functions now show the HTTP status when the API answers with an error that has no body, instead of failing to parse the error body.</li>
+<li>
 <code><a href="../reference/bcb_data.html">bcb_data()</a></code>, <code><a href="../reference/srb_data.html">srb_data()</a></code>, and the other BCB and SRb functions now show only the message of a JSON error, such as a start date after the end date or the SRb rate limit, instead of the raw JSON.</li>
 <li>
 <code><a href="../reference/bcb_top5.html">bcb_top5()</a></code> no longer fails for periods before March 2010, where some forecasts have no mean or median. These are now <code>NA</code>.</li>

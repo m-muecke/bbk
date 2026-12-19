@@ -35,6 +35,12 @@
   BCB serves during outages in their error message, which now shows only
   the HTTP status.
 - [`bcb_data()`](https://m-muecke.github.io/bbk/reference/bcb_data.md),
+  [`nbp_fx_rates()`](https://m-muecke.github.io/bbk/reference/nbp_fx_rates.md),
+  [`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md),
+  and the other BCB, NBP, and SRb functions now show the HTTP status
+  when the API answers with an error that has no body, instead of
+  failing to parse the error body.
+- [`bcb_data()`](https://m-muecke.github.io/bbk/reference/bcb_data.md),
   [`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md),
   and the other BCB and SRb functions now show only the message of a
   JSON error, such as a start date after the end date or the SRb rate

@@ -34,11 +34,13 @@ srb_data = function(series, start_date = NULL, end_date = NULL, api_key = srb_ke
   assert_string(api_key, min.chars = 1L, null.ok = TRUE)
 
   start_date = start_date %||% as.Date("1900-01-01")
-  if (is.null(end_date)) {
-    end_date = as.Date(srb("Observations/Latest", series, api_key = api_key)$date)
-  }
-
-  json = srb("Observations", series, format(start_date), format(end_date), api_key = api_key)
+  json = srb(
+    "Observations",
+    series,
+    format(start_date),
+    end_date %&&% format(end_date),
+    api_key = api_key
+  )
   parse_srb_data(json, series)
 }
 

@@ -36,6 +36,22 @@ test_that("srb_data and srb_swestr send the API key header only when a key is su
   expect_identical(keys, c("abc", "abc", NA, NA))
 })
 
+test_that("srb_data sends one request and only appends end_date when supplied", {
+  urls = character()
+  httr2::local_mocked_responses(function(req) {
+    urls <<- c(urls, req$url)
+    httr2::response(204L)
+  })
+  srb_data("SEKEURPMI", api_key = NULL)
+  srb_data("SEKEURPMI", "2024-01-01", api_key = NULL)
+  srb_data("SEKEURPMI", "2024-01-01", "2024-01-31", api_key = NULL)
+  base = "https://api.riksbank.se/swea/v1/Observations/SEKEURPMI"
+  expect_identical(
+    urls,
+    file.path(base, c("1900-01-01", "2024-01-01", "2024-01-01/2024-01-31"))
+  )
+})
+
 test_that("parse_srb_data works", {
   json = jsonlite::fromJSON(test_path("fixtures", "srb-data.json"), simplifyVector = FALSE)
   actual = parse_srb_data(json, "SEKUSDPMI")

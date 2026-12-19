@@ -15,6 +15,7 @@
 * `sarb_data()`, `sarb_indicators()`, and `sarb_rates()` now support South African Reserve Bank (SARB) data (#61).
 * `sarb_indicators()` gains `type = "rate_changes"` for the latest change in the policy rate and the prime lending rate.
 * `sarb_releases()` and `sarb_release_data()` return the data sets of the SARB monthly release of selected data and their latest values.
+* `srb_data()` without `end_date` now sends one request instead of two, which halves its use of the Riksbank rate limit.
 * `srb_data()`, `srb_calendar()`, `srb_cross_rates()`, `srb_series()`, and `srb_swestr()` gain an `api_key` argument, which defaults to the `RIKSBANK_KEY` environment variable. A free key from the Riksbank API portal raises the rate limit of the SWEA and SWESTR APIs from 5 to 200 calls per minute. Without a key, the functions work as before.
 * `srb_forecasts()` returns the forecasts and outcomes of each Riksbank policy round from the Sveriges Riksbank monetary policy data API, and `srb_series()` gains `type = "forecasts"` to list their series.
 * `srb_swestr()` returns the Swedish krona Short Term Rate (SWESTR), its compounded averages, and its index from the Sveriges Riksbank SWESTR API.

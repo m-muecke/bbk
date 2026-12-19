@@ -127,5 +127,7 @@ nbp = function(path) {
 }
 
 nbp_error_body = function(resp) {
-  resp_body_string(resp, "UTF-8")
+  if (resp_has_body(resp)) {
+    resp_body_string(resp, "UTF-8")
+  }
 }

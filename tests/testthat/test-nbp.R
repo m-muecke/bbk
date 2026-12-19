@@ -74,3 +74,8 @@ test_that("parse_nbp_gold works", {
   expect_names(names(actual), must.include = c("date", "price"))
   expect_date(actual$date)
 })
+
+test_that("nbp_gold shows the HTTP status when the API answers an error without a body", {
+  httr2::local_mocked_responses(\(req) httr2::response(404L))
+  expect_error(nbp_gold(), class = "httr2_http_404")
+})

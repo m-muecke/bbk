@@ -438,6 +438,9 @@ srb_key = function() {
 }
 
 srb_error_body = function(resp) {
+  if (!resp_has_body(resp)) {
+    return()
+  }
   if (!resp_is_json(resp)) {
     return(resp_body_string(resp, "UTF-8"))
   }

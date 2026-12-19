@@ -404,6 +404,9 @@ bcb_olinda = function(service, resource, ...) {
 }
 
 bcb_error_body = function(resp) {
+  if (!resp_has_body(resp)) {
+    return()
+  }
   if (resp_is_json(resp)) {
     json = resp_body_json(resp)
     c(json[["erro"]], json[["error"]], json[["message"]])

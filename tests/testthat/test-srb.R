@@ -287,6 +287,11 @@ test_that("srb_error_body reads the message from JSON error bodies", {
   expect_identical(srb_error_body(limit), "Rate limit is exceeded. Try again in 41 seconds.")
 })
 
+test_that("srb_data shows the HTTP status when the API answers an error without a body", {
+  httr2::local_mocked_responses(\(req) httr2::response(404L))
+  expect_error(srb_data("SEKUSDPMI", api_key = NULL), class = "httr2_http_404")
+})
+
 test_that("srb_swestr builds the request for each series", {
   urls = character()
   httr2::local_mocked_responses(function(req) {

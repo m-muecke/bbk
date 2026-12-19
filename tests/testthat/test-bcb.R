@@ -272,3 +272,8 @@ test_that("bcb_error_body reads the message from JSON error bodies", {
   order = httr2::response_json(400L, body = list(erro = "DataFinal deve ser maior ou igual a dataInicial."))
   expect_identical(bcb_error_body(order), "DataFinal deve ser maior ou igual a dataInicial.")
 })
+
+test_that("bcb_data shows the HTTP status when the API answers an error without a body", {
+  httr2::local_mocked_responses(\(req) httr2::response(404L))
+  expect_error(bcb_data(1L), class = "httr2_http_404")
+})

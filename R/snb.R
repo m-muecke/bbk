@@ -128,14 +128,13 @@ parse_snb_data = function(json) {
     cols = map_chr(header, "dim")
     cols = gsub("[[:space:][:punct:]]", "_", tolower(cols))
     item = setNames(map(header, "dimItem"), cols)
-    ref = setDT(item)
     vals = x$values
     vals = data.table(
       date = map_chr(vals, "date"),
       value = map_dbl(vals, "value")
     )
     vals[, names(meta) := meta]
-    vals[, names(ref) := ref]
+    vals[, names(item) := item]
   })
 
   duration = scale = NULL

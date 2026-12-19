@@ -1,17 +1,14 @@
 #' Fetch Banco Central de la República Argentina (BCRA) data
 #'
-#' Retrieve time series data from the monetary statistics API of the Banco Central de la República
-#' Argentina.
+#' Retrieve time series data from the monetary statistics API of the Banco Central de la República Argentina.
 #'
 #' @param key (`integer()`)\cr
-#'   The series IDs to query (e.g., `1` for the international reserves). See [bcra_series()] for
-#'   the available series.
+#'   The series IDs to query (e.g., `1` for the international reserves). See [bcra_series()] for the available series.
 #' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned.
-#'   Default `NULL`.
+#'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned. Default `NULL`.
 #' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   End date of the data, in the same format as `start_date`. If `NULL`, data up to the latest
-#'   available date is returned. Default `NULL`.
+#'   End date of the data, in the same format as `start_date`. If `NULL`, data up to the latest available date is
+#'   returned. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested data.
 #' @source <https://www.bcra.gob.ar/en/central-bank-api-catalog/>
 #' @family data
@@ -44,11 +41,10 @@ bcra_data = function(key, start_date = NULL, end_date = NULL) {
 
 #' Fetch Banco Central de la República Argentina (BCRA) series
 #'
-#' Retrieve the series available from the monetary statistics API of the Banco Central de la
-#' República Argentina.
+#' Retrieve the series available from the monetary statistics API of the Banco Central de la República Argentina.
 #'
-#' @returns A [data.table::data.table()] with one row per series. The `key` column holds the series
-#'   ID that [bcra_data()] accepts. Titles, categories, and units are in Spanish.
+#' @returns A [data.table::data.table()] with one row per series. The `key` column holds the series ID that
+#'   [bcra_data()] accepts. Titles, categories, and units are in Spanish.
 #' @source <https://www.bcra.gob.ar/en/central-bank-api-catalog/>
 #' @family metadata
 #' @export
@@ -65,22 +61,21 @@ bcra_series = function() {
 
 #' Fetch Banco Central de la República Argentina (BCRA) exchange rates
 #'
-#' Retrieve the official exchange rates of the Argentine peso from the exchange rate statistics API
-#' of the Banco Central de la República Argentina.
+#' Retrieve the official exchange rates of the Argentine peso from the exchange rate statistics API of the Banco Central
+#' de la República Argentina.
 #'
 #' @param currency (`character(1)` | `NULL`)\cr
-#'   ISO 4217 currency code (e.g. `"USD"`). If `NULL`, the rates of all currencies on `start_date`
-#'   are returned. See [bcra_currencies()] for the available currencies. Default `NULL`.
+#'   ISO 4217 currency code (e.g. `"USD"`). If `NULL`, the rates of all currencies on `start_date` are returned.
+#'   See [bcra_currencies()] for the available currencies. Default `NULL`.
 #' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   Start date of the data (e.g., `"2024-01-01"`). If both dates are `NULL`, the latest rates are
-#'   returned. Default `NULL`.
+#'   Start date of the data (e.g., `"2024-01-01"`). If both dates are `NULL`, the latest rates are returned.
+#'   Default `NULL`.
 #' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   End date of the data, in the same format as `start_date`. Requires `currency`, because the API
-#'   returns all currencies for a single day only. If `NULL` and `start_date` is supplied, data up
-#'   to the latest available date is returned. Default `NULL`.
-#' @returns A [data.table::data.table()] with the requested exchange rates. The `rate` column holds
-#'   the Argentine pesos per unit of the currency and `usd_rate` the US dollars per unit of the
-#'   currency. Currency names are in Spanish.
+#'   End date of the data, in the same format as `start_date`. Requires `currency`, because the API returns all
+#'   currencies for a single day only. If `NULL` and `start_date` is supplied, data up to the latest available date is
+#'   returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested exchange rates. The `rate` column holds the Argentine pesos
+#'   per unit of the currency and `usd_rate` the US dollars per unit of the currency. Currency names are in Spanish.
 #' @source <https://www.bcra.gob.ar/en/central-bank-api-catalog/>
 #' @family data
 #' @export
@@ -123,8 +118,8 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
 
 #' Fetch Banco Central de la República Argentina (BCRA) currencies
 #'
-#' Retrieve the list of currencies available from the exchange rate statistics API of the Banco
-#' Central de la República Argentina.
+#' Retrieve the list of currencies available from the exchange rate statistics API of the Banco Central de la República
+#' Argentina.
 #'
 #' @returns A [data.table::data.table()] with columns `code` and `name`. Names are in Spanish.
 #' @source <https://www.bcra.gob.ar/en/central-bank-api-catalog/>

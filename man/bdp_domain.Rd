@@ -20,8 +20,7 @@ Language for labels, either \code{"en"} or \code{"pt"}.}
 A \code{\link[data.table:data.table]{data.table::data.table()}} with available domains.
 }
 \description{
-Retrieve the list of available statistical domains from the BPstat API, or details for a single
-domain.
+Retrieve the list of available statistical domains from the BPstat API, or details for a single domain.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

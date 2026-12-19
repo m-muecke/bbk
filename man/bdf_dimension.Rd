@@ -17,8 +17,8 @@ The id of the dataset to query (e.g., \code{"CONJ2"}). See \code{\link[=bdf_data
 Language to query. Default \code{"en"}.}
 
 \item{api_key}{(\code{character(1)})\cr
-API key to use for the request. Defaults to the value returned by \code{bdf_key()}, which reads from
-the \code{BANQUEDEFRANCE_KEY} environment variable.}
+API key to use for the request. Defaults to the value returned by \code{bdf_key()}, which reads from the
+\code{BANQUEDEFRANCE_KEY} environment variable.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with columns:

@@ -28,8 +28,7 @@ A single-row \code{\link[data.table:data.table]{data.table::data.table()}} with 
 \item{has_multiple_sources}{Whether the cube has multiple sources}
 }
 \description{
-Retrieve cube-level metadata (title, frequency, source, publication date) from the SNB data
-portal.
+Retrieve cube-level metadata (title, frequency, source, publication date) from the SNB data portal.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

@@ -26,8 +26,7 @@ The domain ID. Use \code{\link[=bdp_domain]{bdp_domain()}} to list available dom
 The dataset ID within the domain.}
 
 \item{series_ids}{(\code{integer()} | \code{NULL})\cr
-Optional series IDs to filter the dataset. If \code{NULL}, every series in the dataset is
-returned.}
+Optional series IDs to filter the dataset. If \code{NULL}, every series in the dataset is returned.}
 
 \item{start_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
 Start date of the data.}
@@ -39,9 +38,8 @@ End date of the data.}
 Return only the last \code{n} observations per series.}
 
 \item{updated_after}{(\code{character(1)} | \code{Date(1)} | \code{POSIXct(1)} | \code{NULL})\cr
-Retrieve only observations published after the given timestamp (e.g.,
-\code{"2024-06-01T00:00:00"}). Useful for incremental retrieval. If \code{NULL}, no restriction is
-applied. Default \code{NULL}.}
+Retrieve only observations published after the given timestamp (e.g., \code{"2024-06-01T00:00:00"}).
+Useful for incremental retrieval. If \code{NULL}, no restriction is applied. Default \code{NULL}.}
 
 \item{lang}{(\code{character(1)})\cr
 Language for labels, either \code{"en"} or \code{"pt"}.}
@@ -53,9 +51,8 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the request
 Retrieve time series data from the BPstat API.
 }
 \details{
-The BPstat API uses a two-step workflow: first look up the series metadata with
-\code{\link[=bdp_series]{bdp_series()}} to find the \code{domain_id} and \code{dataset_id}, then use those to fetch the actual
-observations.
+The BPstat API uses a two-step workflow: first look up the series metadata with \code{\link[=bdp_series]{bdp_series()}} to find the
+\code{domain_id} and \code{dataset_id}, then use those to fetch the actual observations.
 
 You can browse available series at the \href{https://bpstat.bportugal.pt}{BPstat portal}.
 }

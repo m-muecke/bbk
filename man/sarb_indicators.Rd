@@ -11,20 +11,19 @@ sarb_indicators(type = "real")
 }
 \arguments{
 \item{type}{(\code{character(1)})\cr
-The set of indicators to query. One of \code{"real"} for the real sector, \code{"fiscal"},
-\code{"financial"}, \code{"external"}, \code{"population"}, \code{"business_cycles"}, \code{"other"} for
-indicators outside the SDDS, or \code{"rate_changes"} for the latest change in the policy rate and
-the prime lending rate. Default \code{"real"}.}
+The set of indicators to query. One of \code{"real"} for the real sector, \code{"fiscal"}, \code{"financial"}, \code{"external"},
+\code{"population"}, \code{"business_cycles"}, \code{"other"} for indicators outside the SDDS, or \code{"rate_changes"} for the latest
+change in the policy rate and the prime lending rate. Default \code{"real"}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the latest values of each indicator, usually the
-two most recent periods. The \code{key} column holds the series key that \code{\link[=sarb_data]{sarb_data()}} accepts,
-which for \code{"rate_changes"} returns the full history of changes.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the latest values of each indicator, usually the two most recent periods.
+The \code{key} column holds the series key that \code{\link[=sarb_data]{sarb_data()}} accepts, which for \code{"rate_changes"} returns the full
+history of changes.
 }
 \description{
-Retrieve the latest values of the economic and financial indicators for South Africa from the
-South African Reserve Bank web API. Most are published under the Special Data Dissemination
-Standard (SDDS) of the International Monetary Fund.
+Retrieve the latest values of the economic and financial indicators for South Africa from the South African Reserve
+Bank web API. Most are published under the Special Data Dissemination Standard (SDDS) of the International Monetary
+Fund.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

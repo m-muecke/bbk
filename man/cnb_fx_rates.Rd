@@ -11,24 +11,23 @@ cnb_fx_rates(date = NULL, year = NULL, lang = "EN")
 }
 \arguments{
 \item{date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
-The date to query, returning rates for all currencies on that day. If \code{NULL}, the latest
-available fixing is returned. Mutually exclusive with \code{year}. Default \code{NULL}.}
+The date to query, returning rates for all currencies on that day. If \code{NULL}, the latest available fixing is
+returned. Mutually exclusive with \code{year}. Default \code{NULL}.}
 
 \item{year}{(\code{integer(1)} | \code{NULL})\cr
-A calendar year, returning rates for all currencies on every working day of that year. Mutually
-exclusive with \code{date}. Default \code{NULL}.}
+A calendar year, returning rates for all currencies on every working day of that year.
+Mutually exclusive with \code{date}. Default \code{NULL}.}
 
 \item{lang}{(\code{character(1)})\cr
-Language for the country and currency names, either \code{"EN"} or \code{"CZ"}. With \code{year}, the names
-are taken from the first and last fixings of that year. Default \code{"EN"}.}
+Language for the country and currency names, either \code{"EN"} or \code{"CZ"}.
+With \code{year}, the names are taken from the first and last fixings of that year. Default \code{"EN"}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested exchange rates. The \code{rate} is the amount
-of Czech koruna per \code{amount} units of the foreign currency.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested exchange rates.
+The \code{rate} is the amount of Czech koruna per \code{amount} units of the foreign currency.
 }
 \description{
-Retrieve the central bank exchange rate fixing (Czech koruna against foreign currencies) from the
-CNB API.
+Retrieve the central bank exchange rate fixing (Czech koruna against foreign currencies) from the CNB API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

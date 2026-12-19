@@ -3,9 +3,8 @@
 #' Retrieve time series data from the BPstat API.
 #'
 #' @details
-#' The BPstat API uses a two-step workflow: first look up the series metadata with
-#' [bdp_series()] to find the `domain_id` and `dataset_id`, then use those to fetch the actual
-#' observations.
+#' The BPstat API uses a two-step workflow: first look up the series metadata with [bdp_series()] to find the
+#' `domain_id` and `dataset_id`, then use those to fetch the actual observations.
 #'
 #' You can browse available series at the [BPstat portal](https://bpstat.bportugal.pt).
 #'
@@ -14,8 +13,7 @@
 #' @param dataset_id (`character(1)`)\cr
 #'   The dataset ID within the domain.
 #' @param series_ids (`integer()` | `NULL`)\cr
-#'   Optional series IDs to filter the dataset. If `NULL`, every series in the dataset is
-#'   returned.
+#'   Optional series IDs to filter the dataset. If `NULL`, every series in the dataset is returned.
 #' @param start_date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   Start date of the data.
 #' @param end_date (`character(1)` | `Date(1)` | `NULL`)\cr
@@ -23,9 +21,8 @@
 #' @param last_n (`integer(1)` | `NULL`)\cr
 #'   Return only the last `n` observations per series.
 #' @param updated_after (`character(1)` | `Date(1)` | `POSIXct(1)` | `NULL`)\cr
-#'   Retrieve only observations published after the given timestamp (e.g.,
-#'   `"2024-06-01T00:00:00"`). Useful for incremental retrieval. If `NULL`, no restriction is
-#'   applied. Default `NULL`.
+#'   Retrieve only observations published after the given timestamp (e.g., `"2024-06-01T00:00:00"`).
+#'   Useful for incremental retrieval. If `NULL`, no restriction is applied. Default `NULL`.
 #' @param lang (`character(1)`)\cr
 #'   Language for labels, either `"en"` or `"pt"`.
 #' @returns A [data.table::data.table()] with the requested data.
@@ -85,15 +82,14 @@ bdp_data = function(
 
 #' Fetch Banco de Portugal (BdP) series metadata
 #'
-#' Retrieve metadata for one or more series from the BPstat API. This is useful to discover the
-#' `domain_id` and `dataset_id` needed for [bdp_data()].
+#' Retrieve metadata for one or more series from the BPstat API. This is useful to discover the `domain_id` and
+#' `dataset_id` needed for [bdp_data()].
 #'
 #' @param series_ids (`integer()`)\cr
 #'   One or more series IDs to look up.
 #' @param lang (`character(1)`)\cr
 #'   Language for labels, either `"en"` or `"pt"`.
-#' @returns A [data.table::data.table()] with series metadata including `domain_id` and
-#'   `dataset_id`.
+#' @returns A [data.table::data.table()] with series metadata including `domain_id` and `dataset_id`.
 #' @source <https://bpstat.bportugal.pt/data/docs>
 #' @family metadata
 #' @export
@@ -139,8 +135,8 @@ bdp_dataset = function(domain_id, lang = "en") {
 #'
 #' @inheritParams bdp_data
 #' @param dimension_id (`integer(1)` | `NULL`)\cr
-#'   Optional dimension ID. If `NULL`, all dimensions for the domain are returned. If specified,
-#'   the categories within that dimension are returned.
+#'   Optional dimension ID. If `NULL`, all dimensions for the domain are returned.
+#'   If specified, the categories within that dimension are returned.
 #' @returns A [data.table::data.table()] with dimensions or categories.
 #' @source <https://bpstat.bportugal.pt/data/docs>
 #' @family metadata
@@ -168,8 +164,7 @@ bdp_dimension = function(domain_id, dimension_id = NULL, lang = "en") {
 
 #' Fetch Banco de Portugal (BdP) domains
 #'
-#' Retrieve the list of available statistical domains from the BPstat API, or details for a single
-#' domain.
+#' Retrieve the list of available statistical domains from the BPstat API, or details for a single domain.
 #'
 #' @param domain_id (`integer(1)` | `NULL`)\cr
 #'   Optional domain ID. If `NULL`, all domains are returned.

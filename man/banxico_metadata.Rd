@@ -18,8 +18,7 @@ Series codes can be found on the SIE website.}
 The SIE API token. Defaults to the \code{BANXICO_KEY} environment variable.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{id}, \code{title}, \code{freq}, \code{unit}, \code{start}, and
-\code{end}.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{id}, \code{title}, \code{freq}, \code{unit}, \code{start}, and \code{end}.
 }
 \description{
 Retrieve series metadata from the Banco de México Sistema de Información Económica (SIE) API.

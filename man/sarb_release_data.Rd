@@ -11,18 +11,17 @@ sarb_release_data(type)
 }
 \arguments{
 \item{type}{(\code{character(1)})\cr
-The code of the data set to query (e.g., \code{"MRDMA"} for money and banking). See
-\code{\link[=sarb_releases]{sarb_releases()}} for the available data sets.}
+The code of the data set to query (e.g., \code{"MRDMA"} for money and banking).
+See \code{\link[=sarb_releases]{sarb_releases()}} for the available data sets.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the latest values of each series, usually the four
-most recent periods. The \code{key} column holds the series key that \code{\link[=sarb_data]{sarb_data()}} accepts. A
-\code{type} that the SARB doesn't know returns no rows, because the API doesn't report it as an
-error.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the latest values of each series, usually the four most recent periods.
+The \code{key} column holds the series key that \code{\link[=sarb_data]{sarb_data()}} accepts. A \code{type} that the SARB doesn't know returns no
+rows, because the API doesn't report it as an error.
 }
 \description{
-Retrieve the latest values of a data set in the monthly release of selected data from the South
-African Reserve Bank web API.
+Retrieve the latest values of a data set in the monthly release of selected data from the South African Reserve Bank
+web API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

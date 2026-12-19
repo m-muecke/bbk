@@ -14,15 +14,15 @@ cnb_snapshots(lang = "en", api_key = cnb_arad_key())
 Language for the textual attributes, either \code{"en"} or \code{"cs"}. Default \code{"en"}.}
 
 \item{api_key}{(\code{character(1)})\cr
-API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads
-from the \code{CNB_ARAD_KEY} environment variable.}
+API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads from the
+\code{CNB_ARAD_KEY} environment variable.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{snapshot_id} and \code{snapshot_name}.
 }
 \description{
-Retrieve the list of available snapshots (data vintages) from the CNB ARAD database. Snapshot ids
-can be passed to the \code{snapshot_id} argument of \code{\link[=cnb_data]{cnb_data()}}.
+Retrieve the list of available snapshots (data vintages) from the CNB ARAD database.
+Snapshot ids can be passed to the \code{snapshot_id} argument of \code{\link[=cnb_data]{cnb_data()}}.
 }
 \examples{
 \dontrun{

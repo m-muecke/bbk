@@ -11,21 +11,20 @@ cnb_omo(date = NULL, year = NULL)
 }
 \arguments{
 \item{date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
-The date to query. If \code{NULL}, the latest available rates are returned. Mutually exclusive with
-\code{year}. Default \code{NULL}.}
+The date to query. If \code{NULL}, the latest available rates are returned. Mutually exclusive with \code{year}.
+Default \code{NULL}.}
 
 \item{year}{(\code{integer(1)} | \code{NULL})\cr
-A calendar year, returning rates for every working day of that year. Mutually exclusive with
-\code{date}. Default \code{NULL}.}
+A calendar year, returning rates for every working day of that year. Mutually exclusive with \code{date}.
+Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per operation. The \code{date} column holds the
-trade date, rates are in percent, and volumes in billions of Czech koruna. The
-\code{operation_type} and \code{liquidity_impact} are in Czech.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per operation. The \code{date} column holds the trade date, rates are
+in percent, and volumes in billions of Czech koruna. The \code{operation_type} and \code{liquidity_impact} are in Czech.
 }
 \description{
-Retrieve the results of the open market operations of the Czech National Bank, such as its repo
-tenders and deposit facility, from the CNB API.
+Retrieve the results of the open market operations of the Czech National Bank, such as its repo tenders and deposit
+facility, from the CNB API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

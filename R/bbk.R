@@ -15,21 +15,19 @@
 #'   * YYYY-W\[01-53\] for weekly data (e.g., `"2019-W01"`)
 #'   * YYYY-MM-DD for daily and business data (e.g., `"2019-01-01"`)
 #'
-#'   If `NULL`, no start date restriction is applied (data retrieved from the earliest available
-#'   date). Default `NULL`.
+#'   If `NULL`, no start date restriction is applied (data retrieved from the earliest available date). Default `NULL`.
 #' @param end_period (`character(1)` | `integer(1)` | `NULL`)\cr
-#'   The end date of the data, in the same format as start_period. If `NULL`, no end date
-#'   restriction is applied (data retrieved up to the most recent available date). Default `NULL`.
+#'   The end date of the data, in the same format as start_period. If `NULL`, no end date restriction is applied (data
+#'   retrieved up to the most recent available date). Default `NULL`.
 #' @param first_n (`numeric(1)` | `NULL`)\cr
-#'   Number of observations to retrieve from the start of the series. If `NULL`, no restriction is
-#'   applied. Default `NULL`.
+#'   Number of observations to retrieve from the start of the series. If `NULL`, no restriction is applied.
+#'   Default `NULL`.
 #' @param last_n (`numeric(1)` | `NULL`)\cr
-#'   Number of observations to retrieve from the end of the series. If `NULL`, no restriction is
-#'   applied. Default `NULL`.
+#'   Number of observations to retrieve from the end of the series. If `NULL`, no restriction is applied.
+#'   Default `NULL`.
 #' @param updated_after (`character(1)` | `Date(1)` | `POSIXct(1)` | `NULL`)\cr
-#'   Retrieve only observations updated after the given timestamp (e.g.,
-#'   `"2024-06-01T00:00:00"`). Useful for incremental retrieval. If `NULL`, no restriction is
-#'   applied. Default `NULL`.
+#'   Retrieve only observations updated after the given timestamp (e.g., `"2024-06-01T00:00:00"`).
+#'   Useful for incremental retrieval. If `NULL`, no restriction is applied. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested data.
 #' @source <https://api.statistiken.bundesbank.de/>
 #' @family data
@@ -122,14 +120,12 @@ bbk_series = function(key) {
 #' Retrieve metadata from the Bundesbank time series database via the SDMX Web Service.
 #'
 #' @param type (`character(1)`)\cr
-#'   The type of metadata to query.
-#'   One of: `"datastructure"`, `"dataflow"`, `"codelist"`, or `"concept"`.
+#'   The type of metadata to query. One of: `"datastructure"`, `"dataflow"`, `"codelist"`, or `"concept"`.
 #' @param id (`character(1)` | `NULL`)\cr
 #'   The id to query. Default `NULL`.
 #' @param lang (`character(1)`)\cr
 #'   Language to query, either `"en"` or `"de"`. Default `"en"`.
-#' @returns A [data.table::data.table()] with the requested metadata.
-#' The columns are:
+#' @returns A [data.table::data.table()] with the requested metadata. The columns are:
 #'   \item{id}{The id of the metadata}
 #'   \item{name}{The name of the metadata}
 #' @source <https://api.statistiken.bundesbank.de/>

@@ -71,7 +71,7 @@ There are three possible ways to run code, listed in rough order of desirability
 
 - Every user-facing function should be exported and have roxygen2 documentation.
 - Internal functions should not have roxygen documentation.
-- Wrap roxygen2 comments to 100 characters.
+- Wrap roxygen2 comments to 120 characters.
 - Whenever you add a new (non-internal) documentation topic, also add the topic to `_pkgdown.yml`.
 - Always re-document the package after changing a roxygen2 comment.
 - Use `pkgdown::check_pkgdown()` to check that all topics are included in the reference index.

@@ -11,27 +11,25 @@ bcb_data(series, start_date = NULL, end_date = NULL)
 }
 \arguments{
 \item{series}{(\code{integer(1)})\cr
-The SGS series code to query (e.g., \code{1} for the USD/BRL exchange rate). Series codes can be
-found on the SGS website.}
+The SGS series code to query (e.g., \code{1} for the USD/BRL exchange rate).
+Series codes can be found on the SGS website.}
 
 \item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned.
-Default \code{NULL}.}
+Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned. Default \code{NULL}.}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest
-available date is returned. Default \code{NULL}.}
+End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest available date is
+returned. Default \code{NULL}.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data.
 }
 \description{
-Retrieve time series data from the Banco Central do Brasil SGS (Sistema Gerenciador de Séries
-Temporais) API.
+Retrieve time series data from the Banco Central do Brasil SGS (Sistema Gerenciador de Séries Temporais) API.
 }
 \details{
-Daily series require a date range and the API limits the query window to at most 10 years; supply
-\code{start_date} (and optionally \code{end_date}) when querying such series.
+Daily series require a date range and the API limits the query window to at most 10 years; supply \code{start_date} (and
+optionally \code{end_date}) when querying such series.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

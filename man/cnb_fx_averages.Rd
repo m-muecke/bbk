@@ -11,25 +11,24 @@ cnb_fx_averages(type = "monthly", currency = NULL, year = NULL)
 }
 \arguments{
 \item{type}{(\code{character(1)})\cr
-The averages to query. One of \code{"monthly"}, \code{"cumulative"} for the averages from January up to
-each month of the year, or \code{"quarterly"}. Default \code{"monthly"}.}
+The averages to query. One of \code{"monthly"}, \code{"cumulative"} for the averages from January up to each month of the
+year, or \code{"quarterly"}. Default \code{"monthly"}.}
 
 \item{currency}{(\code{character(1)} | \code{NULL})\cr
 ISO 4217 currency code (e.g. \code{"EUR"}), returning the averages of that currency for all years.
 Mutually exclusive with \code{year}. Default \code{NULL}.}
 
 \item{year}{(\code{integer(1)} | \code{NULL})\cr
-A calendar year, returning the averages of all currencies in that year. Mutually exclusive
-with \code{currency}. If both are \code{NULL}, the current year is returned. Default \code{NULL}.}
+A calendar year, returning the averages of all currencies in that year. Mutually exclusive with \code{currency}.
+If both are \code{NULL}, the current year is returned. Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested averages. The \code{rate} is the average
-amount of Czech koruna per \code{amount} units of the foreign currency over the \code{period}. The \code{date}
-is the first day of the month or quarter, or of the last month of a cumulative period.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested averages. The \code{rate} is the average amount of Czech koruna
+per \code{amount} units of the foreign currency over the \code{period}. The \code{date} is the first day of the month or quarter,
+or of the last month of a cumulative period.
 }
 \description{
-Retrieve the monthly, cumulative, or quarterly averages of the central bank exchange rate fixing
-from the CNB API.
+Retrieve the monthly, cumulative, or quarterly averages of the central bank exchange rate fixing from the CNB API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

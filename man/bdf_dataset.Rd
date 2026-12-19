@@ -11,8 +11,7 @@ bdf_dataset(..., lang = "en")
 }
 \arguments{
 \item{...}{(\code{any})\cr
-Extra arguments appended to the API request.
-Combined with the default arguments with \code{\link[=modifyList]{modifyList()}}.}
+Extra arguments appended to the API request. Combined with the default arguments with \code{\link[=modifyList]{modifyList()}}.}
 
 \item{lang}{(\code{character(1)})\cr
 Language to query. Default \code{"en"}.}

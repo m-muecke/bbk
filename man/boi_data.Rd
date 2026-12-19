@@ -21,25 +21,24 @@ boi_data(
 The dataflow to query. See \code{\link[=boi_metadata]{boi_metadata()}} for available dataflows.}
 
 \item{key}{(\code{character(1)} | \code{NULL})\cr
-The series key to query using dot-separated dimension values
-(e.g., \code{"RER_GBP_ILS"}). Use \code{+} for multiple values in one dimension. If \code{NULL}, all data for
-the flow is returned. Default \code{NULL}.}
+The series key to query using dot-separated dimension values (e.g., \code{"RER_GBP_ILS"}).
+Use \code{+} for multiple values in one dimension. If \code{NULL}, all data for the flow is returned. Default \code{NULL}.}
 
 \item{start_period}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
-Start date of the data (e.g., \code{"2024-01-01"} or \code{2024}). If \code{NULL}, no start date restriction
-is applied. Default \code{NULL}.}
+Start date of the data (e.g., \code{"2024-01-01"} or \code{2024}). If \code{NULL}, no start date restriction is applied.
+Default \code{NULL}.}
 
 \item{end_period}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
-End date of the data, in the same format as start_period. If \code{NULL}, no end date restriction is
-applied. Default \code{NULL}.}
+End date of the data, in the same format as start_period. If \code{NULL}, no end date restriction is applied.
+Default \code{NULL}.}
 
 \item{first_n}{(\code{numeric(1)} | \code{NULL})\cr
-Number of observations to retrieve from the start of the series. If \code{NULL}, no restriction is
-applied. Default \code{NULL}.}
+Number of observations to retrieve from the start of the series. If \code{NULL}, no restriction is applied.
+Default \code{NULL}.}
 
 \item{last_n}{(\code{numeric(1)} | \code{NULL})\cr
-Number of observations to retrieve from the end of the series. If \code{NULL}, no restriction is
-applied. Default \code{NULL}.}
+Number of observations to retrieve from the end of the series. If \code{NULL}, no restriction is applied.
+Default \code{NULL}.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data.

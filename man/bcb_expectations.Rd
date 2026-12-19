@@ -19,29 +19,27 @@ bcb_expectations(
 The forecast horizon. One of \code{"annual"}, \code{"monthly"}, or \code{"quarterly"}. Default \code{"annual"}.}
 
 \item{indicator}{(\code{character(1)} | \code{NULL})\cr
-The economic indicator to filter on (e.g. \code{"IPCA"}, \code{"Selic"}, \code{"Câmbio"}). If \code{NULL}, all
-indicators are returned. Default \code{NULL}.}
-
-\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied.
+The economic indicator to filter on (e.g. \code{"IPCA"}, \code{"Selic"}, \code{"Câmbio"}). If \code{NULL}, all indicators are returned.
 Default \code{NULL}.}
 
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
+Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied. Default \code{NULL}.}
+
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is
-applied. Default \code{NULL}.}
+End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is applied.
+Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{date}, \code{indicator}, \code{detail}, \code{reference},
-\code{mean}, \code{median}, \code{sd}, \code{min}, \code{max}, \code{respondents}, and \code{base}.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{date}, \code{indicator}, \code{detail}, \code{reference}, \code{mean}, \code{median},
+\code{sd}, \code{min}, \code{max}, \code{respondents}, and \code{base}.
 }
 \description{
-Retrieve market expectations from the Banco Central do Brasil Focus survey (Relatório Focus) via
-the Olinda API. Each row is the summary of survey responses collected on a given date for a future
-reference period.
+Retrieve market expectations from the Banco Central do Brasil Focus survey (Relatório Focus) via the Olinda API.
+Each row is the summary of survey responses collected on a given date for a future reference period.
 }
 \details{
-Querying without a filter returns the full history, which is large; supplying \code{indicator} and/or a
-date range is recommended.
+Querying without a filter returns the full history, which is large; supplying \code{indicator} and/or a date range is
+recommended.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

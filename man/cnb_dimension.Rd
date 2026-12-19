@@ -18,8 +18,8 @@ cnb_dimension(
 }
 \arguments{
 \item{indicator_id}{(\code{character()} | \code{NULL})\cr
-One or more indicator identifiers to retrieve (e.g. \code{"SMV5M603"}). Exactly one of
-\code{indicator_id}, \code{set_id}, \code{base_id}, or \code{selection_id} must be provided.}
+One or more indicator identifiers to retrieve (e.g. \code{"SMV5M603"}). Exactly one of \code{indicator_id}, \code{set_id},
+\code{base_id}, or \code{selection_id} must be provided.}
 
 \item{set_id}{(\code{character(1)} | \code{NULL})\cr
 A set ("sestava") identifier, returning all of its indicators.}
@@ -34,16 +34,15 @@ The identifier of a named selection ("My selections") created in your ARAD accou
 Language for the textual attributes, either \code{"en"} or \code{"cs"}. Default \code{"en"}.}
 
 \item{api_key}{(\code{character(1)})\cr
-API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads
-from the \code{CNB_ARAD_KEY} environment variable.}
+API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads from the
+\code{CNB_ARAD_KEY} environment variable.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with columns including \code{indicator_id}, \code{base_code},
-\code{base_name}, \code{dim_code}, \code{dim_name}, \code{dim_value_code}, \code{dim_value_name}, and \code{dim_rank}.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with columns including \code{indicator_id}, \code{base_code}, \code{base_name}, \code{dim_code},
+\code{dim_name}, \code{dim_value_code}, \code{dim_value_name}, and \code{dim_rank}.
 }
 \description{
-Retrieve the dimension structure of indicators from the CNB ARAD database, returning one row per
-indicator dimension.
+Retrieve the dimension structure of indicators from the CNB ARAD database, returning one row per indicator dimension.
 }
 \examples{
 \dontrun{

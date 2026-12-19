@@ -18,8 +18,8 @@
 #'   Language to query. Default `"en"`.
 #' @returns A [data.table::data.table()] with the requested data.
 #' @details
-#' A `key` can cover several series, such as one per partner country, which share the same `key` and
-#' differ only in their `attr` columns. Group by `key` and the `attr` columns to separate them.
+#' A `key` can cover several series, such as one per partner country, which share the same `key` and differ only in
+#' their `attr` columns. Group by `key` and the `attr` columns to separate them.
 #' @source <https://www.oenb.at/en/daten-und-forschung/individuelle-datenabfrage/webservice.html>
 #' @family data
 #' @export

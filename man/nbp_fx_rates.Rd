@@ -17,15 +17,15 @@ nbp_fx_rates(
 }
 \arguments{
 \item{table}{(\code{character(1)})\cr
-Table type: \code{"a"} (mid rates, major currencies), \code{"b"} (mid rates, less common currencies),
-or \code{"c"} (bid/ask rates).}
+Table type: \code{"a"} (mid rates, major currencies), \code{"b"} (mid rates, less common currencies), or \code{"c"} (bid/ask
+rates).}
 
 \item{code}{(\code{character(1)} | \code{NULL})\cr
 ISO 4217 currency code (e.g. \code{"usd"}, \code{"eur"}). If \code{NULL}, returns all currencies.}
 
 \item{start_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
-Start date of the data. If \code{end_date} is omitted, only \code{start_date} is returned. The API
-limits the range to 367 days.}
+Start date of the data. If \code{end_date} is omitted, only \code{start_date} is returned.
+The API limits the range to 367 days.}
 
 \item{end_date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
 End date of the data. Requires \code{start_date}. If \code{NULL}, defaults to \code{start_date}.}

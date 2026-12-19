@@ -16,29 +16,27 @@ bcb_inflation(
 }
 \arguments{
 \item{horizon}{(\code{character(1)})\cr
-The forecast horizon, either \code{"12m"} (next 12 months) or \code{"24m"} (next 24 months). Default
-\code{"12m"}.}
+The forecast horizon, either \code{"12m"} (next 12 months) or \code{"24m"} (next 24 months). Default \code{"12m"}.}
 
 \item{indicator}{(\code{character(1)} | \code{NULL})\cr
-The economic indicator to filter on (e.g. \code{"IPCA"}, \code{"Selic"}, \code{"Câmbio"}). If \code{NULL}, all
-indicators are returned. Default \code{NULL}.}
-
-\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied.
+The economic indicator to filter on (e.g. \code{"IPCA"}, \code{"Selic"}, \code{"Câmbio"}). If \code{NULL}, all indicators are returned.
 Default \code{NULL}.}
 
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
+Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied. Default \code{NULL}.}
+
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is
-applied. Default \code{NULL}.}
+End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is applied.
+Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{date}, \code{indicator}, \code{smoothed}, \code{mean},
-\code{median}, \code{sd}, \code{min}, \code{max}, \code{respondents}, and \code{base}. The \code{smoothed} column indicates
-whether the forecast is the smoothed (suavizada) series.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{date}, \code{indicator}, \code{smoothed}, \code{mean}, \code{median}, \code{sd}, \code{min},
+\code{max}, \code{respondents}, and \code{base}. The \code{smoothed} column indicates whether the forecast is the smoothed (suavizada)
+series.
 }
 \description{
-Retrieve the rolling 12- or 24-month inflation expectations from the Banco Central do Brasil
-Focus survey (Relatório Focus) via the Olinda API.
+Retrieve the rolling 12- or 24-month inflation expectations from the Banco Central do Brasil Focus survey (Relatório
+Focus) via the Olinda API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

@@ -11,20 +11,19 @@ cnb_pribor(date = NULL, year = NULL)
 }
 \arguments{
 \item{date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
-The date to query. If \code{NULL}, the latest available rates are returned. Mutually exclusive with
-\code{year}. Default \code{NULL}.}
+The date to query. If \code{NULL}, the latest available rates are returned. Mutually exclusive with \code{year}.
+Default \code{NULL}.}
 
 \item{year}{(\code{integer(1)} | \code{NULL})\cr
-A calendar year, returning rates for every working day of that year. Mutually exclusive with
-\code{date}. Default \code{NULL}.}
+A calendar year, returning rates for every working day of that year. Mutually exclusive with \code{date}.
+Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested rates. The \code{period} column holds the
-maturity (e.g. \code{"ONE_DAY"}, \code{"THREE_MONTH"}) and \code{pribor} the rate in percent.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested rates. The \code{period} column holds the maturity (e.g.
+\code{"ONE_DAY"}, \code{"THREE_MONTH"}) and \code{pribor} the rate in percent.
 }
 \description{
-Retrieve the Prague Interbank Offered Rate (PRIBOR) reference rates for all maturities from the
-CNB API.
+Retrieve the Prague Interbank Offered Rate (PRIBOR) reference rates for all maturities from the CNB API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

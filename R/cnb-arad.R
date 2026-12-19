@@ -1,13 +1,12 @@
 #' Fetch Czech National Bank (CNB) ARAD time series data
 #'
-#' Retrieve time series observations from the CNB ARAD database. ARAD is the CNB's full statistical
-#' database, covering monetary, financial-market, balance-of-payments, and government finance
-#' statistics. Access requires an API key, which can be generated from a free account at
-#' <https://www.cnb.cz/arad/>.
+#' Retrieve time series observations from the CNB ARAD database. ARAD is the CNB's full statistical database, covering
+#' monetary, financial-market, balance-of-payments, and government finance statistics.
+#' Access requires an API key, which can be generated from a free account at <https://www.cnb.cz/arad/>.
 #'
 #' @param indicator_id (`character()` | `NULL`)\cr
-#'   One or more indicator identifiers to retrieve (e.g. `"SMV5M603"`). Exactly one of
-#'   `indicator_id`, `set_id`, `base_id`, or `selection_id` must be provided.
+#'   One or more indicator identifiers to retrieve (e.g. `"SMV5M603"`). Exactly one of `indicator_id`, `set_id`,
+#'   `base_id`, or `selection_id` must be provided.
 #' @param set_id (`character(1)` | `NULL`)\cr
 #'   A set ("sestava") identifier, returning all of its indicators.
 #' @param base_id (`character(1)` | `NULL`)\cr
@@ -19,11 +18,11 @@
 #' @param end_period (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   End of the period to retrieve, in the same format as `start_period`. Default `NULL`.
 #' @param snapshot_id (`character()` | `NULL`)\cr
-#'   One or more snapshot ids to retrieve historical vintages, or `"ALL"` for every snapshot. If
-#'   `NULL`, the current (non-snapshot) data is returned. See [cnb_snapshots()]. Default `NULL`.
+#'   One or more snapshot ids to retrieve historical vintages, or `"ALL"` for every snapshot.
+#'   If `NULL`, the current (non-snapshot) data is returned. See [cnb_snapshots()]. Default `NULL`.
 #' @param api_key (`character(1)`)\cr
-#'   API key to use for the request. Defaults to the value returned by `cnb_arad_key()`, which reads
-#'   from the `CNB_ARAD_KEY` environment variable.
+#'   API key to use for the request. Defaults to the value returned by `cnb_arad_key()`, which reads from the
+#'   `CNB_ARAD_KEY` environment variable.
 #' @returns A [data.table::data.table()] with columns:
 #'   \item{date}{The observation period}
 #'   \item{indicator_id}{The indicator identifier}
@@ -76,15 +75,14 @@ cnb_data = function(
 
 #' Fetch Czech National Bank (CNB) ARAD indicators
 #'
-#' Retrieve the available indicators and their attributes from the CNB ARAD database. Use this to
-#' discover indicator identifiers for [cnb_data()].
+#' Retrieve the available indicators and their attributes from the CNB ARAD database.
+#' Use this to discover indicator identifiers for [cnb_data()].
 #'
 #' @inheritParams cnb_data
 #' @param lang (`character(1)`)\cr
 #'   Language for the textual attributes, either `"en"` or `"cs"`. Default `"en"`.
-#' @returns A [data.table::data.table()] with one row per indicator and columns including
-#'   `indicator_id`, `indicator_name`, `frequency_code`, `frequency_name`, `unit_mult_code`,
-#'   `unit_mult_name`, and `unit`.
+#' @returns A [data.table::data.table()] with one row per indicator and columns including `indicator_id`,
+#'   `indicator_name`, `frequency_code`, `frequency_name`, `unit_mult_code`, `unit_mult_name`, and `unit`.
 #' @source <https://www.cnb.cz/docs/arad20/dokumentace/arad_rest_api_cs.pdf>
 #' @family metadata
 #' @export
@@ -105,12 +103,11 @@ cnb_indicators = function(
 
 #' Fetch Czech National Bank (CNB) ARAD dimensions
 #'
-#' Retrieve the dimension structure of indicators from the CNB ARAD database, returning one row per
-#' indicator dimension.
+#' Retrieve the dimension structure of indicators from the CNB ARAD database, returning one row per indicator dimension.
 #'
 #' @inheritParams cnb_indicators
-#' @returns A [data.table::data.table()] with columns including `indicator_id`, `base_code`,
-#'   `base_name`, `dim_code`, `dim_name`, `dim_value_code`, `dim_value_name`, and `dim_rank`.
+#' @returns A [data.table::data.table()] with columns including `indicator_id`, `base_code`, `base_name`, `dim_code`,
+#'   `dim_name`, `dim_value_code`, `dim_value_name`, and `dim_rank`.
 #' @source <https://www.cnb.cz/docs/arad20/dokumentace/arad_rest_api_cs.pdf>
 #' @family metadata
 #' @export
@@ -143,8 +140,8 @@ cnb_dimension = function(
 #' Retrieve the placement of indicators within the ARAD topic tree.
 #'
 #' @inheritParams cnb_indicators
-#' @returns A [data.table::data.table()] with columns `indicator_id` and `path`, where `path` is the
-#'   slash-separated location of the indicator in the ARAD tree.
+#' @returns A [data.table::data.table()] with columns `indicator_id` and `path`, where `path` is the slash-separated
+#'   location of the indicator in the ARAD tree.
 #' @source <https://www.cnb.cz/docs/arad20/dokumentace/arad_rest_api_cs.pdf>
 #' @family metadata
 #' @export
@@ -165,8 +162,8 @@ cnb_tree = function(
 
 #' Fetch Czech National Bank (CNB) ARAD snapshots
 #'
-#' Retrieve the list of available snapshots (data vintages) from the CNB ARAD database. Snapshot ids
-#' can be passed to the `snapshot_id` argument of [cnb_data()].
+#' Retrieve the list of available snapshots (data vintages) from the CNB ARAD database.
+#' Snapshot ids can be passed to the `snapshot_id` argument of [cnb_data()].
 #'
 #' @inheritParams cnb_indicators
 #' @returns A [data.table::data.table()] with columns `snapshot_id` and `snapshot_name`.

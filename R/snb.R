@@ -54,8 +54,7 @@ snb_dimension = function(key, lang = "en") {
 
 #' Fetch Swiss National Bank (SNB) cube metadata
 #'
-#' Retrieve cube-level metadata (title, frequency, source, publication date) from the SNB data
-#' portal.
+#' Retrieve cube-level metadata (title, frequency, source, publication date) from the SNB data portal.
 #'
 #' @inheritParams snb_data
 #' @returns A single-row [data.table::data.table()] with columns:
@@ -90,8 +89,8 @@ snb_metadata = function(key, lang = "en") {
 
 #' Fetch Swiss National Bank (SNB) table of contents
 #'
-#' Retrieve the publication topic tree from the SNB data portal, listing the cubes and charts
-#' available under each topic.
+#' Retrieve the publication topic tree from the SNB data portal, listing the cubes and charts available under each
+#' topic.
 #'
 #' @param lang (`character(1)`)\cr
 #'   Language to query, either `"en"` or `"de"`. Default `"en"`.

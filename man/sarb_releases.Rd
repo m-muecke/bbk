@@ -10,13 +10,12 @@
 sarb_releases()
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per data set. The \code{type} column holds the
-code that \code{\link[=sarb_release_data]{sarb_release_data()}} accepts, \code{date} the latest period covered, and \code{updated} the
-date of the latest release.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per data set. The \code{type} column holds the code that
+\code{\link[=sarb_release_data]{sarb_release_data()}} accepts, \code{date} the latest period covered, and \code{updated} the date of the latest release.
 }
 \description{
-Retrieve the data sets of the monthly release of selected data from the South African Reserve
-Bank web API, such as money and banking, international economic data, and credit aggregates.
+Retrieve the data sets of the monthly release of selected data from the South African Reserve Bank web API, such as
+money and banking, international economic data, and credit aggregates.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

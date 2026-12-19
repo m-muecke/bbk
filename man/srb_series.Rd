@@ -11,20 +11,19 @@ srb_series(type = "series", api_key = srb_key())
 }
 \arguments{
 \item{type}{(\code{character(1)})\cr
-The type of metadata to query. One of \code{"series"} or \code{"groups"} for the SWEA series that
-\code{\link[=srb_data]{srb_data()}} accepts and their groups, or \code{"forecasts"} for the series that \code{\link[=srb_forecasts]{srb_forecasts()}}
-accepts. Default \code{"series"}.}
+The type of metadata to query. One of \code{"series"} or \code{"groups"} for the SWEA series that \code{\link[=srb_data]{srb_data()}} accepts and
+their groups, or \code{"forecasts"} for the series that \code{\link[=srb_forecasts]{srb_forecasts()}} accepts. Default \code{"series"}.}
 
 \item{api_key}{(\code{character(1)} | \code{NULL})\cr
-An optional key for the Riksbank API portal, used for \code{"series"} and \code{"groups"}. See
-\code{\link[=srb_data]{srb_data()}}. Defaults to the \code{RIKSBANK_KEY} environment variable, or \code{NULL} if it isn't set.}
+An optional key for the Riksbank API portal, used for \code{"series"} and \code{"groups"}. See \code{\link[=srb_data]{srb_data()}}.
+Defaults to the \code{RIKSBANK_KEY} environment variable, or \code{NULL} if it isn't set.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested metadata.
 }
 \description{
-Retrieve available series or group metadata from the Sveriges Riksbank SWEA API, or the series
-of the monetary policy data API.
+Retrieve available series or group metadata from the Sveriges Riksbank SWEA API, or the series of the monetary policy
+data API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

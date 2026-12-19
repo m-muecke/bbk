@@ -23,8 +23,8 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per
 \item{doc_id}{The associated documentation id (if any)}
 }
 \description{
-Retrieve the publication topic tree from the SNB data portal, listing the cubes and charts
-available under each topic.
+Retrieve the publication topic tree from the SNB data portal, listing the cubes and charts available under each
+topic.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

@@ -11,24 +11,21 @@ srb_forecasts(series, policy_round = NULL)
 }
 \arguments{
 \item{series}{(\code{character(1)})\cr
-The series ID to query (e.g., \code{"SEQGDPNAYCA"} for GDP growth). See \code{srb_series("forecasts")}
-for available series.}
+The series ID to query (e.g., \code{"SEQGDPNAYCA"} for GDP growth). See \code{srb_series("forecasts")} for available series.}
 
 \item{policy_round}{(\code{character(1)} | \code{NULL})\cr
-The policy round to query, as the year and the number of the round in that year (e.g.,
-\code{"2024:3"}). If \code{NULL}, all policy rounds are returned. Default \code{NULL}.}
+The policy round to query, as the year and the number of the round in that year (e.g., \code{"2024:3"}).
+If \code{NULL}, all policy rounds are returned. Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data. The \code{policy_round} and
-\code{policy_round_date} columns identify the vintage, and \code{forecast} is \code{TRUE} for observations
-after its \code{cutoff_date}, which are forecasts rather than outcomes. A \code{series} or
-\code{policy_round} that the Riksbank doesn't know returns no rows.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data. The \code{policy_round} and \code{policy_round_date} columns
+identify the vintage, and \code{forecast} is \code{TRUE} for observations after its \code{cutoff_date}, which are forecasts rather
+than outcomes. A \code{series} or \code{policy_round} that the Riksbank doesn't know returns no rows.
 }
 \description{
-Retrieve the forecasts and outcomes that the Riksbank publishes with its monetary policy
-decisions from the Sveriges Riksbank monetary policy data API. Each policy round has its own
-vintage of a series, which holds the outcomes known at the time and the forecast made from
-them.
+Retrieve the forecasts and outcomes that the Riksbank publishes with its monetary policy decisions from the Sveriges
+Riksbank monetary policy data API. Each policy round has its own vintage of a series, which holds the outcomes known
+at the time and the forecast made from them.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

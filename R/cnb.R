@@ -1,19 +1,18 @@
 #' Fetch Czech National Bank (CNB) exchange rates
 #'
-#' Retrieve the central bank exchange rate fixing (Czech koruna against foreign currencies) from the
-#' CNB API.
+#' Retrieve the central bank exchange rate fixing (Czech koruna against foreign currencies) from the CNB API.
 #'
 #' @param date (`character(1)` | `Date(1)` | `NULL`)\cr
-#'   The date to query, returning rates for all currencies on that day. If `NULL`, the latest
-#'   available fixing is returned. Mutually exclusive with `year`. Default `NULL`.
+#'   The date to query, returning rates for all currencies on that day. If `NULL`, the latest available fixing is
+#'   returned. Mutually exclusive with `year`. Default `NULL`.
 #' @param year (`integer(1)` | `NULL`)\cr
-#'   A calendar year, returning rates for all currencies on every working day of that year. Mutually
-#'   exclusive with `date`. Default `NULL`.
+#'   A calendar year, returning rates for all currencies on every working day of that year.
+#'   Mutually exclusive with `date`. Default `NULL`.
 #' @param lang (`character(1)`)\cr
-#'   Language for the country and currency names, either `"EN"` or `"CZ"`. With `year`, the names
-#'   are taken from the first and last fixings of that year. Default `"EN"`.
-#' @returns A [data.table::data.table()] with the requested exchange rates. The `rate` is the amount
-#'   of Czech koruna per `amount` units of the foreign currency.
+#'   Language for the country and currency names, either `"EN"` or `"CZ"`.
+#'   With `year`, the names are taken from the first and last fixings of that year. Default `"EN"`.
+#' @returns A [data.table::data.table()] with the requested exchange rates.
+#'   The `rate` is the amount of Czech koruna per `amount` units of the foreign currency.
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
@@ -41,17 +40,16 @@ cnb_fx_rates = function(date = NULL, year = NULL, lang = "EN") {
 
 #' Fetch Czech National Bank (CNB) PRIBOR rates
 #'
-#' Retrieve the Prague Interbank Offered Rate (PRIBOR) reference rates for all maturities from the
-#' CNB API.
+#' Retrieve the Prague Interbank Offered Rate (PRIBOR) reference rates for all maturities from the CNB API.
 #'
 #' @param date (`character(1)` | `Date(1)` | `NULL`)\cr
-#'   The date to query. If `NULL`, the latest available rates are returned. Mutually exclusive with
-#'   `year`. Default `NULL`.
+#'   The date to query. If `NULL`, the latest available rates are returned. Mutually exclusive with `year`.
+#'   Default `NULL`.
 #' @param year (`integer(1)` | `NULL`)\cr
-#'   A calendar year, returning rates for every working day of that year. Mutually exclusive with
-#'   `date`. Default `NULL`.
-#' @returns A [data.table::data.table()] with the requested rates. The `period` column holds the
-#'   maturity (e.g. `"ONE_DAY"`, `"THREE_MONTH"`) and `pribor` the rate in percent.
+#'   A calendar year, returning rates for every working day of that year. Mutually exclusive with `date`.
+#'   Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested rates. The `period` column holds the maturity (e.g.
+#'   `"ONE_DAY"`, `"THREE_MONTH"`) and `pribor` the rate in percent.
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
@@ -81,8 +79,8 @@ cnb_pribor = function(date = NULL, year = NULL) {
 #' Retrieve the Czech Overnight Index Average (CZEONIA) reference rate from the CNB API.
 #'
 #' @inheritParams cnb_pribor
-#' @returns A [data.table::data.table()] with the requested rates. The `czeonia` column holds the
-#'   rate in percent and `volume` the trading volume in millions of Czech koruna.
+#' @returns A [data.table::data.table()] with the requested rates. The `czeonia` column holds the rate in percent and
+#'   `volume` the trading volume in millions of Czech koruna.
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
@@ -109,15 +107,15 @@ cnb_czeonia = function(date = NULL, year = NULL) {
 
 #' Fetch Czech National Bank (CNB) exchange rates of other currencies
 #'
-#' Retrieve the monthly exchange rate fixing for less commonly traded ("other") currencies from the
-#' CNB API. These currencies are not part of the daily fixing returned by [cnb_fx_rates()].
+#' Retrieve the monthly exchange rate fixing for less commonly traded ("other") currencies from the CNB API.
+#' These currencies are not part of the daily fixing returned by [cnb_fx_rates()].
 #'
 #' @param year_month (`character(1)` | `NULL`)\cr
-#'   The month to query in `"YYYY-MM"` format, returning rates for all currencies in that month. The
-#'   fixing for a month is published at its end. Mutually exclusive with `year`. Default `NULL`.
+#'   The month to query in `"YYYY-MM"` format, returning rates for all currencies in that month.
+#'   The fixing for a month is published at its end. Mutually exclusive with `year`. Default `NULL`.
 #' @param year (`integer(1)` | `NULL`)\cr
-#'   A calendar year, returning rates for all currencies in every month of that year. Mutually
-#'   exclusive with `year_month`. Default `NULL`.
+#'   A calendar year, returning rates for all currencies in every month of that year.
+#'   Mutually exclusive with `year_month`. Default `NULL`.
 #' @param lang (`character(1)`)\cr
 #'   Language for the country and currency names, either `"EN"` or `"CZ"`. Default `"EN"`.
 #' @inherit cnb_fx_rates return
@@ -148,21 +146,20 @@ cnb_fx_other_rates = function(year_month = NULL, year = NULL, lang = "EN") {
 
 #' Fetch Czech National Bank (CNB) average exchange rates
 #'
-#' Retrieve the monthly, cumulative, or quarterly averages of the central bank exchange rate fixing
-#' from the CNB API.
+#' Retrieve the monthly, cumulative, or quarterly averages of the central bank exchange rate fixing from the CNB API.
 #'
 #' @param type (`character(1)`)\cr
-#'   The averages to query. One of `"monthly"`, `"cumulative"` for the averages from January up to
-#'   each month of the year, or `"quarterly"`. Default `"monthly"`.
+#'   The averages to query. One of `"monthly"`, `"cumulative"` for the averages from January up to each month of the
+#'   year, or `"quarterly"`. Default `"monthly"`.
 #' @param currency (`character(1)` | `NULL`)\cr
 #'   ISO 4217 currency code (e.g. `"EUR"`), returning the averages of that currency for all years.
 #'   Mutually exclusive with `year`. Default `NULL`.
 #' @param year (`integer(1)` | `NULL`)\cr
-#'   A calendar year, returning the averages of all currencies in that year. Mutually exclusive
-#'   with `currency`. If both are `NULL`, the current year is returned. Default `NULL`.
-#' @returns A [data.table::data.table()] with the requested averages. The `rate` is the average
-#'   amount of Czech koruna per `amount` units of the foreign currency over the `period`. The `date`
-#'   is the first day of the month or quarter, or of the last month of a cumulative period.
+#'   A calendar year, returning the averages of all currencies in that year. Mutually exclusive with `currency`.
+#'   If both are `NULL`, the current year is returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested averages. The `rate` is the average amount of Czech koruna
+#'   per `amount` units of the foreign currency over the `period`. The `date` is the first day of the month or quarter,
+#'   or of the last month of a cumulative period.
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
@@ -191,13 +188,11 @@ cnb_fx_averages = function(type = "monthly", currency = NULL, year = NULL) {
 
 #' Fetch Czech National Bank (CNB) forward exchange rates
 #'
-#' Retrieve the forward points of the Czech koruna against the euro and the US dollar from the CNB
-#' API.
+#' Retrieve the forward points of the Czech koruna against the euro and the US dollar from the CNB API.
 #'
 #' @inheritParams cnb_pribor
-#' @returns A [data.table::data.table()] with the requested forward points. The `currency_pair`
-#'   column holds the pair (e.g. `"EUR_TO_CZK"`) and `maturity` the maturity of the forward (e.g.
-#'   `"THREE_MONTH"`).
+#' @returns A [data.table::data.table()] with the requested forward points. The `currency_pair` column holds the pair
+#'   (e.g. `"EUR_TO_CZK"`) and `maturity` the maturity of the forward (e.g. `"THREE_MONTH"`).
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
@@ -232,13 +227,12 @@ cnb_fx_forwards = function(date = NULL, year = NULL) {
 
 #' Fetch Czech National Bank (CNB) open market operations
 #'
-#' Retrieve the results of the open market operations of the Czech National Bank, such as its repo
-#' tenders and deposit facility, from the CNB API.
+#' Retrieve the results of the open market operations of the Czech National Bank, such as its repo tenders and deposit
+#' facility, from the CNB API.
 #'
 #' @inheritParams cnb_pribor
-#' @returns A [data.table::data.table()] with one row per operation. The `date` column holds the
-#'   trade date, rates are in percent, and volumes in billions of Czech koruna. The
-#'   `operation_type` and `liquidity_impact` are in Czech.
+#' @returns A [data.table::data.table()] with one row per operation. The `date` column holds the trade date, rates are
+#'   in percent, and volumes in billions of Czech koruna. The `operation_type` and `liquidity_impact` are in Czech.
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
@@ -265,14 +259,14 @@ cnb_omo = function(date = NULL, year = NULL) {
 
 #' Fetch Czech National Bank (CNB) short-term bond prices
 #'
-#' Retrieve the average prices of the securities registered in the Short-Term Bond System (SKD),
-#' such as Treasury bills, from the CNB API.
+#' Retrieve the average prices of the securities registered in the Short-Term Bond System (SKD), such as Treasury bills,
+#' from the CNB API.
 #'
 #' @param date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   The date to query. If `NULL`, the latest available prices are returned. Default `NULL`.
-#' @returns A [data.table::data.table()] with one row per security. The `date` column holds the
-#'   settlement date, `average_price_to_value` the average price in percent of the nominal value,
-#'   and the nominal values are in Czech koruna.
+#' @returns A [data.table::data.table()] with one row per security. The `date` column holds the settlement date,
+#'   `average_price_to_value` the average price in percent of the nominal value, and the nominal values are in Czech
+#'   koruna.
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export

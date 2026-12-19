@@ -20,8 +20,8 @@ cnb_data(
 }
 \arguments{
 \item{indicator_id}{(\code{character()} | \code{NULL})\cr
-One or more indicator identifiers to retrieve (e.g. \code{"SMV5M603"}). Exactly one of
-\code{indicator_id}, \code{set_id}, \code{base_id}, or \code{selection_id} must be provided.}
+One or more indicator identifiers to retrieve (e.g. \code{"SMV5M603"}). Exactly one of \code{indicator_id}, \code{set_id},
+\code{base_id}, or \code{selection_id} must be provided.}
 
 \item{set_id}{(\code{character(1)} | \code{NULL})\cr
 A set ("sestava") identifier, returning all of its indicators.}
@@ -39,12 +39,12 @@ Start of the period to retrieve. If \code{NULL}, no start restriction is applied
 End of the period to retrieve, in the same format as \code{start_period}. Default \code{NULL}.}
 
 \item{snapshot_id}{(\code{character()} | \code{NULL})\cr
-One or more snapshot ids to retrieve historical vintages, or \code{"ALL"} for every snapshot. If
-\code{NULL}, the current (non-snapshot) data is returned. See \code{\link[=cnb_snapshots]{cnb_snapshots()}}. Default \code{NULL}.}
+One or more snapshot ids to retrieve historical vintages, or \code{"ALL"} for every snapshot.
+If \code{NULL}, the current (non-snapshot) data is returned. See \code{\link[=cnb_snapshots]{cnb_snapshots()}}. Default \code{NULL}.}
 
 \item{api_key}{(\code{character(1)})\cr
-API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads
-from the \code{CNB_ARAD_KEY} environment variable.}
+API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads from the
+\code{CNB_ARAD_KEY} environment variable.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with columns:
@@ -54,10 +54,9 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with columns:
 \item{value}{The observation value}
 }
 \description{
-Retrieve time series observations from the CNB ARAD database. ARAD is the CNB's full statistical
-database, covering monetary, financial-market, balance-of-payments, and government finance
-statistics. Access requires an API key, which can be generated from a free account at
-\url{https://www.cnb.cz/arad/}.
+Retrieve time series observations from the CNB ARAD database. ARAD is the CNB's full statistical database, covering
+monetary, financial-market, balance-of-payments, and government finance statistics.
+Access requires an API key, which can be generated from a free account at \url{https://www.cnb.cz/arad/}.
 }
 \examples{
 \dontrun{

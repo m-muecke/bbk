@@ -14,8 +14,8 @@ bdp_dimension(domain_id, dimension_id = NULL, lang = "en")
 The domain ID. Use \code{\link[=bdp_domain]{bdp_domain()}} to list available domains.}
 
 \item{dimension_id}{(\code{integer(1)} | \code{NULL})\cr
-Optional dimension ID. If \code{NULL}, all dimensions for the domain are returned. If specified,
-the categories within that dimension are returned.}
+Optional dimension ID. If \code{NULL}, all dimensions for the domain are returned.
+If specified, the categories within that dimension are returned.}
 
 \item{lang}{(\code{character(1)})\cr
 Language for labels, either \code{"en"} or \code{"pt"}.}

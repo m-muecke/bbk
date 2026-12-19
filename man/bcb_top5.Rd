@@ -11,31 +11,28 @@ bcb_top5(type = "annual", indicator = NULL, start_date = NULL, end_date = NULL)
 }
 \arguments{
 \item{type}{(\code{character(1)})\cr
-The forecast horizon. One of \code{"annual"}, \code{"monthly"}, \code{"quarterly"}, or \code{"selic"}. Default
-\code{"annual"}.}
+The forecast horizon. One of \code{"annual"}, \code{"monthly"}, \code{"quarterly"}, or \code{"selic"}. Default \code{"annual"}.}
 
 \item{indicator}{(\code{character(1)} | \code{NULL})\cr
-The economic indicator to filter on (e.g. \code{"IPCA"}, \code{"Selic"}, \code{"Câmbio"}). If \code{NULL}, all
-indicators are returned. Default \code{NULL}.}
-
-\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied.
+The economic indicator to filter on (e.g. \code{"IPCA"}, \code{"Selic"}, \code{"Câmbio"}). If \code{NULL}, all indicators are returned.
 Default \code{NULL}.}
 
+\item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
+Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied. Default \code{NULL}.}
+
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is
-applied. Default \code{NULL}.}
+End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is applied.
+Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{date}, \code{indicator}, \code{type_calc}, \code{reference},
-\code{mean}, \code{median}, \code{sd}, \code{min}, and \code{max}. The \code{type_calc} column holds the ranking horizon
-(\code{"C"} short, \code{"M"} medium, or \code{"L"} long term). For \code{type = "selic"} the \code{reference} column
-holds the COPOM meeting (e.g. \code{"R4/2026"}).
+A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{date}, \code{indicator}, \code{type_calc}, \code{reference}, \code{mean}, \code{median},
+\code{sd}, \code{min}, and \code{max}. The \code{type_calc} column holds the ranking horizon (\code{"C"} short, \code{"M"} medium, or \code{"L"} long
+term). For \code{type = "selic"} the \code{reference} column holds the COPOM meeting (e.g. \code{"R4/2026"}).
 }
 \description{
-Retrieve the Top-5 market expectations from the Banco Central do Brasil Focus survey (Relatório
-Focus) via the Olinda API. The Top-5 ranking summarises the forecasts of the institutions with
-the most accurate projections for a given indicator.
+Retrieve the Top-5 market expectations from the Banco Central do Brasil Focus survey (Relatório Focus) via the Olinda
+API. The Top-5 ranking summarises the forecasts of the institutions with the most accurate projections for a given
+indicator.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

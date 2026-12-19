@@ -21,16 +21,15 @@ The holdings to query. One of:
 Default \code{"summary"}.}
 
 \item{date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-The weekly date of the holdings for \code{"treasury"} and \code{"agency"}. A date without a release
-returns no rows. If \code{NULL}, the latest release is returned. Default \code{NULL}.}
+The weekly date of the holdings for \code{"treasury"} and \code{"agency"}. A date without a release returns no rows.
+If \code{NULL}, the latest release is returned. Default \code{NULL}.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested holdings in US dollars.
 }
 \description{
-Retrieve the securities that the Federal Reserve holds in its System Open Market Account (SOMA)
-from the Markets Data API of the Federal Reserve Bank of New York. The holdings are published
-weekly as of each Wednesday.
+Retrieve the securities that the Federal Reserve holds in its System Open Market Account (SOMA) from the Markets Data
+API of the Federal Reserve Bank of New York. The holdings are published weekly as of each Wednesday.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

@@ -13,25 +13,23 @@ sarb_rates(type = "home")
 \item{type}{(\code{character(1)})\cr
 The set of rates to query. One of:
 \itemize{
-\item \code{"home"}: the key rates shown on the SARB home page, such as inflation, the policy rate,
-and the main exchange rates.
-\item \code{"market"}: current money market rates, capital market rates, exchange rates, and the gold
-price.
+\item \code{"home"}: the key rates shown on the SARB home page, such as inflation, the policy rate, and the main exchange
+rates.
+\item \code{"market"}: current money market rates, capital market rates, exchange rates, and the gold price.
 \item \code{"cpd"}: the interest rates of the Corporation for Public Deposits.
 \item \code{"fx_daily"}: daily exchange rates of the rand and other daily interest rates.
-\item \code{"fx_monthly"}: monthly effective exchange rates of the rand and other monthly interest
-rates.
+\item \code{"fx_monthly"}: monthly effective exchange rates of the rand and other monthly interest rates.
 }
 
 Default \code{"home"}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the latest value of each rate. The \code{key} column
-holds the series key that \code{\link[=sarb_data]{sarb_data()}} accepts.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the latest value of each rate.
+The \code{key} column holds the series key that \code{\link[=sarb_data]{sarb_data()}} accepts.
 }
 \description{
-Retrieve the latest value of selected interest rates, exchange rates, and price indices from
-the South African Reserve Bank web API.
+Retrieve the latest value of selected interest rates, exchange rates, and price indices from the South African
+Reserve Bank web API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

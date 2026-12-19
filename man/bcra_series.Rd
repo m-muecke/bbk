@@ -10,12 +10,11 @@
 bcra_series()
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per series. The \code{key} column holds the series
-ID that \code{\link[=bcra_data]{bcra_data()}} accepts. Titles, categories, and units are in Spanish.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per series. The \code{key} column holds the series ID that
+\code{\link[=bcra_data]{bcra_data()}} accepts. Titles, categories, and units are in Spanish.
 }
 \description{
-Retrieve the series available from the monetary statistics API of the Banco Central de la
-República Argentina.
+Retrieve the series available from the monetary statistics API of the Banco Central de la República Argentina.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

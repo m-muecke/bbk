@@ -22,8 +22,7 @@ The time range for the data. Can be an annual range (e.g., \code{2024}) or a fre
 \item Annual frequency (A): \code{"60M"}, \code{"MAX"}
 }
 
-If \code{NULL} (default), returns the smallest range for the series frequency
-(e.g., \code{"30M"} for monthly series).}
+If \code{NULL} (default), returns the smallest range for the series frequency (e.g., \code{"30M"} for monthly series).}
 
 \item{lang}{(\code{character(1)})\cr
 Language to query, either \code{"en"} or \code{"es"}.}
@@ -35,9 +34,8 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the request
 Retrieve time series data from the BdE statistics API.
 }
 \details{
-You can search for the series codes in the
-\href{https://app.bde.es/bie_www/bie_wwwias/xml/Arranque.html}{BIEST} application or in the tables
-published by the Banco de España.
+You can search for the series codes in the \href{https://app.bde.es/bie_www/bie_wwwias/xml/Arranque.html}{BIEST}
+application or in the tables published by the Banco de España.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

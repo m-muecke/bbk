@@ -11,23 +11,20 @@ bcra_data(key, start_date = NULL, end_date = NULL)
 }
 \arguments{
 \item{key}{(\code{integer()})\cr
-The series IDs to query (e.g., \code{1} for the international reserves). See \code{\link[=bcra_series]{bcra_series()}} for
-the available series.}
+The series IDs to query (e.g., \code{1} for the international reserves). See \code{\link[=bcra_series]{bcra_series()}} for the available series.}
 
 \item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned.
-Default \code{NULL}.}
+Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned. Default \code{NULL}.}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End date of the data, in the same format as \code{start_date}. If \code{NULL}, data up to the latest
-available date is returned. Default \code{NULL}.}
+End date of the data, in the same format as \code{start_date}. If \code{NULL}, data up to the latest available date is
+returned. Default \code{NULL}.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data.
 }
 \description{
-Retrieve time series data from the monetary statistics API of the Banco Central de la República
-Argentina.
+Retrieve time series data from the monetary statistics API of the Banco Central de la República Argentina.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

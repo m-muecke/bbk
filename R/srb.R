@@ -5,16 +5,14 @@
 #' @param series (`character(1)`)\cr
 #'   The series ID to query. See [srb_series()] for available series.
 #' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned.
-#'   Default `NULL`.
+#'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned. Default `NULL`.
 #' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   End date of the data, in the same format as start_date. If `NULL`, data up to the latest
-#'   available date is returned. Default `NULL`.
+#'   End date of the data, in the same format as start_date. If `NULL`, data up to the latest available date is
+#'   returned. Default `NULL`.
 #' @param api_key (`character(1)` | `NULL`)\cr
-#'   An optional key for the Riksbank API portal. Without a key, the SWEA and SWESTR APIs allow 5
-#'   calls per minute and 1,000 per day per IP address, and a free key from
-#'   <https://developer.api.riksbank.se/> raises this to 200 calls per minute and 30,000 per week.
-#'   Defaults to the `RIKSBANK_KEY` environment variable, or `NULL` if it isn't set.
+#'   An optional key for the Riksbank API portal. Without a key, the SWEA and SWESTR APIs allow 5 calls per minute and
+#'   1,000 per day per IP address, and a free key from <https://developer.api.riksbank.se/> raises this to 200 calls per
+#'   minute and 30,000 per week. Defaults to the `RIKSBANK_KEY` environment variable, or `NULL` if it isn't set.
 #' @returns A [data.table::data.table()] with the requested data.
 #' @source <https://developer.api.riksbank.se/>
 #' @family data
@@ -40,16 +38,15 @@ srb_data = function(series, start_date = NULL, end_date = NULL, api_key = srb_ke
 
 #' Fetch Sveriges Riksbank (SRb) series metadata
 #'
-#' Retrieve available series or group metadata from the Sveriges Riksbank SWEA API, or the series
-#' of the monetary policy data API.
+#' Retrieve available series or group metadata from the Sveriges Riksbank SWEA API, or the series of the monetary policy
+#' data API.
 #'
 #' @param type (`character(1)`)\cr
-#'   The type of metadata to query. One of `"series"` or `"groups"` for the SWEA series that
-#'   [srb_data()] accepts and their groups, or `"forecasts"` for the series that [srb_forecasts()]
-#'   accepts. Default `"series"`.
+#'   The type of metadata to query. One of `"series"` or `"groups"` for the SWEA series that [srb_data()] accepts and
+#'   their groups, or `"forecasts"` for the series that [srb_forecasts()] accepts. Default `"series"`.
 #' @param api_key (`character(1)` | `NULL`)\cr
-#'   An optional key for the Riksbank API portal, used for `"series"` and `"groups"`. See
-#'   [srb_data()]. Defaults to the `RIKSBANK_KEY` environment variable, or `NULL` if it isn't set.
+#'   An optional key for the Riksbank API portal, used for `"series"` and `"groups"`. See [srb_data()].
+#'   Defaults to the `RIKSBANK_KEY` environment variable, or `NULL` if it isn't set.
 #' @returns A [data.table::data.table()] with the requested metadata.
 #' @source <https://developer.api.riksbank.se/>
 #' @family metadata
@@ -109,8 +106,7 @@ srb_cross_rates = function(series1, series2, start_date, end_date = NULL, api_ke
 #' @param start_date (`Date(1)` | `character(1)`)\cr
 #'   Start date of the range (e.g., `"2024-01-01"`).
 #' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   End date of the range. If `NULL`, data up to the latest available date is returned.
-#'   Default `NULL`.
+#'   End date of the range. If `NULL`, data up to the latest available date is returned. Default `NULL`.
 #' @inheritParams srb_data
 #' @returns A [data.table::data.table()] with the calendar day information.
 #' @source <https://developer.api.riksbank.se/>
@@ -131,19 +127,17 @@ srb_calendar = function(start_date, end_date = NULL, api_key = srb_key()) {
 
 #' Fetch Sveriges Riksbank (SRb) SWESTR rates
 #'
-#' Retrieve the Swedish krona Short Term Rate (SWESTR), its compounded averages, or its index from
-#' the Sveriges Riksbank SWESTR API.
+#' Retrieve the Swedish krona Short Term Rate (SWESTR), its compounded averages, or its index from the Sveriges Riksbank
+#' SWESTR API.
 #'
 #' @param series (`character(1)`)\cr
-#'   The series to query. One of `"SWESTR"` for the rate, `"SWESTRAVG1W"`, `"SWESTRAVG1M"`,
-#'   `"SWESTRAVG2M"`, `"SWESTRAVG3M"`, or `"SWESTRAVG6M"` for a compounded average, or
-#'   `"SWESTRINDEX"` for the index. Default `"SWESTR"`.
+#'   The series to query. One of `"SWESTR"` for the rate, `"SWESTRAVG1W"`, `"SWESTRAVG1M"`, `"SWESTRAVG2M"`,
+#'   `"SWESTRAVG3M"`, or `"SWESTRAVG6M"` for a compounded average, or `"SWESTRINDEX"` for the index. Default `"SWESTR"`.
 #' @inheritParams srb_data
-#' @returns A [data.table::data.table()] with the requested data. The `value` column holds the rate
-#'   or average in percent, or the index value. `"SWESTR"` also returns the trimmed `pctl12_5` and
-#'   `pctl87_5` percentiles, the `volume` in millions of Swedish kronor, and the number of
-#'   transactions and reporting agents, which are `NA` on days when the Riksbank used an
-#'   alternative calculation. The compounded averages also return the `start_date` of the
+#' @returns A [data.table::data.table()] with the requested data. The `value` column holds the rate or average in
+#'   percent, or the index value. `"SWESTR"` also returns the trimmed `pctl12_5` and `pctl87_5` percentiles, the
+#'   `volume` in millions of Swedish kronor, and the number of transactions and reporting agents, which are `NA` on days
+#'   when the Riksbank used an alternative calculation. The compounded averages also return the `start_date` of the
 #'   averaging period.
 #' @source <https://developer.api.riksbank.se/>
 #' @family data
@@ -187,21 +181,18 @@ srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL, api
 
 #' Fetch Sveriges Riksbank (SRb) forecasts
 #'
-#' Retrieve the forecasts and outcomes that the Riksbank publishes with its monetary policy
-#' decisions from the Sveriges Riksbank monetary policy data API. Each policy round has its own
-#' vintage of a series, which holds the outcomes known at the time and the forecast made from
-#' them.
+#' Retrieve the forecasts and outcomes that the Riksbank publishes with its monetary policy decisions from the Sveriges
+#' Riksbank monetary policy data API. Each policy round has its own vintage of a series, which holds the outcomes known
+#' at the time and the forecast made from them.
 #'
 #' @param series (`character(1)`)\cr
-#'   The series ID to query (e.g., `"SEQGDPNAYCA"` for GDP growth). See `srb_series("forecasts")`
-#'   for available series.
+#'   The series ID to query (e.g., `"SEQGDPNAYCA"` for GDP growth). See `srb_series("forecasts")` for available series.
 #' @param policy_round (`character(1)` | `NULL`)\cr
-#'   The policy round to query, as the year and the number of the round in that year (e.g.,
-#'   `"2024:3"`). If `NULL`, all policy rounds are returned. Default `NULL`.
-#' @returns A [data.table::data.table()] with the requested data. The `policy_round` and
-#'   `policy_round_date` columns identify the vintage, and `forecast` is `TRUE` for observations
-#'   after its `cutoff_date`, which are forecasts rather than outcomes. A `series` or
-#'   `policy_round` that the Riksbank doesn't know returns no rows.
+#'   The policy round to query, as the year and the number of the round in that year (e.g., `"2024:3"`).
+#'   If `NULL`, all policy rounds are returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested data. The `policy_round` and `policy_round_date` columns
+#'   identify the vintage, and `forecast` is `TRUE` for observations after its `cutoff_date`, which are forecasts rather
+#'   than outcomes. A `series` or `policy_round` that the Riksbank doesn't know returns no rows.
 #' @source <https://developer.api.riksbank.se/>
 #' @family data
 #' @export

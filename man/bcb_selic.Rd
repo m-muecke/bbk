@@ -11,22 +11,21 @@ bcb_selic(start_date = NULL, end_date = NULL)
 }
 \arguments{
 \item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied.
-Default \code{NULL}.}
+Start of the survey date range (e.g., \code{"2024-01-01"}). If \code{NULL}, no lower bound is applied. Default \code{NULL}.}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is
-applied. Default \code{NULL}.}
+End of the survey date range, in the same format as start_date. If \code{NULL}, no upper bound is applied.
+Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{date}, \code{meeting}, \code{mean}, \code{median}, \code{sd},
-\code{min}, \code{max}, \code{respondents}, and \code{base}. The \code{meeting} column identifies the COPOM meeting the
-forecast refers to (e.g. \code{"R3/2028"}).
+A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{date}, \code{meeting}, \code{mean}, \code{median}, \code{sd}, \code{min}, \code{max},
+\code{respondents}, and \code{base}. The \code{meeting} column identifies the COPOM meeting the forecast refers to (e.g.
+\code{"R3/2028"}).
 }
 \description{
-Retrieve market expectations for the Selic target rate from the Banco Central do Brasil Focus
-survey (Relatório Focus) via the Olinda API. Each row summarises the forecasts collected on a
-given survey date for a future COPOM meeting.
+Retrieve market expectations for the Selic target rate from the Banco Central do Brasil Focus survey (Relatório
+Focus) via the Olinda API. Each row summarises the forecasts collected on a given survey date for a future COPOM
+meeting.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

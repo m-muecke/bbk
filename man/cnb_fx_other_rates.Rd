@@ -11,23 +11,23 @@ cnb_fx_other_rates(year_month = NULL, year = NULL, lang = "EN")
 }
 \arguments{
 \item{year_month}{(\code{character(1)} | \code{NULL})\cr
-The month to query in \code{"YYYY-MM"} format, returning rates for all currencies in that month. The
-fixing for a month is published at its end. Mutually exclusive with \code{year}. Default \code{NULL}.}
+The month to query in \code{"YYYY-MM"} format, returning rates for all currencies in that month.
+The fixing for a month is published at its end. Mutually exclusive with \code{year}. Default \code{NULL}.}
 
 \item{year}{(\code{integer(1)} | \code{NULL})\cr
-A calendar year, returning rates for all currencies in every month of that year. Mutually
-exclusive with \code{year_month}. Default \code{NULL}.}
+A calendar year, returning rates for all currencies in every month of that year.
+Mutually exclusive with \code{year_month}. Default \code{NULL}.}
 
 \item{lang}{(\code{character(1)})\cr
 Language for the country and currency names, either \code{"EN"} or \code{"CZ"}. Default \code{"EN"}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested exchange rates. The \code{rate} is the amount
-of Czech koruna per \code{amount} units of the foreign currency.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested exchange rates.
+The \code{rate} is the amount of Czech koruna per \code{amount} units of the foreign currency.
 }
 \description{
-Retrieve the monthly exchange rate fixing for less commonly traded ("other") currencies from the
-CNB API. These currencies are not part of the daily fixing returned by \code{\link[=cnb_fx_rates]{cnb_fx_rates()}}.
+Retrieve the monthly exchange rate fixing for less commonly traded ("other") currencies from the CNB API.
+These currencies are not part of the daily fixing returned by \code{\link[=cnb_fx_rates]{cnb_fx_rates()}}.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

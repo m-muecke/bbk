@@ -11,22 +11,21 @@ nyfed_repo(start_date = NULL, end_date = NULL)
 }
 \arguments{
 \item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned.
-Default \code{NULL}.}
+Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned. Default \code{NULL}.}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End date of the data, in the same format as \code{start_date}. If \code{NULL}, data up to the latest
-available date is returned. Default \code{NULL}.}
+End date of the data, in the same format as \code{start_date}. If \code{NULL}, data up to the latest available date is
+returned. Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per operation and security type. The \code{date}
-column holds the operation date and \code{operation_type} distinguishes repo from reverse repo
-operations. Amounts are in US dollars and rates in percent. The \code{total_amt_submitted} and
-\code{total_amt_accepted} columns hold the totals of the operation across its security types.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per operation and security type.
+The \code{date} column holds the operation date and \code{operation_type} distinguishes repo from reverse repo operations.
+Amounts are in US dollars and rates in percent. The \code{total_amt_submitted} and \code{total_amt_accepted} columns hold the
+totals of the operation across its security types.
 }
 \description{
-Retrieve the results of the repo and reverse repo operations that the Federal Reserve Bank of
-New York conducts from its Markets Data API.
+Retrieve the results of the repo and reverse repo operations that the Federal Reserve Bank of New York conducts from
+its Markets Data API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

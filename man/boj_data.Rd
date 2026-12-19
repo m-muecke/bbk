@@ -11,22 +11,20 @@ boj_data(db, code, start_date = NULL, end_date = NULL, lang = "en")
 }
 \arguments{
 \item{db}{(\code{character(1)})\cr
-The database code to query (e.g., \code{"FM08"} for foreign exchange rates). See the
-\href{https://www.stat-search.boj.or.jp/info/api_manual_en.pdf}{API manual} for available databases.}
+The database code to query (e.g., \code{"FM08"} for foreign exchange rates).
+See the \href{https://www.stat-search.boj.or.jp/info/api_manual_en.pdf}{API manual} for available databases.}
 
 \item{code}{(\code{character()})\cr
-One or more series codes to query (e.g., \code{"FXERD01"} for USD/JPY spot rate). Maximum 250
-codes per request. All codes must have the same frequency. Use \code{\link[=boj_metadata]{boj_metadata()}} to find
-available codes.}
+One or more series codes to query (e.g., \code{"FXERD01"} for USD/JPY spot rate). Maximum 250 codes per request.
+All codes must have the same frequency. Use \code{\link[=boj_metadata]{boj_metadata()}} to find available codes.}
 
 \item{start_date}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
-Start date of the data. Format depends on frequency: \code{"YYYYMM"} for daily, weekly, and
-monthly data, \code{"YYYYQQ"} for quarterly (where QQ is 01-04), and \code{"YYYY"} for annual.
-If \code{NULL}, all available data is returned. Default \code{NULL}.}
+Start date of the data. Format depends on frequency: \code{"YYYYMM"} for daily, weekly, and monthly data, \code{"YYYYQQ"} for
+quarterly (where QQ is 01-04), and \code{"YYYY"} for annual. If \code{NULL}, all available data is returned. Default \code{NULL}.}
 
 \item{end_date}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
-End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest
-available date is returned. Default \code{NULL}.}
+End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest available date is
+returned. Default \code{NULL}.}
 
 \item{lang}{(\code{character(1)})\cr
 Language for series names, either \code{"en"} or \code{"jp"}. Default \code{"en"}.}

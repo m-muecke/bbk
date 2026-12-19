@@ -16,35 +16,31 @@ srb_swestr(
 }
 \arguments{
 \item{series}{(\code{character(1)})\cr
-The series to query. One of \code{"SWESTR"} for the rate, \code{"SWESTRAVG1W"}, \code{"SWESTRAVG1M"},
-\code{"SWESTRAVG2M"}, \code{"SWESTRAVG3M"}, or \code{"SWESTRAVG6M"} for a compounded average, or
-\code{"SWESTRINDEX"} for the index. Default \code{"SWESTR"}.}
+The series to query. One of \code{"SWESTR"} for the rate, \code{"SWESTRAVG1W"}, \code{"SWESTRAVG1M"}, \code{"SWESTRAVG2M"},
+\code{"SWESTRAVG3M"}, or \code{"SWESTRAVG6M"} for a compounded average, or \code{"SWESTRINDEX"} for the index. Default \code{"SWESTR"}.}
 
 \item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned.
-Default \code{NULL}.}
+Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned. Default \code{NULL}.}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest
-available date is returned. Default \code{NULL}.}
+End date of the data, in the same format as start_date. If \code{NULL}, data up to the latest available date is
+returned. Default \code{NULL}.}
 
 \item{api_key}{(\code{character(1)} | \code{NULL})\cr
-An optional key for the Riksbank API portal. Without a key, the SWEA and SWESTR APIs allow 5
-calls per minute and 1,000 per day per IP address, and a free key from
-\url{https://developer.api.riksbank.se/} raises this to 200 calls per minute and 30,000 per week.
-Defaults to the \code{RIKSBANK_KEY} environment variable, or \code{NULL} if it isn't set.}
+An optional key for the Riksbank API portal. Without a key, the SWEA and SWESTR APIs allow 5 calls per minute and
+1,000 per day per IP address, and a free key from \url{https://developer.api.riksbank.se/} raises this to 200 calls per
+minute and 30,000 per week. Defaults to the \code{RIKSBANK_KEY} environment variable, or \code{NULL} if it isn't set.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data. The \code{value} column holds the rate
-or average in percent, or the index value. \code{"SWESTR"} also returns the trimmed \code{pctl12_5} and
-\code{pctl87_5} percentiles, the \code{volume} in millions of Swedish kronor, and the number of
-transactions and reporting agents, which are \code{NA} on days when the Riksbank used an
-alternative calculation. The compounded averages also return the \code{start_date} of the
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data. The \code{value} column holds the rate or average in
+percent, or the index value. \code{"SWESTR"} also returns the trimmed \code{pctl12_5} and \code{pctl87_5} percentiles, the
+\code{volume} in millions of Swedish kronor, and the number of transactions and reporting agents, which are \code{NA} on days
+when the Riksbank used an alternative calculation. The compounded averages also return the \code{start_date} of the
 averaging period.
 }
 \description{
-Retrieve the Swedish krona Short Term Rate (SWESTR), its compounded averages, or its index from
-the Sveriges Riksbank SWESTR API.
+Retrieve the Swedish krona Short Term Rate (SWESTR), its compounded averages, or its index from the Sveriges Riksbank
+SWESTR API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

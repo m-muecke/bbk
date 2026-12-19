@@ -20,18 +20,15 @@ One of \code{"latest"} or \code{"history"}. Default \code{"latest"}.}
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the exchange rates.
 }
 \description{
-Fetch the latest or historical Euro foreign exchange reference rates from the
-European Central Bank (ECB).
+Fetch the latest or historical Euro foreign exchange reference rates from the European Central Bank (ECB).
 }
 \details{
-Note you can achieve the same by calling the \code{\link[=ecb_data]{ecb_data()}} function with the right
-parameters for each currency.
+Note you can achieve the same by calling the \code{\link[=ecb_data]{ecb_data()}} function with the right parameters for each currency.
 
 The reference rates are usually updated at around 16:00 CET every working day, except on \href{https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html}{TARGET closing days}.
 
-They are based on the daily concertation procedure between central banks across
-Europe, which normally takes place around 14:10 CET. The reference rates are
-published for information purposes only.
+They are based on the daily concertation procedure between central banks across Europe, which normally takes place
+around 14:10 CET. The reference rates are published for information purposes only.
 Using the rates for transaction purposes is strongly discouraged.
 }
 \examples{

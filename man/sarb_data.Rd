@@ -14,17 +14,16 @@ sarb_data(key, start_date = NULL, end_date = NULL)
 The series keys to query. See \code{\link[=sarb_rates]{sarb_rates()}} and \code{\link[=sarb_indicators]{sarb_indicators()}} for available keys.}
 
 \item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned.
-Default \code{NULL}.}
+Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned. Default \code{NULL}.}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End date of the data, in the same format as \code{start_date}. If \code{NULL}, data up to the latest
-available date is returned. Default \code{NULL}.}
+End date of the data, in the same format as \code{start_date}. If \code{NULL}, data up to the latest available date is
+returned. Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data. Observations below daily
-frequency are dated at the end of their period. A \code{key} that the SARB doesn't know returns no
-rows, because the API doesn't report it as an error.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data. Observations below daily frequency are dated at the
+end of their period. A \code{key} that the SARB doesn't know returns no rows, because the API doesn't report it as an
+error.
 }
 \description{
 Retrieve time series data from the South African Reserve Bank web API.

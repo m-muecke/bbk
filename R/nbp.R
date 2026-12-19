@@ -3,13 +3,13 @@
 #' Retrieve foreign currency exchange rates from the NBP Web API.
 #'
 #' @param table (`character(1)`)\cr
-#'   Table type: `"a"` (mid rates, major currencies), `"b"` (mid rates, less common currencies),
-#'   or `"c"` (bid/ask rates).
+#'   Table type: `"a"` (mid rates, major currencies), `"b"` (mid rates, less common currencies), or `"c"` (bid/ask
+#'   rates).
 #' @param code (`character(1)` | `NULL`)\cr
 #'   ISO 4217 currency code (e.g. `"usd"`, `"eur"`). If `NULL`, returns all currencies.
 #' @param start_date (`character(1)` | `Date(1)` | `NULL`)\cr
-#'   Start date of the data. If `end_date` is omitted, only `start_date` is returned. The API
-#'   limits the range to 367 days.
+#'   Start date of the data. If `end_date` is omitted, only `start_date` is returned.
+#'   The API limits the range to 367 days.
 #' @param end_date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   End date of the data. Requires `start_date`. If `NULL`, defaults to `start_date`.
 #' @param last_n (`integer(1)` | `NULL`)\cr
@@ -40,8 +40,8 @@ nbp_fx_rates = function(table, code = NULL, start_date = NULL, end_date = NULL, 
 #' Retrieve the price of gold from the NBP Web API.
 #'
 #' @param start_date (`character(1)` | `Date(1)` | `NULL`)\cr
-#'   Start date of the data. If `end_date` is omitted, only `start_date` is returned. The API
-#'   limits the range to 367 days.
+#'   Start date of the data. If `end_date` is omitted, only `start_date` is returned.
+#'   The API limits the range to 367 days.
 #' @param end_date (`character(1)` | `Date(1)` | `NULL`)\cr
 #'   End date of the data. Requires `start_date`. If `NULL`, defaults to `start_date`.
 #' @param last_n (`integer(1)` | `NULL`)\cr

@@ -1,24 +1,22 @@
 #' Fetch Federal Reserve Bank of New York (NY Fed) reference rates
 #'
-#' Retrieve the reference rates that the Federal Reserve Bank of New York administers from its
-#' Markets Data API: the Secured Overnight Financing Rate (SOFR), the Effective Federal Funds Rate
-#' (EFFR), the Overnight Bank Funding Rate (OBFR), the Tri-Party General Collateral Rate (TGCR), the
-#' Broad General Collateral Rate (BGCR), and the SOFR averages and index (SOFRAI).
+#' Retrieve the reference rates that the Federal Reserve Bank of New York administers from its Markets Data API: the
+#' Secured Overnight Financing Rate (SOFR), the Effective Federal Funds Rate (EFFR), the Overnight Bank Funding Rate
+#' (OBFR), the Tri-Party General Collateral Rate (TGCR), the Broad General Collateral Rate (BGCR), and the SOFR averages
+#' and index (SOFRAI).
 #'
 #' @param rate (`character(1)` | `NULL`)\cr
-#'   The rate to query. One of `"SOFR"`, `"EFFR"`, `"OBFR"`, `"TGCR"`, `"BGCR"`, or `"SOFRAI"`. If
-#'   `NULL`, all rates are returned. Default `NULL`.
+#'   The rate to query. One of `"SOFR"`, `"EFFR"`, `"OBFR"`, `"TGCR"`, `"BGCR"`, or `"SOFRAI"`.
+#'   If `NULL`, all rates are returned. Default `NULL`.
 #' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned.
-#'   Default `NULL`.
+#'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned. Default `NULL`.
 #' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   End date of the data, in the same format as `start_date`. If `NULL`, data up to the latest
-#'   available date is returned. Default `NULL`.
-#' @returns A [data.table::data.table()] with the requested rates. The `value` column holds the rate
-#'   in percent and `volume` the transaction volume in billions of US dollars. The other columns
-#'   depend on the rate, such as the percentiles of the rate distribution or the federal funds
-#'   target range. `"SOFRAI"` has no `value` and instead returns the compounded SOFR averages and
-#'   the SOFR index.
+#'   End date of the data, in the same format as `start_date`. If `NULL`, data up to the latest available date is
+#'   returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested rates. The `value` column holds the rate in percent and
+#'   `volume` the transaction volume in billions of US dollars. The other columns depend on the rate, such as the
+#'   percentiles of the rate distribution or the federal funds target range.
+#'   `"SOFRAI"` has no `value` and instead returns the compounded SOFR averages and the SOFR index.
 #' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
 #' @family data
 #' @export
@@ -46,14 +44,14 @@ nyfed_rates = function(rate = NULL, start_date = NULL, end_date = NULL) {
 
 #' Fetch Federal Reserve Bank of New York (NY Fed) repo operations
 #'
-#' Retrieve the results of the repo and reverse repo operations that the Federal Reserve Bank of
-#' New York conducts from its Markets Data API.
+#' Retrieve the results of the repo and reverse repo operations that the Federal Reserve Bank of New York conducts from
+#' its Markets Data API.
 #'
 #' @inheritParams nyfed_rates
-#' @returns A [data.table::data.table()] with one row per operation and security type. The `date`
-#'   column holds the operation date and `operation_type` distinguishes repo from reverse repo
-#'   operations. Amounts are in US dollars and rates in percent. The `total_amt_submitted` and
-#'   `total_amt_accepted` columns hold the totals of the operation across its security types.
+#' @returns A [data.table::data.table()] with one row per operation and security type.
+#'   The `date` column holds the operation date and `operation_type` distinguishes repo from reverse repo operations.
+#'   Amounts are in US dollars and rates in percent. The `total_amt_submitted` and `total_amt_accepted` columns hold the
+#'   totals of the operation across its security types.
 #' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
 #' @family data
 #' @export
@@ -71,9 +69,8 @@ nyfed_repo = function(start_date = NULL, end_date = NULL) {
 
 #' Fetch Federal Reserve Bank of New York (NY Fed) SOMA holdings
 #'
-#' Retrieve the securities that the Federal Reserve holds in its System Open Market Account (SOMA)
-#' from the Markets Data API of the Federal Reserve Bank of New York. The holdings are published
-#' weekly as of each Wednesday.
+#' Retrieve the securities that the Federal Reserve holds in its System Open Market Account (SOMA) from the Markets Data
+#' API of the Federal Reserve Bank of New York. The holdings are published weekly as of each Wednesday.
 #'
 #' @param type (`character(1)`)\cr
 #'   The holdings to query. One of:
@@ -83,8 +80,8 @@ nyfed_repo = function(start_date = NULL, end_date = NULL) {
 #'
 #'   Default `"summary"`.
 #' @param date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   The weekly date of the holdings for `"treasury"` and `"agency"`. A date without a release
-#'   returns no rows. If `NULL`, the latest release is returned. Default `NULL`.
+#'   The weekly date of the holdings for `"treasury"` and `"agency"`. A date without a release returns no rows.
+#'   If `NULL`, the latest release is returned. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested holdings in US dollars.
 #' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
 #' @family data

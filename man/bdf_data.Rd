@@ -18,8 +18,7 @@ bdf_data(
 }
 \arguments{
 \item{...}{(\code{any})\cr
-Extra arguments appended to the API request.
-Combined with the default arguments with \code{\link[=modifyList]{modifyList()}}.}
+Extra arguments appended to the API request. Combined with the default arguments with \code{\link[=modifyList]{modifyList()}}.}
 
 \item{key}{(\code{character(1)} | \code{NULL})\cr
 The series key to query. Default \code{NULL}.}
@@ -34,8 +33,8 @@ End date of the data. Ignored if \code{where} is passed in \code{...}. Default \
 Language to query. Default \code{"en"}.}
 
 \item{api_key}{(\code{character(1)})\cr
-API key to use for the request. Defaults to the value returned by \code{bdf_key()}, which reads from
-the \code{BANQUEDEFRANCE_KEY} environment variable.}
+API key to use for the request. Defaults to the value returned by \code{bdf_key()}, which reads from the
+\code{BANQUEDEFRANCE_KEY} environment variable.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data.

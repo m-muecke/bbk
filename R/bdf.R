@@ -3,8 +3,7 @@
 #' Retrieve time series data from the BdF Webstat API.
 #'
 #' @param ... (`any`)\cr
-#'   Extra arguments appended to the API request.
-#'   Combined with the default arguments with [modifyList()].
+#'   Extra arguments appended to the API request. Combined with the default arguments with [modifyList()].
 #' @param key (`character(1)` | `NULL`)\cr
 #'   The series key to query. Default `NULL`.
 #' @param start_date (`character(1)` | `Date(1)` | `NULL`)\cr
@@ -14,8 +13,8 @@
 #' @param lang (`character(1)`)\cr
 #'   Language to query. Default `"en"`.
 #' @param api_key (`character(1)`)\cr
-#'   API key to use for the request. Defaults to the value returned by `bdf_key()`, which reads from
-#'   the `BANQUEDEFRANCE_KEY` environment variable.
+#'   API key to use for the request. Defaults to the value returned by `bdf_key()`, which reads from the
+#'   `BANQUEDEFRANCE_KEY` environment variable.
 #' @returns A [data.table::data.table()] with the requested data.
 #' @source <https://webstat.banque-france.fr/en/pages/guide-migration-api/>
 #' @family data

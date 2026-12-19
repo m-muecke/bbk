@@ -3,9 +3,8 @@
 #' Retrieve time series data from the BdE statistics API.
 #'
 #' @details
-#' You can search for the series codes in the
-#' [BIEST](https://app.bde.es/bie_www/bie_wwwias/xml/Arranque.html) application or in the tables
-#' published by the Banco de España.
+#' You can search for the series codes in the [BIEST](https://app.bde.es/bie_www/bie_wwwias/xml/Arranque.html)
+#' application or in the tables published by the Banco de España.
 #'
 #' @param key (`character()`)\cr
 #'   The series keys to query.
@@ -16,8 +15,7 @@
 #'   * Quarterly frequency (Q): `"30M"`, `"60M"`, `"MAX"`
 #'   * Annual frequency (A): `"60M"`, `"MAX"`
 #'
-#'   If `NULL` (default), returns the smallest range for the series frequency
-#'   (e.g., `"30M"` for monthly series).
+#'   If `NULL` (default), returns the smallest range for the series frequency (e.g., `"30M"` for monthly series).
 #' @param lang (`character(1)`)\cr
 #'   Language to query, either `"en"` or `"es"`.
 #' @returns A [data.table::data.table()] with the requested data.

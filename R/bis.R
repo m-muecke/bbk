@@ -5,9 +5,8 @@
 #' @param flow (`character(1)`)\cr
 #'   The dataflow to query. See [bis_metadata()] for available dataflows.
 #' @param key (`character()` | `NULL`)\cr
-#'   The series keys to query using dot-separated dimension values
-#'   (e.g., `"M.CH"`). Use `+` for multiple values in one dimension
-#'   (e.g., `"M.CH+US"`). If `NULL`, all data for the flow is returned.
+#'   The series keys to query using dot-separated dimension values (e.g., `"M.CH"`).
+#'   Use `+` for multiple values in one dimension (e.g., `"M.CH+US"`). If `NULL`, all data for the flow is returned.
 #'   Default `NULL`.
 #' @param start_period (`character(1)` | `integer(1)` | `NULL`)\cr
 #'   Start date of the data. Supported formats:
@@ -17,21 +16,19 @@
 #'   * YYYY-MM for monthly data (e.g., `"2019-01"`)
 #'   * YYYY-MM-DD for daily data (e.g., `"2019-01-01"`)
 #'
-#'   If `NULL`, no start date restriction is applied (data retrieved from the earliest available
-#'   date). Default `NULL`.
+#'   If `NULL`, no start date restriction is applied (data retrieved from the earliest available date). Default `NULL`.
 #' @param end_period (`character(1)` | `integer(1)` | `NULL`)\cr
-#'   End date of the data, in the same format as start_period. If `NULL`, no end date restriction is
-#'   applied (data retrieved up to the most recent available date). Default `NULL`.
+#'   End date of the data, in the same format as start_period. If `NULL`, no end date restriction is applied (data
+#'   retrieved up to the most recent available date). Default `NULL`.
 #' @param first_n (`numeric(1)` | `NULL`)\cr
-#'   Number of observations to retrieve from the start of the series. If `NULL`, no restriction is
-#'   applied. Default `NULL`.
+#'   Number of observations to retrieve from the start of the series. If `NULL`, no restriction is applied.
+#'   Default `NULL`.
 #' @param last_n (`numeric(1)` | `NULL`)\cr
-#'   Number of observations to retrieve from the end of the series. If `NULL`, no restriction is
-#'   applied. Default `NULL`.
+#'   Number of observations to retrieve from the end of the series. If `NULL`, no restriction is applied.
+#'   Default `NULL`.
 #' @param updated_after (`character(1)` | `Date(1)` | `POSIXct(1)` | `NULL`)\cr
-#'   Retrieve only observations updated after the given timestamp (e.g.,
-#'   `"2024-06-01T00:00:00"`). Useful for incremental retrieval. If `NULL`, no restriction is
-#'   applied. Default `NULL`.
+#'   Retrieve only observations updated after the given timestamp (e.g., `"2024-06-01T00:00:00"`).
+#'   Useful for incremental retrieval. If `NULL`, no restriction is applied. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested data.
 #' @source <https://stats.bis.org/api-doc/v1/>
 #' @family data
@@ -79,8 +76,7 @@ bis_data = function(
 #' Retrieve metadata from the BIS SDMX Web Service.
 #'
 #' @param type (`character(1)`)\cr
-#'   The type of metadata to query.
-#'   One of: `"datastructure"`, `"dataflow"`, `"codelist"`, or `"concept"`.
+#'   The type of metadata to query. One of: `"datastructure"`, `"dataflow"`, `"codelist"`, or `"concept"`.
 #' @param id (`character(1)` | `NULL`)\cr
 #'   The id to query. Default `NULL`.
 #' @returns A [data.table::data.table()] with the requested metadata.

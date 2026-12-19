@@ -11,26 +11,25 @@ bcra_fx_rates(currency = NULL, start_date = NULL, end_date = NULL)
 }
 \arguments{
 \item{currency}{(\code{character(1)} | \code{NULL})\cr
-ISO 4217 currency code (e.g. \code{"USD"}). If \code{NULL}, the rates of all currencies on \code{start_date}
-are returned. See \code{\link[=bcra_currencies]{bcra_currencies()}} for the available currencies. Default \code{NULL}.}
+ISO 4217 currency code (e.g. \code{"USD"}). If \code{NULL}, the rates of all currencies on \code{start_date} are returned.
+See \code{\link[=bcra_currencies]{bcra_currencies()}} for the available currencies. Default \code{NULL}.}
 
 \item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start date of the data (e.g., \code{"2024-01-01"}). If both dates are \code{NULL}, the latest rates are
-returned. Default \code{NULL}.}
+Start date of the data (e.g., \code{"2024-01-01"}). If both dates are \code{NULL}, the latest rates are returned.
+Default \code{NULL}.}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End date of the data, in the same format as \code{start_date}. Requires \code{currency}, because the API
-returns all currencies for a single day only. If \code{NULL} and \code{start_date} is supplied, data up
-to the latest available date is returned. Default \code{NULL}.}
+End date of the data, in the same format as \code{start_date}. Requires \code{currency}, because the API returns all
+currencies for a single day only. If \code{NULL} and \code{start_date} is supplied, data up to the latest available date is
+returned. Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested exchange rates. The \code{rate} column holds
-the Argentine pesos per unit of the currency and \code{usd_rate} the US dollars per unit of the
-currency. Currency names are in Spanish.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested exchange rates. The \code{rate} column holds the Argentine pesos
+per unit of the currency and \code{usd_rate} the US dollars per unit of the currency. Currency names are in Spanish.
 }
 \description{
-Retrieve the official exchange rates of the Argentine peso from the exchange rate statistics API
-of the Banco Central de la República Argentina.
+Retrieve the official exchange rates of the Argentine peso from the exchange rate statistics API of the Banco Central
+de la República Argentina.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

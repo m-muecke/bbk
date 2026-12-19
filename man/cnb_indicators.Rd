@@ -18,8 +18,8 @@ cnb_indicators(
 }
 \arguments{
 \item{indicator_id}{(\code{character()} | \code{NULL})\cr
-One or more indicator identifiers to retrieve (e.g. \code{"SMV5M603"}). Exactly one of
-\code{indicator_id}, \code{set_id}, \code{base_id}, or \code{selection_id} must be provided.}
+One or more indicator identifiers to retrieve (e.g. \code{"SMV5M603"}). Exactly one of \code{indicator_id}, \code{set_id},
+\code{base_id}, or \code{selection_id} must be provided.}
 
 \item{set_id}{(\code{character(1)} | \code{NULL})\cr
 A set ("sestava") identifier, returning all of its indicators.}
@@ -34,17 +34,16 @@ The identifier of a named selection ("My selections") created in your ARAD accou
 Language for the textual attributes, either \code{"en"} or \code{"cs"}. Default \code{"en"}.}
 
 \item{api_key}{(\code{character(1)})\cr
-API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads
-from the \code{CNB_ARAD_KEY} environment variable.}
+API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads from the
+\code{CNB_ARAD_KEY} environment variable.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per indicator and columns including
-\code{indicator_id}, \code{indicator_name}, \code{frequency_code}, \code{frequency_name}, \code{unit_mult_code},
-\code{unit_mult_name}, and \code{unit}.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per indicator and columns including \code{indicator_id},
+\code{indicator_name}, \code{frequency_code}, \code{frequency_name}, \code{unit_mult_code}, \code{unit_mult_name}, and \code{unit}.
 }
 \description{
-Retrieve the available indicators and their attributes from the CNB ARAD database. Use this to
-discover indicator identifiers for \code{\link[=cnb_data]{cnb_data()}}.
+Retrieve the available indicators and their attributes from the CNB ARAD database.
+Use this to discover indicator identifiers for \code{\link[=cnb_data]{cnb_data()}}.
 }
 \examples{
 \dontrun{

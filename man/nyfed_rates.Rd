@@ -11,29 +11,27 @@ nyfed_rates(rate = NULL, start_date = NULL, end_date = NULL)
 }
 \arguments{
 \item{rate}{(\code{character(1)} | \code{NULL})\cr
-The rate to query. One of \code{"SOFR"}, \code{"EFFR"}, \code{"OBFR"}, \code{"TGCR"}, \code{"BGCR"}, or \code{"SOFRAI"}. If
-\code{NULL}, all rates are returned. Default \code{NULL}.}
+The rate to query. One of \code{"SOFR"}, \code{"EFFR"}, \code{"OBFR"}, \code{"TGCR"}, \code{"BGCR"}, or \code{"SOFRAI"}.
+If \code{NULL}, all rates are returned. Default \code{NULL}.}
 
 \item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned.
-Default \code{NULL}.}
+Start date of the data (e.g., \code{"2024-01-01"}). If \code{NULL}, all available data is returned. Default \code{NULL}.}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End date of the data, in the same format as \code{start_date}. If \code{NULL}, data up to the latest
-available date is returned. Default \code{NULL}.}
+End date of the data, in the same format as \code{start_date}. If \code{NULL}, data up to the latest available date is
+returned. Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested rates. The \code{value} column holds the rate
-in percent and \code{volume} the transaction volume in billions of US dollars. The other columns
-depend on the rate, such as the percentiles of the rate distribution or the federal funds
-target range. \code{"SOFRAI"} has no \code{value} and instead returns the compounded SOFR averages and
-the SOFR index.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested rates. The \code{value} column holds the rate in percent and
+\code{volume} the transaction volume in billions of US dollars. The other columns depend on the rate, such as the
+percentiles of the rate distribution or the federal funds target range.
+\code{"SOFRAI"} has no \code{value} and instead returns the compounded SOFR averages and the SOFR index.
 }
 \description{
-Retrieve the reference rates that the Federal Reserve Bank of New York administers from its
-Markets Data API: the Secured Overnight Financing Rate (SOFR), the Effective Federal Funds Rate
-(EFFR), the Overnight Bank Funding Rate (OBFR), the Tri-Party General Collateral Rate (TGCR), the
-Broad General Collateral Rate (BGCR), and the SOFR averages and index (SOFRAI).
+Retrieve the reference rates that the Federal Reserve Bank of New York administers from its Markets Data API: the
+Secured Overnight Financing Rate (SOFR), the Effective Federal Funds Rate (EFFR), the Overnight Bank Funding Rate
+(OBFR), the Tri-Party General Collateral Rate (TGCR), the Broad General Collateral Rate (BGCR), and the SOFR averages
+and index (SOFRAI).
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

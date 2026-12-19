@@ -11,8 +11,7 @@ ecb_metadata(type, agency = NULL, id = NULL)
 }
 \arguments{
 \item{type}{(\code{character(1)})\cr
-The type of metadata to query. One of: \code{"datastructure"}, \code{"dataflow"}, \code{"codelist"}, or
-\code{"concept"}.}
+The type of metadata to query. One of: \code{"datastructure"}, \code{"dataflow"}, \code{"codelist"}, or \code{"concept"}.}
 
 \item{agency}{(\code{character(1)} | \code{NULL})\cr
 The id of the agency to query. Default \code{NULL}.}
@@ -21,8 +20,7 @@ The id of the agency to query. Default \code{NULL}.}
 The id of the resource to query. Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested metadata.
-The columns are:
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested metadata. The columns are:
 \item{agency}{The agency of the metadata}
 \item{id}{The id of the metadata}
 \item{name}{The name of the metadata}

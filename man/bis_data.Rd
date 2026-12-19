@@ -22,9 +22,8 @@ bis_data(
 The dataflow to query. See \code{\link[=bis_metadata]{bis_metadata()}} for available dataflows.}
 
 \item{key}{(\code{character()} | \code{NULL})\cr
-The series keys to query using dot-separated dimension values
-(e.g., \code{"M.CH"}). Use \code{+} for multiple values in one dimension
-(e.g., \code{"M.CH+US"}). If \code{NULL}, all data for the flow is returned.
+The series keys to query using dot-separated dimension values (e.g., \code{"M.CH"}).
+Use \code{+} for multiple values in one dimension (e.g., \code{"M.CH+US"}). If \code{NULL}, all data for the flow is returned.
 Default \code{NULL}.}
 
 \item{start_period}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
@@ -37,25 +36,23 @@ Start date of the data. Supported formats:
 \item YYYY-MM-DD for daily data (e.g., \code{"2019-01-01"})
 }
 
-If \code{NULL}, no start date restriction is applied (data retrieved from the earliest available
-date). Default \code{NULL}.}
+If \code{NULL}, no start date restriction is applied (data retrieved from the earliest available date). Default \code{NULL}.}
 
 \item{end_period}{(\code{character(1)} | \code{integer(1)} | \code{NULL})\cr
-End date of the data, in the same format as start_period. If \code{NULL}, no end date restriction is
-applied (data retrieved up to the most recent available date). Default \code{NULL}.}
+End date of the data, in the same format as start_period. If \code{NULL}, no end date restriction is applied (data
+retrieved up to the most recent available date). Default \code{NULL}.}
 
 \item{first_n}{(\code{numeric(1)} | \code{NULL})\cr
-Number of observations to retrieve from the start of the series. If \code{NULL}, no restriction is
-applied. Default \code{NULL}.}
+Number of observations to retrieve from the start of the series. If \code{NULL}, no restriction is applied.
+Default \code{NULL}.}
 
 \item{last_n}{(\code{numeric(1)} | \code{NULL})\cr
-Number of observations to retrieve from the end of the series. If \code{NULL}, no restriction is
-applied. Default \code{NULL}.}
+Number of observations to retrieve from the end of the series. If \code{NULL}, no restriction is applied.
+Default \code{NULL}.}
 
 \item{updated_after}{(\code{character(1)} | \code{Date(1)} | \code{POSIXct(1)} | \code{NULL})\cr
-Retrieve only observations updated after the given timestamp (e.g.,
-\code{"2024-06-01T00:00:00"}). Useful for incremental retrieval. If \code{NULL}, no restriction is
-applied. Default \code{NULL}.}
+Retrieve only observations updated after the given timestamp (e.g., \code{"2024-06-01T00:00:00"}).
+Useful for incremental retrieval. If \code{NULL}, no restriction is applied. Default \code{NULL}.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested data.

@@ -11,21 +11,19 @@ cnb_fx_forwards(date = NULL, year = NULL)
 }
 \arguments{
 \item{date}{(\code{character(1)} | \code{Date(1)} | \code{NULL})\cr
-The date to query. If \code{NULL}, the latest available rates are returned. Mutually exclusive with
-\code{year}. Default \code{NULL}.}
+The date to query. If \code{NULL}, the latest available rates are returned. Mutually exclusive with \code{year}.
+Default \code{NULL}.}
 
 \item{year}{(\code{integer(1)} | \code{NULL})\cr
-A calendar year, returning rates for every working day of that year. Mutually exclusive with
-\code{date}. Default \code{NULL}.}
+A calendar year, returning rates for every working day of that year. Mutually exclusive with \code{date}.
+Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested forward points. The \code{currency_pair}
-column holds the pair (e.g. \code{"EUR_TO_CZK"}) and \code{maturity} the maturity of the forward (e.g.
-\code{"THREE_MONTH"}).
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested forward points. The \code{currency_pair} column holds the pair
+(e.g. \code{"EUR_TO_CZK"}) and \code{maturity} the maturity of the forward (e.g. \code{"THREE_MONTH"}).
 }
 \description{
-Retrieve the forward points of the Czech koruna against the euro and the US dollar from the CNB
-API.
+Retrieve the forward points of the Czech koruna against the euro and the US dollar from the CNB API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

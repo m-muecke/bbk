@@ -20,12 +20,12 @@ Up to 20 SIE series codes to query (e.g., \code{"SF43718"} for the FIX peso/US d
 Series codes can be found on the SIE website.}
 
 \item{start_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-Start date of the data (e.g., \code{"2024-01-01"}). Must be paired with \code{end_date}. If both are
-\code{NULL}, the full history is returned. Default \code{NULL}.}
+Start date of the data (e.g., \code{"2024-01-01"}). Must be paired with \code{end_date}.
+If both are \code{NULL}, the full history is returned. Default \code{NULL}.}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End date of the data, in the same format as start_date. Must be paired with \code{start_date}. If
-both are \code{NULL}, the full history is returned. Default \code{NULL}.}
+End date of the data, in the same format as start_date. Must be paired with \code{start_date}.
+If both are \code{NULL}, the full history is returned. Default \code{NULL}.}
 
 \item{api_key}{(\code{character(1)})\cr
 The SIE API token. Defaults to the \code{BANXICO_KEY} environment variable.}
@@ -37,12 +37,11 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \co
 Retrieve time series data from the Banco de México Sistema de Información Económica (SIE) API.
 }
 \details{
-The SIE API requires a free access token. Request one at
-\url{https://www.banxico.org.mx/SieAPIRest/service/v1/token} and supply it via the \code{api_key}
-argument or the \code{BANXICO_KEY} environment variable.
+The SIE API requires a free access token. Request one at \url{https://www.banxico.org.mx/SieAPIRest/service/v1/token} and
+supply it via the \code{api_key} argument or the \code{BANXICO_KEY} environment variable.
 
-Supply both \code{start_date} and \code{end_date} to restrict the period, or neither to return the
-complete history of each series. Supplying only one is an error.
+Supply both \code{start_date} and \code{end_date} to restrict the period, or neither to return the complete history of each
+series. Supplying only one is an error.
 }
 \examples{
 \dontshow{if (curl::has_internet() && nzchar(Sys.getenv("BANXICO_KEY"))) withAutoprint(\{ # examplesIf}

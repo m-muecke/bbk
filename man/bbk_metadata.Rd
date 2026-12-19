@@ -11,8 +11,7 @@ bbk_metadata(type, id = NULL, lang = "en")
 }
 \arguments{
 \item{type}{(\code{character(1)})\cr
-The type of metadata to query.
-One of: \code{"datastructure"}, \code{"dataflow"}, \code{"codelist"}, or \code{"concept"}.}
+The type of metadata to query. One of: \code{"datastructure"}, \code{"dataflow"}, \code{"codelist"}, or \code{"concept"}.}
 
 \item{id}{(\code{character(1)} | \code{NULL})\cr
 The id to query. Default \code{NULL}.}
@@ -21,8 +20,7 @@ The id to query. Default \code{NULL}.}
 Language to query, either \code{"en"} or \code{"de"}. Default \code{"en"}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested metadata.
-The columns are:
+A \code{\link[data.table:data.table]{data.table::data.table()}} with the requested metadata. The columns are:
 \item{id}{The id of the metadata}
 \item{name}{The name of the metadata}
 }

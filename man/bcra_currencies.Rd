@@ -13,8 +13,8 @@ bcra_currencies()
 A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{code} and \code{name}. Names are in Spanish.
 }
 \description{
-Retrieve the list of currencies available from the exchange rate statistics API of the Banco
-Central de la República Argentina.
+Retrieve the list of currencies available from the exchange rate statistics API of the Banco Central de la República
+Argentina.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

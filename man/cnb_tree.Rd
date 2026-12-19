@@ -18,8 +18,8 @@ cnb_tree(
 }
 \arguments{
 \item{indicator_id}{(\code{character()} | \code{NULL})\cr
-One or more indicator identifiers to retrieve (e.g. \code{"SMV5M603"}). Exactly one of
-\code{indicator_id}, \code{set_id}, \code{base_id}, or \code{selection_id} must be provided.}
+One or more indicator identifiers to retrieve (e.g. \code{"SMV5M603"}). Exactly one of \code{indicator_id}, \code{set_id},
+\code{base_id}, or \code{selection_id} must be provided.}
 
 \item{set_id}{(\code{character(1)} | \code{NULL})\cr
 A set ("sestava") identifier, returning all of its indicators.}
@@ -34,12 +34,12 @@ The identifier of a named selection ("My selections") created in your ARAD accou
 Language for the textual attributes, either \code{"en"} or \code{"cs"}. Default \code{"en"}.}
 
 \item{api_key}{(\code{character(1)})\cr
-API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads
-from the \code{CNB_ARAD_KEY} environment variable.}
+API key to use for the request. Defaults to the value returned by \code{cnb_arad_key()}, which reads from the
+\code{CNB_ARAD_KEY} environment variable.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{indicator_id} and \code{path}, where \code{path} is the
-slash-separated location of the indicator in the ARAD tree.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{indicator_id} and \code{path}, where \code{path} is the slash-separated
+location of the indicator in the ARAD tree.
 }
 \description{
 Retrieve the placement of indicators within the ARAD topic tree.

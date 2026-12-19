@@ -46,19 +46,17 @@ boc_data = function(group_name = NULL, series_name = NULL, start_date = NULL, en
 #' Fetch the latest or historical foreign exchange reference rates from the Bank of Canada (BoC).
 #'
 #' @details
-#' The recorded rates indicate the number of Canadian dollars required to buy a single unit of the
-#' foreign currency. New rates are released by the Bank of Canada (BoC) daily at 4:30 pm. The Canada
-#' Border Services (CBSA) retrieves these updates between 4:30 pm and 5 pm ET.
+#' The recorded rates indicate the number of Canadian dollars required to buy a single unit of the foreign currency.
+#' New rates are released by the Bank of Canada (BoC) daily at 4:30 pm. The Canada Border Services (CBSA) retrieves
+#' these updates between 4:30 pm and 5 pm ET.
 #'
 #' BoC provides 23 foreign exchange rates. All other rates are maintained by the CBSA.
 #'
-#' Exchange rates from the BoC are updated daily in the system while other exchange rates are
-#' updated by the CBSA at set intervals. The updated rates are available for retrieval between 7 pm
-#' and 11:59 pm ET.
+#' Exchange rates from the BoC are updated daily in the system while other exchange rates are updated by the CBSA at set
+#' intervals. The updated rates are available for retrieval between 7 pm and 11:59 pm ET.
 #'
-#' As BoC publishes exchange rates every business day, it is recommended that exchange rate data be
-#' retrieved on a daily basis. This retrieval should occur after 7 pm ET to ensure retrieval of the
-#' latest updates.
+#' As BoC publishes exchange rates every business day, it is recommended that exchange rate data be retrieved on a daily
+#' basis. This retrieval should occur after 7 pm ET to ensure retrieval of the latest updates.
 #'
 #' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
 #'   Start date of the data. Default `NULL`.

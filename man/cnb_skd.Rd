@@ -14,13 +14,13 @@ cnb_skd(date = NULL)
 The date to query. If \code{NULL}, the latest available prices are returned. Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per security. The \code{date} column holds the
-settlement date, \code{average_price_to_value} the average price in percent of the nominal value,
-and the nominal values are in Czech koruna.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per security. The \code{date} column holds the settlement date,
+\code{average_price_to_value} the average price in percent of the nominal value, and the nominal values are in Czech
+koruna.
 }
 \description{
-Retrieve the average prices of the securities registered in the Short-Term Bond System (SKD),
-such as Treasury bills, from the CNB API.
+Retrieve the average prices of the securities registered in the Short-Term Bond System (SKD), such as Treasury bills,
+from the CNB API.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

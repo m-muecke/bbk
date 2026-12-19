@@ -2,22 +2,21 @@
 #'
 #' Retrieve time series data from the Banco de México Sistema de Información Económica (SIE) API.
 #'
-#' The SIE API requires a free access token. Request one at
-#' <https://www.banxico.org.mx/SieAPIRest/service/v1/token> and supply it via the `api_key`
-#' argument or the `BANXICO_KEY` environment variable.
+#' The SIE API requires a free access token. Request one at <https://www.banxico.org.mx/SieAPIRest/service/v1/token> and
+#' supply it via the `api_key` argument or the `BANXICO_KEY` environment variable.
 #'
-#' Supply both `start_date` and `end_date` to restrict the period, or neither to return the
-#' complete history of each series. Supplying only one is an error.
+#' Supply both `start_date` and `end_date` to restrict the period, or neither to return the complete history of each
+#' series. Supplying only one is an error.
 #'
 #' @param series (`character()`)\cr
 #'   Up to 20 SIE series codes to query (e.g., `"SF43718"` for the FIX peso/US dollar exchange rate).
 #'   Series codes can be found on the SIE website.
 #' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   Start date of the data (e.g., `"2024-01-01"`). Must be paired with `end_date`. If both are
-#'   `NULL`, the full history is returned. Default `NULL`.
+#'   Start date of the data (e.g., `"2024-01-01"`). Must be paired with `end_date`.
+#'   If both are `NULL`, the full history is returned. Default `NULL`.
 #' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   End date of the data, in the same format as start_date. Must be paired with `start_date`. If
-#'   both are `NULL`, the full history is returned. Default `NULL`.
+#'   End date of the data, in the same format as start_date. Must be paired with `start_date`.
+#'   If both are `NULL`, the full history is returned. Default `NULL`.
 #' @param api_key (`character(1)`)\cr
 #'   The SIE API token. Defaults to the `BANXICO_KEY` environment variable.
 #' @returns A [data.table::data.table()] with columns `date`, `key`, and `value`.
@@ -55,8 +54,7 @@ banxico_data = function(series, start_date = NULL, end_date = NULL, api_key = ba
 #' Retrieve series metadata from the Banco de México Sistema de Información Económica (SIE) API.
 #'
 #' @inheritParams banxico_data
-#' @returns A [data.table::data.table()] with columns `id`, `title`, `freq`, `unit`, `start`, and
-#'   `end`.
+#' @returns A [data.table::data.table()] with columns `id`, `title`, `freq`, `unit`, `start`, and `end`.
 #' @source <https://www.banxico.org.mx/SieAPIRest/service/v1/>
 #' @family metadata
 #' @export

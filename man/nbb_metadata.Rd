@@ -11,8 +11,7 @@ nbb_metadata(type, id = NULL, lang = "en")
 }
 \arguments{
 \item{type}{(\code{character(1)})\cr
-The type of metadata to query.
-One of: \code{"datastructure"}, \code{"dataflow"}, \code{"codelist"}, or \code{"concept"}.}
+The type of metadata to query. One of: \code{"datastructure"}, \code{"dataflow"}, \code{"codelist"}, or \code{"concept"}.}
 
 \item{id}{(\code{character(1)} | \code{NULL})\cr
 The id to query. Default \code{NULL}.}

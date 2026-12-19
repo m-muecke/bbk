@@ -17,12 +17,11 @@ One or more series IDs to look up.}
 Language for labels, either \code{"en"} or \code{"pt"}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} with series metadata including \code{domain_id} and
-\code{dataset_id}.
+A \code{\link[data.table:data.table]{data.table::data.table()}} with series metadata including \code{domain_id} and \code{dataset_id}.
 }
 \description{
-Retrieve metadata for one or more series from the BPstat API. This is useful to discover the
-\code{domain_id} and \code{dataset_id} needed for \code{\link[=bdp_data]{bdp_data()}}.
+Retrieve metadata for one or more series from the BPstat API. This is useful to discover the \code{domain_id} and
+\code{dataset_id} needed for \code{\link[=bdp_data]{bdp_data()}}.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

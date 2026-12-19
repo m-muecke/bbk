@@ -11,23 +11,21 @@ bcb_fx_rates(currency, start_date, end_date = NULL)
 }
 \arguments{
 \item{currency}{(\code{character()})\cr
-One or more ISO 4217 currency codes (e.g. \code{"USD"}, \code{c("USD", "EUR")}). See \code{\link[=bcb_currencies]{bcb_currencies()}}
-for the available currencies.}
+One or more ISO 4217 currency codes (e.g. \code{"USD"}, \code{c("USD", "EUR")}).
+See \code{\link[=bcb_currencies]{bcb_currencies()}} for the available currencies.}
 
 \item{start_date}{(\code{Date(1)} | \code{character(1)})\cr
 Start date of the data (e.g., \code{"2024-01-01"}).}
 
 \item{end_date}{(\code{Date(1)} | \code{character(1)} | \code{NULL})\cr
-End date of the data, in the same format as start_date. If \code{NULL}, the \code{start_date} is used.
-Default \code{NULL}.}
+End date of the data, in the same format as start_date. If \code{NULL}, the \code{start_date} is used. Default \code{NULL}.}
 }
 \value{
 A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \code{date}, \code{currency}, \code{bid}, and \code{ask}.
 }
 \description{
-Retrieve PTAX foreign exchange reference rates from the Banco Central do Brasil Olinda API. The
-rates are the closing (Fechamento) bid and ask quotations expressed in Brazilian real (BRL) per
-unit of the foreign currency.
+Retrieve PTAX foreign exchange reference rates from the Banco Central do Brasil Olinda API. The rates are the closing
+(Fechamento) bid and ask quotations expressed in Brazilian real (BRL) per unit of the foreign currency.
 }
 \details{
 Rates are published only on business days, so weekends and holidays return no rows.

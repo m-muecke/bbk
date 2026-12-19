@@ -5,14 +5,13 @@
 #' @param key (`character()`)\cr
 #'   The series keys to query. See [sarb_rates()] and [sarb_indicators()] for available keys.
 #' @param start_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned.
-#'   Default `NULL`.
+#'   Start date of the data (e.g., `"2024-01-01"`). If `NULL`, all available data is returned. Default `NULL`.
 #' @param end_date (`Date(1)` | `character(1)` | `NULL`)\cr
-#'   End date of the data, in the same format as `start_date`. If `NULL`, data up to the latest
-#'   available date is returned. Default `NULL`.
-#' @returns A [data.table::data.table()] with the requested data. Observations below daily
-#'   frequency are dated at the end of their period. A `key` that the SARB doesn't know returns no
-#'   rows, because the API doesn't report it as an error.
+#'   End date of the data, in the same format as `start_date`. If `NULL`, data up to the latest available date is
+#'   returned. Default `NULL`.
+#' @returns A [data.table::data.table()] with the requested data. Observations below daily frequency are dated at the
+#'   end of their period. A `key` that the SARB doesn't know returns no rows, because the API doesn't report it as an
+#'   error.
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family data
 #' @export
@@ -39,23 +38,21 @@ sarb_data = function(key, start_date = NULL, end_date = NULL) {
 
 #' Fetch South African Reserve Bank (SARB) rates
 #'
-#' Retrieve the latest value of selected interest rates, exchange rates, and price indices from
-#' the South African Reserve Bank web API.
+#' Retrieve the latest value of selected interest rates, exchange rates, and price indices from the South African
+#' Reserve Bank web API.
 #'
 #' @param type (`character(1)`)\cr
 #'   The set of rates to query. One of:
-#'   * `"home"`: the key rates shown on the SARB home page, such as inflation, the policy rate,
-#'     and the main exchange rates.
-#'   * `"market"`: current money market rates, capital market rates, exchange rates, and the gold
-#'     price.
+#'   * `"home"`: the key rates shown on the SARB home page, such as inflation, the policy rate, and the main exchange
+#'     rates.
+#'   * `"market"`: current money market rates, capital market rates, exchange rates, and the gold price.
 #'   * `"cpd"`: the interest rates of the Corporation for Public Deposits.
 #'   * `"fx_daily"`: daily exchange rates of the rand and other daily interest rates.
-#'   * `"fx_monthly"`: monthly effective exchange rates of the rand and other monthly interest
-#'     rates.
+#'   * `"fx_monthly"`: monthly effective exchange rates of the rand and other monthly interest rates.
 #'
 #'   Default `"home"`.
-#' @returns A [data.table::data.table()] with the latest value of each rate. The `key` column
-#'   holds the series key that [sarb_data()] accepts.
+#' @returns A [data.table::data.table()] with the latest value of each rate.
+#'   The `key` column holds the series key that [sarb_data()] accepts.
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family data
 #' @export
@@ -80,18 +77,17 @@ sarb_rates = function(type = "home") {
 
 #' Fetch South African Reserve Bank (SARB) economic indicators
 #'
-#' Retrieve the latest values of the economic and financial indicators for South Africa from the
-#' South African Reserve Bank web API. Most are published under the Special Data Dissemination
-#' Standard (SDDS) of the International Monetary Fund.
+#' Retrieve the latest values of the economic and financial indicators for South Africa from the South African Reserve
+#' Bank web API. Most are published under the Special Data Dissemination Standard (SDDS) of the International Monetary
+#' Fund.
 #'
 #' @param type (`character(1)`)\cr
-#'   The set of indicators to query. One of `"real"` for the real sector, `"fiscal"`,
-#'   `"financial"`, `"external"`, `"population"`, `"business_cycles"`, `"other"` for
-#'   indicators outside the SDDS, or `"rate_changes"` for the latest change in the policy rate and
-#'   the prime lending rate. Default `"real"`.
-#' @returns A [data.table::data.table()] with the latest values of each indicator, usually the
-#'   two most recent periods. The `key` column holds the series key that [sarb_data()] accepts,
-#'   which for `"rate_changes"` returns the full history of changes.
+#'   The set of indicators to query. One of `"real"` for the real sector, `"fiscal"`, `"financial"`, `"external"`,
+#'   `"population"`, `"business_cycles"`, `"other"` for indicators outside the SDDS, or `"rate_changes"` for the latest
+#'   change in the policy rate and the prime lending rate. Default `"real"`.
+#' @returns A [data.table::data.table()] with the latest values of each indicator, usually the two most recent periods.
+#'   The `key` column holds the series key that [sarb_data()] accepts, which for `"rate_changes"` returns the full
+#'   history of changes.
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family data
 #' @export
@@ -125,12 +121,11 @@ sarb_indicators = function(type = "real") {
 
 #' Fetch South African Reserve Bank (SARB) releases
 #'
-#' Retrieve the data sets of the monthly release of selected data from the South African Reserve
-#' Bank web API, such as money and banking, international economic data, and credit aggregates.
+#' Retrieve the data sets of the monthly release of selected data from the South African Reserve Bank web API, such as
+#' money and banking, international economic data, and credit aggregates.
 #'
-#' @returns A [data.table::data.table()] with one row per data set. The `type` column holds the
-#'   code that [sarb_release_data()] accepts, `date` the latest period covered, and `updated` the
-#'   date of the latest release.
+#' @returns A [data.table::data.table()] with one row per data set. The `type` column holds the code that
+#'   [sarb_release_data()] accepts, `date` the latest period covered, and `updated` the date of the latest release.
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family metadata
 #' @export
@@ -144,16 +139,15 @@ sarb_releases = function() {
 
 #' Fetch South African Reserve Bank (SARB) release data
 #'
-#' Retrieve the latest values of a data set in the monthly release of selected data from the South
-#' African Reserve Bank web API.
+#' Retrieve the latest values of a data set in the monthly release of selected data from the South African Reserve Bank
+#' web API.
 #'
 #' @param type (`character(1)`)\cr
-#'   The code of the data set to query (e.g., `"MRDMA"` for money and banking). See
-#'   [sarb_releases()] for the available data sets.
-#' @returns A [data.table::data.table()] with the latest values of each series, usually the four
-#'   most recent periods. The `key` column holds the series key that [sarb_data()] accepts. A
-#'   `type` that the SARB doesn't know returns no rows, because the API doesn't report it as an
-#'   error.
+#'   The code of the data set to query (e.g., `"MRDMA"` for money and banking).
+#'   See [sarb_releases()] for the available data sets.
+#' @returns A [data.table::data.table()] with the latest values of each series, usually the four most recent periods.
+#'   The `key` column holds the series key that [sarb_data()] accepts. A `type` that the SARB doesn't know returns no
+#'   rows, because the API doesn't report it as an error.
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family data
 #' @export

@@ -273,8 +273,8 @@ srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL, api
   json = srb_query(
     "https://api.riksbank.se/swestr/v1",
     path,
-    fromDate = format(start_date),
-    toDate = end_date %&&% format(end_date),
+    fromDate = start_date,
+    toDate = end_date,
     api_key = api_key
   )
   parse_srb_swestr(json, series)
@@ -384,7 +384,7 @@ parse_srb_forecasts = function(json) {
     obs = map(vintages, "observations")
     n = lengths(obs)
     obs = unlist(obs, recursive = FALSE)
-    field = \(name) rep(map_chr(vintages, \(v) v$metadata[[name]] %||% NA_character_), n)
+    field = function(name) rep(map_chr(vintages, \(v) v$metadata[[name]] %||% NA_character_), n)
     as.data.table(list(
       date = as.Date(map_chr(obs, "dt")),
       key = x$external_id,

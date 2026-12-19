@@ -258,7 +258,18 @@ parse_srb_calendar = function(json) {
 #' srb_swestr("SWESTRINDEX", start_date = "2024-01-01", end_date = "2024-01-31")
 #' }
 srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL, api_key = srb_key()) {
-  assert_choice(series, srb_swestr_series)
+  assert_choice(
+    series,
+    c(
+      "SWESTR",
+      "SWESTRAVG1W",
+      "SWESTRAVG1M",
+      "SWESTRAVG2M",
+      "SWESTRAVG3M",
+      "SWESTRAVG6M",
+      "SWESTRINDEX"
+    )
+  )
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
   assert_string(api_key, min.chars = 1L, null.ok = TRUE)
@@ -279,16 +290,6 @@ srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL, api
   )
   parse_srb_swestr(json, series)
 }
-
-srb_swestr_series = c(
-  "SWESTR",
-  "SWESTRAVG1W",
-  "SWESTRAVG1M",
-  "SWESTRAVG2M",
-  "SWESTRAVG3M",
-  "SWESTRAVG6M",
-  "SWESTRINDEX"
-)
 
 parse_srb_swestr = function(json, series) {
   if (length(json) == 0L) {

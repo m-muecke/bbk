@@ -96,3 +96,25 @@ test_that("boc_fx_rates returns an empty table when there are no rates", {
   )
   expect_posixct(actual$exchange_rate_effective_timestamp)
 })
+
+test_that("parse_boc_fx_rates works", {
+  rate = function(id, rate, from) {
+    list(
+      ExchangeRateId = id,
+      Rate = rate,
+      ExchangeRateEffectiveTimestamp = "2026-12-18T00:00:00.000Z",
+      ExchangeRateExpiryTimestamp = "2026-12-18T23:59:59.000Z",
+      ExchangeRateSource = "CBSA",
+      FromCurrency = list(Value = from),
+      FromCurrencyCSN = 180L,
+      ToCurrency = list(Value = "CAD"),
+      ToCurrencyCSN = 36L
+    )
+  }
+  json = list(ForeignExchangeRates = list(rate(1L, "1.3795", "USD"), rate(2L, "1.4772", "EUR")))
+  actual = parse_boc_fx_rates(json)
+  expect_identical(actual$rate, c(1.3795, 1.4772))
+  expect_identical(actual$from_currency, c("USD", "EUR"))
+  expect_identical(actual$exchange_rate_expiry_timestamp, as.POSIXct(rep("2026-12-18 23:59:59", 2L), tz = "UTC"))
+  expect_identical(lapply(actual, class), lapply(parse_boc_fx_rates(list()), class))
+})

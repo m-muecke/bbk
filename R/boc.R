@@ -90,13 +90,16 @@ boc_fx_rates = function(start_date = NULL, end_date = NULL, limit = NULL, skip =
     req_url_query(startDate = start_date, endDate = end_date, limit = limit, skip = skip) |>
     req_perform() |>
     resp_body_json()
+  parse_boc_fx_rates(json)
+}
 
+parse_boc_fx_rates = function(json) {
   if (length(json$ForeignExchangeRates) == 0L) {
     return(data.table(
       exchange_rate_id = integer(),
       rate = numeric(),
-      exchange_rate_effective_timestamp = as.POSIXct(character(), tz = "UTC"),
-      exchange_rate_expiry_timestamp = as.POSIXct(character(), tz = "UTC"),
+      exchange_rate_effective_timestamp = parse_timestamp(character()),
+      exchange_rate_expiry_timestamp = parse_timestamp(character()),
       exchange_rate_source = character(),
       from_currency = character(),
       from_currency_csn = integer(),

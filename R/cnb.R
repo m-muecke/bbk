@@ -32,7 +32,7 @@ cnb_fx_rates = function(date = NULL, year = NULL, lang = "EN") {
   assert_exclusive(date, year)
 
   if (is.null(year)) {
-    json = cnb("exrates/daily", date = date %&&% format(date), lang = lang)
+    json = cnb("exrates/daily", date = date, lang = lang)
     return(parse_cnb_fx_rates(json))
   }
   dt = parse_cnb_fx_rates(cnb("exrates/daily-year", year = year))
@@ -45,7 +45,7 @@ cnb_fx_add_names = function(dt, lang) {
   }
   dates = rev(unique(range(dt$date)))
   lookup = dates |>
-    map_dtr(\(x) parse_cnb_fx_rates(cnb("exrates/daily", date = format(x), lang = lang)))
+    map_dtr(\(x) parse_cnb_fx_rates(cnb("exrates/daily", date = x, lang = lang)))
   lookup = unique(lookup[, c("currency_code", "currency", "country")], by = "currency_code")
   dt = lookup[dt, on = "currency_code"]
   setcolorder(dt, c("date", "currency_code", "currency", "country", "amount", "rate"))
@@ -82,7 +82,7 @@ cnb_pribor = function(date = NULL, year = NULL) {
   assert_exclusive(date, year)
 
   json = if (is.null(year)) {
-    cnb("pribor/daily", date = date %&&% format(date))
+    cnb("pribor/daily", date = date)
   } else {
     cnb("pribor/daily-year", year = year)
   }
@@ -113,7 +113,7 @@ cnb_czeonia = function(date = NULL, year = NULL) {
   assert_exclusive(date, year)
 
   json = if (is.null(year)) {
-    cnb("czeonia/daily", date = date %&&% format(date))
+    cnb("czeonia/daily", date = date)
   } else {
     cnb("czeonia/daily-year", year = year)
   }
@@ -246,14 +246,14 @@ cnb_fx_forwards = function(date = NULL, year = NULL) {
   assert_exclusive(date, year)
 
   if (is.null(year)) {
-    return(parse_cnb_fx_forwards(cnb("forward/daily", date = date %&&% format(date))))
+    return(parse_cnb_fx_forwards(cnb("forward/daily", date = date)))
   }
   start = as.Date(sprintf("%d-01-01", year))
   json = cnb(
     "forward/daily-range-currency-pair-maturity",
     currencyPair = "ALL",
     maturity = "ALL",
-    dateFrom = format(start),
+    dateFrom = start,
     dateTo = sprintf("%d-12-31", year)
   )
   # the range starts with the last fixing before `dateFrom` when that day has none
@@ -297,7 +297,7 @@ cnb_omo = function(date = NULL, year = NULL) {
   assert_exclusive(date, year)
 
   json = if (is.null(year)) {
-    cnb("omo/daily", date = date %&&% format(date))
+    cnb("omo/daily", date = date)
   } else {
     cnb("omo/daily-year", year = year)
   }
@@ -355,7 +355,7 @@ parse_cnb_omo = function(json) {
 cnb_skd = function(date = NULL) {
   date = assert_dateish(date, null.ok = TRUE)
 
-  json = cnb("skd/daily", date = date %&&% format(date))
+  json = cnb("skd/daily", date = date)
   parse_cnb_skd(json)
 }
 

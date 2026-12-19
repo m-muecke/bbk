@@ -32,8 +32,8 @@ bcra_data = function(key, start_date = NULL, end_date = NULL) {
   map_dtr(key, function(x) {
     req = bcra_request(
       c("estadisticas/v4.0/monetarias", x),
-      desde = start_date %&&% format(start_date),
-      hasta = end_date %&&% format(end_date)
+      desde = start_date,
+      hasta = end_date
     )
     json = req |>
       bcra_pages(limit = 3000L) |>
@@ -128,7 +128,7 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
     if (!is.null(end_date)) {
       stop("`end_date` requires `currency`.", call. = FALSE)
     }
-    json = bcra(resource, fecha = start_date %&&% format(start_date))
+    json = bcra(resource, fecha = start_date)
     return(parse_bcra_fx_rates(list(json$results)))
   }
   # the API wants both dates or neither and has no rates before 1992
@@ -138,8 +138,8 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
   }
   req = bcra_request(
     c(resource, toupper(currency)),
-    fechadesde = start_date %&&% format(start_date),
-    fechahasta = end_date %&&% format(end_date)
+    fechadesde = start_date,
+    fechahasta = end_date
   )
   json = req |>
     bcra_pages(limit = 1000L) |>

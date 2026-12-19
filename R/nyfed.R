@@ -42,8 +42,8 @@ nyfed_rates = function(rate = NULL, start_date = NULL, end_date = NULL) {
   }
   json = nyfed(
     c("rates", path, "search.json"),
-    startDate = format(start_date %||% as.Date("1900-01-01")),
-    endDate = end_date %&&% format(end_date)
+    startDate = start_date %||% as.Date("1900-01-01"),
+    endDate = end_date
   )
   parse_nyfed_rates(json, rate)
 }
@@ -126,8 +126,8 @@ nyfed_repo = function(start_date = NULL, end_date = NULL) {
 
   json = nyfed(
     "rp/results/search.json",
-    startDate = format(start_date %||% as.Date("1900-01-01")),
-    endDate = end_date %&&% format(end_date)
+    startDate = start_date %||% as.Date("1900-01-01"),
+    endDate = end_date
   )
   parse_nyfed_repo(json)
 }

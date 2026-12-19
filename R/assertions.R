@@ -5,10 +5,7 @@ check_dateish = function(x, null.ok = FALSE) {
   if (test_date(x, any.missing = FALSE, len = 1L)) {
     return(TRUE)
   }
-  if (
-    test_string(x, pattern = "^\\d{4}-\\d{2}-\\d{2}$") &&
-      !is.na(as.Date(x, format = "%Y-%m-%d"))
-  ) {
+  if (test_string(x, pattern = "^\\d{4}-\\d{2}-\\d{2}$") && !is.na(as.Date(x, format = "%Y-%m-%d"))) {
     return(TRUE)
   }
   if (null.ok) {

@@ -221,7 +221,7 @@ parse_onb_frequency = function(xml) {
       .fill = TRUE
     ) |>
     setnames(\(x) sub("_code", "", tolower(x), fixed = TRUE))
-  dt
+  dt[]
 }
 
 parse_onb_toc = function(xml) {

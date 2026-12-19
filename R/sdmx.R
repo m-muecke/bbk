@@ -121,8 +121,10 @@ sdmx_values = function(x, name, ns) {
 }
 
 sdmx_obs = function(x, freq, ns) {
-  obs = xml2::xml_find_all(x, "./generic:Obs[generic:ObsValue]", ns)
-  date = xml2::xml_attr(xml2::xml_find_all(obs, "./generic:ObsDimension", ns), "value")
-  value = xml2::xml_attr(xml2::xml_find_all(obs, "./generic:ObsValue", ns), "value")
-  list(date = parse_date(date, freq), value = as.numeric(value))
+  date = xml2::xml_find_all(x, "./generic:Obs[generic:ObsValue]/generic:ObsDimension", ns)
+  value = xml2::xml_find_all(x, "./generic:Obs/generic:ObsValue", ns)
+  list(
+    date = parse_date(xml2::xml_attr(date, "value"), freq),
+    value = as.numeric(xml2::xml_attr(value, "value"))
+  )
 }

@@ -77,7 +77,7 @@ bbk_data = function(
   updated_after = assert_timestampish(updated_after, null.ok = TRUE)
 
   resource = sdmx_data_resource(flow, key)
-  xml = bbk_make_request(
+  xml = bbk(
     resource = resource,
     accept = sdmx_generic_data,
     startPeriod = start_period,
@@ -169,7 +169,7 @@ bbk_metadata = function(type, id = NULL, lang = "en") {
 bbk_dimension = function(id) {
   assert_string(id, min.chars = 1L)
   resource = paste("metadata", "datastructure", "BBK", toupper(id), sep = "/")
-  xml = bbk_make_request(resource)
+  xml = bbk(resource)
   sdmx_dimension(xml, ns_prefix = "structure")
 }
 
@@ -271,7 +271,7 @@ fetch_bbk_metadata = function(resource, xpath, id = NULL, lang = "en") {
   assert_string(id, min.chars = 1L, null.ok = TRUE)
 
   resource = paste(c("metadata", resource, "BBK", toupper(id)), collapse = "/")
-  xml = bbk_make_request(resource)
+  xml = bbk(resource)
   entries = xml2::xml_find_all(xml, xpath)
   sdmx_metadata(entries, lang, ns_prefix = "common")
 }
@@ -294,6 +294,6 @@ bbk_build_request = function(resource, accept = NULL) {
     req_error(body = bbk_error_body)
 }
 
-bbk_make_request = function(resource, ..., accept = NULL) {
+bbk = function(resource, ..., accept = NULL) {
   sdmx_request(bbk_base_url, resource, ..., accept = accept, error_body = bbk_error_body)
 }

@@ -60,6 +60,8 @@
 <li>
 <code><a href="../reference/bcra_data.html">bcra_data()</a></code>, <code><a href="../reference/bcra_series.html">bcra_series()</a></code>, <code><a href="../reference/bcra_fx_rates.html">bcra_fx_rates()</a></code>, and <code><a href="../reference/bcra_currencies.html">bcra_currencies()</a></code> now support Banco Central de la República Argentina (BCRA) data.</li>
 <li>
+<code><a href="../reference/bde_data.html">bde_data()</a></code> with <code>lang = "es"</code> no longer fails when bbk is installed in a C locale, as is common in containers. The Spanish metadata names with accented letters were not translated there.</li>
+<li>
 <code><a href="../reference/cnb_fx_averages.html">cnb_fx_averages()</a></code>, <code><a href="../reference/cnb_fx_forwards.html">cnb_fx_forwards()</a></code>, <code><a href="../reference/cnb_omo.html">cnb_omo()</a></code>, and <code><a href="../reference/cnb_skd.html">cnb_skd()</a></code> return the average exchange rates, forward points, open market operations, and short-term bond prices from the CNB API.</li>
 <li>
 <code><a href="../reference/cnb_fx_rates.html">cnb_fx_rates()</a></code> and the other CNB API functions now show the HTTP status when the CNB answers with an error that isn’t JSON, such as a gateway error page, instead of failing to parse the error body.</li>
@@ -71,6 +73,8 @@
 <code><a href="../reference/sarb_indicators.html">sarb_indicators()</a></code> gains <code>type = "rate_changes"</code> for the latest change in the policy rate and the prime lending rate.</li>
 <li>
 <code><a href="../reference/sarb_releases.html">sarb_releases()</a></code> and <code><a href="../reference/sarb_release_data.html">sarb_release_data()</a></code> return the data sets of the SARB monthly release of selected data and their latest values.</li>
+<li>
+<code><a href="../reference/srb_data.html">srb_data()</a></code> without <code>end_date</code> now sends one request instead of two, which halves its use of the Riksbank rate limit.</li>
 <li>
 <code><a href="../reference/srb_data.html">srb_data()</a></code>, <code><a href="../reference/srb_calendar.html">srb_calendar()</a></code>, <code><a href="../reference/srb_cross_rates.html">srb_cross_rates()</a></code>, <code><a href="../reference/srb_series.html">srb_series()</a></code>, and <code><a href="../reference/srb_swestr.html">srb_swestr()</a></code> gain an <code>api_key</code> argument, which defaults to the <code>RIKSBANK_KEY</code> environment variable. A free key from the Riksbank API portal raises the rate limit of the SWEA and SWESTR APIs from 5 to 200 calls per minute. Without a key, the functions work as before.</li>
 <li>

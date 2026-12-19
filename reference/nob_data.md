@@ -126,11 +126,11 @@ Other data:
 nob_data("EXR", "B.USD.NOK.SP", last_n = 5L)
 #>          date          key   value   freq base_cur quote_cur  tenor
 #>        <Date>       <char>   <num> <char>   <char>    <char> <char>
-#> 1: 2026-12-11 B.USD.NOK.SP  9.9131  daily      USD       NOK     SP
-#> 2: 2026-12-14 B.USD.NOK.SP 10.0144  daily      USD       NOK     SP
-#> 3: 2026-12-15 B.USD.NOK.SP 10.1044  daily      USD       NOK     SP
-#> 4: 2026-12-16 B.USD.NOK.SP 10.1238  daily      USD       NOK     SP
-#> 5: 2026-12-17 B.USD.NOK.SP 10.0457  daily      USD       NOK     SP
+#> 1: 2026-12-14 B.USD.NOK.SP 10.0144  daily      USD       NOK     SP
+#> 2: 2026-12-15 B.USD.NOK.SP 10.1044  daily      USD       NOK     SP
+#> 3: 2026-12-16 B.USD.NOK.SP 10.1238  daily      USD       NOK     SP
+#> 4: 2026-12-17 B.USD.NOK.SP 10.0457  daily      USD       NOK     SP
+#> 5: 2026-12-18 B.USD.NOK.SP  9.9963  daily      USD       NOK     SP
 
 # fetch multiple exchange rates
 nob_data("EXR", "B.USD+EUR+GBP.NOK.SP", start_period = "2024-01-01")
@@ -142,11 +142,11 @@ nob_data("EXR", "B.USD+EUR+GBP.NOK.SP", start_period = "2024-01-01")
 #>    4: 2024-01-05 B.USD.NOK.SP 10.3553  daily      USD       NOK     SP
 #>    5: 2024-01-08 B.USD.NOK.SP 10.3800  daily      USD       NOK     SP
 #>   ---                                                                 
-#> 2234: 2026-12-11 B.EUR.NOK.SP 10.7260  daily      EUR       NOK     SP
-#> 2235: 2026-12-14 B.EUR.NOK.SP 10.7695  daily      EUR       NOK     SP
-#> 2236: 2026-12-15 B.EUR.NOK.SP 10.8450  daily      EUR       NOK     SP
-#> 2237: 2026-12-16 B.EUR.NOK.SP 10.8365  daily      EUR       NOK     SP
-#> 2238: 2026-12-17 B.EUR.NOK.SP 10.7600  daily      EUR       NOK     SP
+#> 2237: 2026-12-14 B.EUR.NOK.SP 10.7695  daily      EUR       NOK     SP
+#> 2238: 2026-12-15 B.EUR.NOK.SP 10.8450  daily      EUR       NOK     SP
+#> 2239: 2026-12-16 B.EUR.NOK.SP 10.8365  daily      EUR       NOK     SP
+#> 2240: 2026-12-17 B.EUR.NOK.SP 10.7600  daily      EUR       NOK     SP
+#> 2241: 2026-12-18 B.EUR.NOK.SP 10.7000  daily      EUR       NOK     SP
 
 # fetch policy rate
 nob_data("IR", last_n = 5L)

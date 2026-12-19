@@ -48,6 +48,10 @@
   and
   [`bcra_currencies()`](https://m-muecke.github.io/bbk/reference/bcra_currencies.md)
   now support Banco Central de la República Argentina (BCRA) data.
+- [`bde_data()`](https://m-muecke.github.io/bbk/reference/bde_data.md)
+  with `lang = "es"` no longer fails when bbk is installed in a C
+  locale, as is common in containers. The Spanish metadata names with
+  accented letters were not translated there.
 - [`cnb_fx_averages()`](https://m-muecke.github.io/bbk/reference/cnb_fx_averages.md),
   [`cnb_fx_forwards()`](https://m-muecke.github.io/bbk/reference/cnb_fx_forwards.md),
   [`cnb_omo()`](https://m-muecke.github.io/bbk/reference/cnb_omo.md),
@@ -79,6 +83,9 @@
   [`sarb_release_data()`](https://m-muecke.github.io/bbk/reference/sarb_release_data.md)
   return the data sets of the SARB monthly release of selected data and
   their latest values.
+- [`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md)
+  without `end_date` now sends one request instead of two, which halves
+  its use of the Riksbank rate limit.
 - [`srb_data()`](https://m-muecke.github.io/bbk/reference/srb_data.md),
   [`srb_calendar()`](https://m-muecke.github.io/bbk/reference/srb_calendar.md),
   [`srb_cross_rates()`](https://m-muecke.github.io/bbk/reference/srb_cross_rates.md),

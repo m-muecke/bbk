@@ -127,11 +127,11 @@ Other data:
 nbb_data("DF_EXR", "D.USD", last_n = 5L)
 #>          date    key  value   freq exr_currency
 #>        <Date> <char>  <num> <char>       <char>
-#> 1: 2026-12-11  D.USD 1.0820  daily          USD
-#> 2: 2026-12-14  D.USD 1.0754  daily          USD
-#> 3: 2026-12-15  D.USD 1.0733  daily          USD
-#> 4: 2026-12-16  D.USD 1.0704  daily          USD
-#> 5: 2026-12-17  D.USD 1.0711  daily          USD
+#> 1: 2026-12-14  D.USD 1.0754  daily          USD
+#> 2: 2026-12-15  D.USD 1.0733  daily          USD
+#> 3: 2026-12-16  D.USD 1.0704  daily          USD
+#> 4: 2026-12-17  D.USD 1.0711  daily          USD
+#> 5: 2026-12-18  D.USD 1.0704  daily          USD
 
 # fetch multiple monthly average exchange rates
 nbb_data("DF_EXR", "M.USD+GBP", start_period = "2024-01")

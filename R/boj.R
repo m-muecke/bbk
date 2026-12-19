@@ -47,7 +47,7 @@ boj_data = function(db, code, start_date = NULL, end_date = NULL, lang = "en") {
   )
   resps = req_perform_pages(req, iterate_with_cursor("startPosition", boj_next_position))
   series = resps_data(resps, \(resp) resp_body_json(resp)$RESULTSET)
-  parse_boj_data(list(RESULTSET = series))
+  parse_boj_data(series)
 }
 
 boj_next_position = function(resp) {
@@ -76,11 +76,10 @@ boj_metadata = function(db, lang = "en") {
   assert_choice(lang, c("en", "jp"))
 
   json = boj("getMetadata", db = toupper(db), lang = lang)
-  parse_boj_metadata(json)
+  parse_boj_metadata(json$RESULTSET)
 }
 
-parse_boj_data = function(json) {
-  series = json$RESULTSET
+parse_boj_data = function(series) {
   if (length(series) == 0L) {
     return(as.data.table(list(
       date = as.Date(character()),
@@ -110,8 +109,7 @@ parse_boj_data = function(json) {
   dt[]
 }
 
-parse_boj_metadata = function(json) {
-  series = json$RESULTSET
+parse_boj_metadata = function(series) {
   if (length(series) == 0L) {
     return(data.table(
       code = character(),

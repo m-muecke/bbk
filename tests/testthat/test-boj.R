@@ -21,7 +21,7 @@ test_that("boj_data input validation works", {
 
 test_that("parse_boj_data works", {
   json = jsonlite::fromJSON(test_path("fixtures", "boj-data.json"), simplifyVector = FALSE)
-  actual = parse_boj_data(json)
+  actual = parse_boj_data(json$RESULTSET)
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
   expect_numeric(actual$value)
@@ -31,8 +31,7 @@ test_that("parse_boj_data works", {
 })
 
 test_that("parse_boj_data handles empty response", {
-  json = list(RESULTSET = list())
-  actual = parse_boj_data(json)
+  actual = parse_boj_data(list())
   expect_data_table(actual, nrows = 0L)
   expect_names(names(actual), must.include = c("date", "key", "value"))
 })
@@ -70,7 +69,7 @@ test_that("boj_metadata input validation works", {
 
 test_that("parse_boj_metadata works", {
   json = jsonlite::fromJSON(test_path("fixtures", "boj-metadata.json"), simplifyVector = FALSE)
-  actual = parse_boj_metadata(json)
+  actual = parse_boj_metadata(json$RESULTSET)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), must.include = c("code", "name", "unit", "frequency", "category"))
   expect_choice("FXERD01", actual$code)
@@ -78,8 +77,7 @@ test_that("parse_boj_metadata works", {
 })
 
 test_that("parse_boj_metadata handles empty response", {
-  json = list(RESULTSET = list())
-  actual = parse_boj_metadata(json)
+  actual = parse_boj_metadata(list())
   expect_data_table(actual, nrows = 0L)
 })
 

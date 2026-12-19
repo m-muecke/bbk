@@ -459,10 +459,9 @@ srb_key = function() {
 }
 
 srb_error_body = function(resp) {
-  if (resp_is_json(resp)) {
-    json = resp_body_json(resp)
-    if (is.character(json)) json else json[["message"]]
-  } else {
-    resp_body_string(resp, "UTF-8")
+  if (!resp_is_json(resp)) {
+    return(resp_body_string(resp, "UTF-8"))
   }
+  json = resp_body_json(resp)
+  if (is.character(json)) json else json[["message"]]
 }

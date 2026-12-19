@@ -108,6 +108,32 @@ test_that("parse_bbk_data falls back to the untranslated attribute value", {
   expect_identical(actual$title, "Title")
 })
 
+test_that("bbk_attrs strips the prefixes and keeps one value per attribute", {
+  data = list(
+    bbk_std_freq = "D",
+    bbk_seis_item = "ZAR",
+    bbk_id = "S1",
+    web_category = "GKZR",
+    bbk_unit = "PROZENT",
+    unit_eng = "percent",
+    bbk_title = "Titel",
+    bbk_title_eng = NA_character_,
+    bbk_comment_eng = NA_character_
+  )
+  expect_identical(
+    bbk_attrs(data),
+    list(
+      freq = "D",
+      item = "ZAR",
+      key = "S1",
+      category = "GKZR",
+      unit = "percent",
+      title = "Titel",
+      comment = NA_character_
+    )
+  )
+})
+
 test_that("extract_metadata reads the whole csv field", {
   metadata = c(
     'Comment (in english),"The ECB publishes daily rates, which are calculated at 14.15.",',

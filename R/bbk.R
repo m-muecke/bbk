@@ -181,27 +181,7 @@ parse_bbk_data = function(xml) {
   dt = map_dtr(
     series,
     function(x) {
-      data = c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns))
-      nms = names(data)
-      nms = sub("^bbk_(seis_)?", "", nms)
-      nms = sub("^std_", "", nms)
-      has_eng = paste0(nms, "_eng") %in% nms
-      for (i in which(has_eng)) {
-        j = match(paste0(nms[[i]], "_eng"), nms)
-        if (is.na(data[[j]])) {
-          data[[j]] = data[[i]]
-        }
-      }
-      data = data[!has_eng]
-      nms = sub("_eng$", "", nms[!has_eng])
-      # fmt: skip
-      nms = fcase(
-        nms == "id", "key",
-        nms == "web_category", "category",
-        default = nms
-      )
-      names(data) = nms
-
+      data = bbk_attrs(c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns)))
       data$freq = sdmx_freq(data$time_format)
       data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
       as.data.table(data)
@@ -212,6 +192,22 @@ parse_bbk_data = function(xml) {
   dt[, let(decimals = as.integer(decimals))]
   setcolorder(dt, col_order, skip_absent = TRUE)
   dt[]
+}
+
+bbk_attrs = function(data) {
+  nms = sub("^bbk_(seis_)?", "", names(data))
+  names(data) = sub("^std_", "", nms)
+  for (eng in grepv("_eng$", names(data))) {
+    german = sub("_eng$", "", eng)
+    if (is.na(data[[eng]]) && german %in% names(data)) {
+      data[[eng]] = data[[german]]
+    }
+    data = data[names(data) != german]
+  }
+  nms = sub("_eng$", "", names(data))
+  nms[nms == "id"] = "key"
+  nms[nms == "web_category"] = "category"
+  setNames(data, nms)
 }
 
 parse_bbk_series = function(body, key) {

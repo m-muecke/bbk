@@ -1,4 +1,4 @@
-# bbk (development version)
+# bbk 0.15.0
 
 * bbk now requires xml2 1.2.0 or later. Earlier versions fail on the node sets that the OeNB and SDMX parsers pass to `xml_length()` and `xml_find_first()`.
 * `banxico_data()`, `banxico_metadata()`, `bdf_data()`, `bdf_dataset()`, `bdf_codelist()`, and `bdf_dimension()` now mark the API key header as redacted, so it is no longer shown when the request is printed, for example by `httr2::last_request()`.

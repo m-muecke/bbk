@@ -222,7 +222,7 @@ snb_json = function(path, ...) {
     req_url_query(...) |>
     req_error(body = snb_error_body) |>
     req_perform() |>
-    resp_body_json(check_type = FALSE)
+    resp_body_json()
 }
 
 snb_page_view_time = function() {

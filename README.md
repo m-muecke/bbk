@@ -117,7 +117,7 @@ yield_curve = bbk_data(
 - [ecb](https://CRAN.R-project.org/package=ecb): R interface to the
   European Central Bank’s Statistical Data Warehouse (SDW) API.
 - [fredr](https://CRAN.R-project.org/package=fredr): R client for the
-  Federal Reserve Bank of St. Louis’ FRED API.
+  Federal Reserve Bank of St. Louis’ FRED API.
 - [GetBCBData](https://CRAN.R-project.org/package=GetBCBData): R package
   for downloading data from the Banco Central do Brasil (BCB).
 - [oenb](https://CRAN.R-project.org/package=oenb): R package for

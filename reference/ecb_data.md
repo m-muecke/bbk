@@ -210,7 +210,70 @@ ecb_data("EXR", "D.USD.EUR.SP00.A")
 
 # fetch data for multiple keys
 ecb_data("EXR", c("D.USD", "JPY.EUR.SP00.A"))
-#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 500 Internal Server Error.
-#> ℹ See docs at <https://data.ecb.europa.eu/help/api/status-codes>
+#>              date              key    value   freq
+#>            <Date>           <char>    <num> <char>
+#>     1: 1999-01-04 D.JPY.EUR.SP00.A 133.7300  daily
+#>     2: 1999-01-05 D.JPY.EUR.SP00.A 130.9600  daily
+#>     3: 1999-01-06 D.JPY.EUR.SP00.A 131.4200  daily
+#>     4: 1999-01-07 D.JPY.EUR.SP00.A 129.4300  daily
+#>     5: 1999-01-08 D.JPY.EUR.SP00.A 130.0900  daily
+#>    ---                                            
+#> 14442: 2026-12-14 D.USD.EUR.SP00.A   1.0754  daily
+#> 14443: 2026-12-15 D.USD.EUR.SP00.A   1.0733  daily
+#> 14444: 2026-12-16 D.USD.EUR.SP00.A   1.0704  daily
+#> 14445: 2026-12-17 D.USD.EUR.SP00.A   1.0711  daily
+#> 14446: 2026-12-18 D.USD.EUR.SP00.A   1.0704  daily
+#>                                                title
+#>                                               <char>
+#>     1: Japanese yen/Euro ECB reference exchange rate
+#>     2: Japanese yen/Euro ECB reference exchange rate
+#>     3: Japanese yen/Euro ECB reference exchange rate
+#>     4: Japanese yen/Euro ECB reference exchange rate
+#>     5: Japanese yen/Euro ECB reference exchange rate
+#>    ---                                              
+#> 14442:    US dollar/Euro ECB reference exchange rate
+#> 14443:    US dollar/Euro ECB reference exchange rate
+#> 14444:    US dollar/Euro ECB reference exchange rate
+#> 14445:    US dollar/Euro ECB reference exchange rate
+#> 14446:    US dollar/Euro ECB reference exchange rate
+#>                                                             description
+#>                                                                  <char>
+#>     1: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>     2: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>     3: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>     4: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>     5: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>    ---                                                                 
+#> 14442:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#> 14443:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#> 14444:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#> 14445:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#> 14446:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#>        currency currency_denom exr_type exr_suffix   unit unit_mult collection
+#>          <char>         <char>   <char>     <char> <char>    <char>     <char>
+#>     1:      JPY            EUR     SP00          A    JPY         0          A
+#>     2:      JPY            EUR     SP00          A    JPY         0          A
+#>     3:      JPY            EUR     SP00          A    JPY         0          A
+#>     4:      JPY            EUR     SP00          A    JPY         0          A
+#>     5:      JPY            EUR     SP00          A    JPY         0          A
+#>    ---                                                                        
+#> 14442:      USD            EUR     SP00          A    USD         0          A
+#> 14443:      USD            EUR     SP00          A    USD         0          A
+#> 14444:      USD            EUR     SP00          A    USD         0          A
+#> 14445:      USD            EUR     SP00          A    USD         0          A
+#> 14446:      USD            EUR     SP00          A    USD         0          A
+#>        decimals source_agency unit_index_base time_format
+#>          <char>        <char>          <char>      <char>
+#>     1:        2           4F0        99Q1=100         P1D
+#>     2:        2           4F0        99Q1=100         P1D
+#>     3:        2           4F0        99Q1=100         P1D
+#>     4:        2           4F0        99Q1=100         P1D
+#>     5:        2           4F0        99Q1=100         P1D
+#>    ---                                                   
+#> 14442:        4           4F0        99Q1=100         P1D
+#> 14443:        4           4F0        99Q1=100         P1D
+#> 14444:        4           4F0        99Q1=100         P1D
+#> 14445:        4           4F0        99Q1=100         P1D
+#> 14446:        4           4F0        99Q1=100         P1D
 # }
 ```

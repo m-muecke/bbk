@@ -114,7 +114,6 @@ Other data:
 # \donttest{
 # fetch USD/JPY exchange rate
 boj_data("FM08", "FXERD01", start_date = "202401")
-#> ⠙ iterating 1 done (0.44/s) | 2.3s
 #>            date     key  value   freq
 #>          <Date>  <char>  <num> <char>
 #>   1: 2024-01-04 FXERD01 142.98  daily

@@ -83,6 +83,13 @@ Other metadata:
 ``` r
 # \donttest{
 boi_dimension("EXR")
-#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 404 Not Found.
+#>                  id position           codelist
+#>              <char>    <int>             <char>
+#> 1:      SERIES_CODE        1 CL_SERIES_CODE_EXR
+#> 2:             FREQ        2            CL_FREQ
+#> 3:    BASE_CURRENCY        3        CL_CURRENCY
+#> 4: COUNTER_CURRENCY        4        CL_CURRENCY
+#> 5:     UNIT_MEASURE        5            CL_UNIT
+#> 6:        DATA_TYPE        6   CL_DATA_TYPE_EXR
 # }
 ```

@@ -1,6 +1,8 @@
 # Changelog
 
-## bbk (development version)
+## bbk 0.15.0
+
+CRAN release: 2026-12-20
 
 - bbk now requires xml2 1.2.0 or later. Earlier versions fail on the
   node sets that the OeNB and SDMX parsers pass to `xml_length()` and

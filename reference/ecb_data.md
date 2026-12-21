@@ -181,99 +181,36 @@ ecb_data("EXR", "D.USD.EUR.SP00.A")
 #> 7221: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
 #> 7222: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
 #> 7223: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
-#>       currency_denom exr_type exr_suffix collection decimals unit_index_base
-#>               <char>   <char>     <char>     <char>   <char>          <char>
-#>    1:            EUR     SP00          A          A        4        99Q1=100
-#>    2:            EUR     SP00          A          A        4        99Q1=100
-#>    3:            EUR     SP00          A          A        4        99Q1=100
-#>    4:            EUR     SP00          A          A        4        99Q1=100
-#>    5:            EUR     SP00          A          A        4        99Q1=100
-#>   ---                                                                       
-#> 7219:            EUR     SP00          A          A        4        99Q1=100
-#> 7220:            EUR     SP00          A          A        4        99Q1=100
-#> 7221:            EUR     SP00          A          A        4        99Q1=100
-#> 7222:            EUR     SP00          A          A        4        99Q1=100
-#> 7223:            EUR     SP00          A          A        4        99Q1=100
-#>         unit source_agency time_format unit_mult
-#>       <char>        <char>      <char>    <char>
-#>    1:    USD           4F0         P1D         0
-#>    2:    USD           4F0         P1D         0
-#>    3:    USD           4F0         P1D         0
-#>    4:    USD           4F0         P1D         0
-#>    5:    USD           4F0         P1D         0
-#>   ---                                           
-#> 7219:    USD           4F0         P1D         0
-#> 7220:    USD           4F0         P1D         0
-#> 7221:    USD           4F0         P1D         0
-#> 7222:    USD           4F0         P1D         0
-#> 7223:    USD           4F0         P1D         0
+#>       currency_denom exr_type exr_suffix decimals unit_index_base unit_mult
+#>               <char>   <char>     <char>   <char>          <char>    <char>
+#>    1:            EUR     SP00          A        4        99Q1=100         0
+#>    2:            EUR     SP00          A        4        99Q1=100         0
+#>    3:            EUR     SP00          A        4        99Q1=100         0
+#>    4:            EUR     SP00          A        4        99Q1=100         0
+#>    5:            EUR     SP00          A        4        99Q1=100         0
+#>   ---                                                                      
+#> 7219:            EUR     SP00          A        4        99Q1=100         0
+#> 7220:            EUR     SP00          A        4        99Q1=100         0
+#> 7221:            EUR     SP00          A        4        99Q1=100         0
+#> 7222:            EUR     SP00          A        4        99Q1=100         0
+#> 7223:            EUR     SP00          A        4        99Q1=100         0
+#>         unit source_agency time_format collection
+#>       <char>        <char>      <char>     <char>
+#>    1:    USD           4F0         P1D          A
+#>    2:    USD           4F0         P1D          A
+#>    3:    USD           4F0         P1D          A
+#>    4:    USD           4F0         P1D          A
+#>    5:    USD           4F0         P1D          A
+#>   ---                                            
+#> 7219:    USD           4F0         P1D          A
+#> 7220:    USD           4F0         P1D          A
+#> 7221:    USD           4F0         P1D          A
+#> 7222:    USD           4F0         P1D          A
+#> 7223:    USD           4F0         P1D          A
 
 # fetch data for multiple keys
 ecb_data("EXR", c("D.USD", "JPY.EUR.SP00.A"))
-#>              date              key    value   freq
-#>            <Date>           <char>    <num> <char>
-#>     1: 1999-01-04 D.JPY.EUR.SP00.A 133.7300  daily
-#>     2: 1999-01-05 D.JPY.EUR.SP00.A 130.9600  daily
-#>     3: 1999-01-06 D.JPY.EUR.SP00.A 131.4200  daily
-#>     4: 1999-01-07 D.JPY.EUR.SP00.A 129.4300  daily
-#>     5: 1999-01-08 D.JPY.EUR.SP00.A 130.0900  daily
-#>    ---                                            
-#> 14442: 2026-12-14 D.USD.EUR.SP00.A   1.0754  daily
-#> 14443: 2026-12-15 D.USD.EUR.SP00.A   1.0733  daily
-#> 14444: 2026-12-16 D.USD.EUR.SP00.A   1.0704  daily
-#> 14445: 2026-12-17 D.USD.EUR.SP00.A   1.0711  daily
-#> 14446: 2026-12-18 D.USD.EUR.SP00.A   1.0704  daily
-#>                                                title
-#>                                               <char>
-#>     1: Japanese yen/Euro ECB reference exchange rate
-#>     2: Japanese yen/Euro ECB reference exchange rate
-#>     3: Japanese yen/Euro ECB reference exchange rate
-#>     4: Japanese yen/Euro ECB reference exchange rate
-#>     5: Japanese yen/Euro ECB reference exchange rate
-#>    ---                                              
-#> 14442:    US dollar/Euro ECB reference exchange rate
-#> 14443:    US dollar/Euro ECB reference exchange rate
-#> 14444:    US dollar/Euro ECB reference exchange rate
-#> 14445:    US dollar/Euro ECB reference exchange rate
-#> 14446:    US dollar/Euro ECB reference exchange rate
-#>                                                             description
-#>                                                                  <char>
-#>     1: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
-#>     2: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
-#>     3: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
-#>     4: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
-#>     5: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
-#>    ---                                                                 
-#> 14442:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
-#> 14443:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
-#> 14444:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
-#> 14445:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
-#> 14446:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
-#>        currency currency_denom exr_type exr_suffix   unit unit_mult collection
-#>          <char>         <char>   <char>     <char> <char>    <char>     <char>
-#>     1:      JPY            EUR     SP00          A    JPY         0          A
-#>     2:      JPY            EUR     SP00          A    JPY         0          A
-#>     3:      JPY            EUR     SP00          A    JPY         0          A
-#>     4:      JPY            EUR     SP00          A    JPY         0          A
-#>     5:      JPY            EUR     SP00          A    JPY         0          A
-#>    ---                                                                        
-#> 14442:      USD            EUR     SP00          A    USD         0          A
-#> 14443:      USD            EUR     SP00          A    USD         0          A
-#> 14444:      USD            EUR     SP00          A    USD         0          A
-#> 14445:      USD            EUR     SP00          A    USD         0          A
-#> 14446:      USD            EUR     SP00          A    USD         0          A
-#>        decimals source_agency unit_index_base time_format
-#>          <char>        <char>          <char>      <char>
-#>     1:        2           4F0        99Q1=100         P1D
-#>     2:        2           4F0        99Q1=100         P1D
-#>     3:        2           4F0        99Q1=100         P1D
-#>     4:        2           4F0        99Q1=100         P1D
-#>     5:        2           4F0        99Q1=100         P1D
-#>    ---                                                   
-#> 14442:        4           4F0        99Q1=100         P1D
-#> 14443:        4           4F0        99Q1=100         P1D
-#> 14444:        4           4F0        99Q1=100         P1D
-#> 14445:        4           4F0        99Q1=100         P1D
-#> 14446:        4           4F0        99Q1=100         P1D
+#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 500 Internal Server Error.
+#> ℹ See docs at <https://data.ecb.europa.eu/help/api/status-codes>
 # }
 ```

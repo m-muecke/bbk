@@ -123,10 +123,74 @@ Other data:
 # \donttest{
 # fetch GBP/ILS exchange rate
 boi_data("EXR", "RER_GBP_ILS", last_n = 5L)
-#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 404 Not Found.
+#>          date                            key  value   freq series_code
+#>        <Date>                         <char>  <num> <char>      <char>
+#> 1: 2026-12-14 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2698  daily RER_GBP_ILS
+#> 2: 2026-12-15 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3047  daily RER_GBP_ILS
+#> 3: 2026-12-16 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.3120  daily RER_GBP_ILS
+#> 4: 2026-12-17 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2962  daily RER_GBP_ILS
+#> 5: 2026-12-18 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.2465  daily RER_GBP_ILS
+#>    base_currency counter_currency unit_measure data_type
+#>           <char>           <char>       <char>    <char>
+#> 1:           GBP              ILS          ILS      OF00
+#> 2:           GBP              ILS          ILS      OF00
+#> 3:           GBP              ILS          ILS      OF00
+#> 4:           GBP              ILS          ILS      OF00
+#> 5:           GBP              ILS          ILS      OF00
 
 # fetch a range
 boi_data("EXR", "RER_GBP_ILS", start_period = "2024-01-01", end_period = "2024-01-31")
-#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 404 Not Found.
+#>           date                            key  value   freq series_code
+#>         <Date>                         <char>  <num> <char>      <char>
+#>  1: 2024-01-02 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.5849  daily RER_GBP_ILS
+#>  2: 2024-01-03 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.6048  daily RER_GBP_ILS
+#>  3: 2024-01-04 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.6353  daily RER_GBP_ILS
+#>  4: 2024-01-05 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.6362  daily RER_GBP_ILS
+#>  5: 2024-01-08 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7238  daily RER_GBP_ILS
+#>  6: 2024-01-09 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7267  daily RER_GBP_ILS
+#>  7: 2024-01-10 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7804  daily RER_GBP_ILS
+#>  8: 2024-01-11 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7680  daily RER_GBP_ILS
+#>  9: 2024-01-12 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7546  daily RER_GBP_ILS
+#> 10: 2024-01-15 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7782  daily RER_GBP_ILS
+#> 11: 2024-01-16 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7645  daily RER_GBP_ILS
+#> 12: 2024-01-17 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.8009  daily RER_GBP_ILS
+#> 13: 2024-01-18 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7788  daily RER_GBP_ILS
+#> 14: 2024-01-19 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7541  daily RER_GBP_ILS
+#> 15: 2024-01-22 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7923  daily RER_GBP_ILS
+#> 16: 2024-01-23 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7898  daily RER_GBP_ILS
+#> 17: 2024-01-24 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7388  daily RER_GBP_ILS
+#> 18: 2024-01-25 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7142  daily RER_GBP_ILS
+#> 19: 2024-01-26 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.7153  daily RER_GBP_ILS
+#> 20: 2024-01-29 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.6831  daily RER_GBP_ILS
+#> 21: 2024-01-30 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.6301  daily RER_GBP_ILS
+#> 22: 2024-01-31 RER_GBP_ILS.D.GBP.ILS.ILS.OF00 4.6094  daily RER_GBP_ILS
+#>           date                            key  value   freq series_code
+#>         <Date>                         <char>  <num> <char>      <char>
+#>     base_currency counter_currency unit_measure data_type
+#>            <char>           <char>       <char>    <char>
+#>  1:           GBP              ILS          ILS      OF00
+#>  2:           GBP              ILS          ILS      OF00
+#>  3:           GBP              ILS          ILS      OF00
+#>  4:           GBP              ILS          ILS      OF00
+#>  5:           GBP              ILS          ILS      OF00
+#>  6:           GBP              ILS          ILS      OF00
+#>  7:           GBP              ILS          ILS      OF00
+#>  8:           GBP              ILS          ILS      OF00
+#>  9:           GBP              ILS          ILS      OF00
+#> 10:           GBP              ILS          ILS      OF00
+#> 11:           GBP              ILS          ILS      OF00
+#> 12:           GBP              ILS          ILS      OF00
+#> 13:           GBP              ILS          ILS      OF00
+#> 14:           GBP              ILS          ILS      OF00
+#> 15:           GBP              ILS          ILS      OF00
+#> 16:           GBP              ILS          ILS      OF00
+#> 17:           GBP              ILS          ILS      OF00
+#> 18:           GBP              ILS          ILS      OF00
+#> 19:           GBP              ILS          ILS      OF00
+#> 20:           GBP              ILS          ILS      OF00
+#> 21:           GBP              ILS          ILS      OF00
+#> 22:           GBP              ILS          ILS      OF00
+#>     base_currency counter_currency unit_measure data_type
+#>            <char>           <char>       <char>    <char>
 # }
 ```

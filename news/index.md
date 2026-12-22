@@ -2,6 +2,11 @@
 
 ## bbk (development version)
 
+- [`ecb_fx_rates()`](https://m-muecke.github.io/bbk/reference/ecb_fx_rates.md)
+  now uses the cache enabled with `options(bbk.cache = TRUE)` and
+  retries when the ECB is temporarily unavailable, like the other
+  functions.
+
 ## bbk 0.15.0
 
 CRAN release: 2026-12-20

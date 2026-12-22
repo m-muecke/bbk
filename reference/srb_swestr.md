@@ -120,17 +120,18 @@ Other data:
 # fetch the SWESTR rate
 srb_swestr(start_date = "2024-01-01", end_date = "2024-01-31")
 #> Waiting 58s for retry backoff ■                               
+#> Waiting 58s for retry backoff ■■                              
 #> Waiting 58s for retry backoff ■■■                             
-#> Waiting 58s for retry backoff ■■■■                            
+#> Waiting 58s for retry backoff ■■■■■                           
 #> Waiting 58s for retry backoff ■■■■■■                          
 #> Waiting 58s for retry backoff ■■■■■■■■                        
 #> Waiting 58s for retry backoff ■■■■■■■■■                       
 #> Waiting 58s for retry backoff ■■■■■■■■■■■                     
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■                    
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■■■                  
-#> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■                 
+#> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■                
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■               
-#> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■              
+#> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■■             
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■■■            
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■          
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■         
@@ -138,7 +139,6 @@ srb_swestr(start_date = "2024-01-01", end_date = "2024-01-31")
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■      
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   
-#> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> Waiting 58s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #>           date    key value pctl12_5 pctl87_5 volume number_of_transactions
 #>         <Date> <char> <num>    <num>    <num>  <int>                  <int>

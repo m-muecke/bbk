@@ -117,7 +117,7 @@ Other data:
 ## Examples
 
 ``` r
-if (FALSE) { # curl::has_internet() && nzchar(Sys.getenv("BANXICO_KEY"))
+if (FALSE) { # httr2::is_online() && nzchar(Sys.getenv("BANXICO_KEY"))
 # \donttest{
 # fetch the FIX peso/US dollar exchange rate
 banxico_data("SF43718", start_date = "2024-01-01", end_date = "2024-01-31")

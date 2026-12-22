@@ -76,7 +76,7 @@ Other metadata:
 ## Examples
 
 ``` r
-if (FALSE) { # curl::has_internet() && nzchar(Sys.getenv("BANXICO_KEY"))
+if (FALSE) { # httr2::is_online() && nzchar(Sys.getenv("BANXICO_KEY"))
 # \donttest{
 banxico_metadata("SF43718")
 # }

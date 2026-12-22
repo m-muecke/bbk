@@ -154,7 +154,7 @@ series. Supplying only one is an error.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># curl::has_internet() &amp;&amp; nzchar(Sys.getenv("BANXICO_KEY"))</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># httr2::is_online() &amp;&amp; nzchar(Sys.getenv("BANXICO_KEY"))</span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># fetch the FIX peso/US dollar exchange rate</span></span></span>
 <span class="r-in"><span><span class="fu">banxico_data</span><span class="op">(</span><span class="st">"SF43718"</span>, start_date <span class="op">=</span> <span class="st">"2024-01-01"</span>, end_date <span class="op">=</span> <span class="st">"2024-01-31"</span><span class="op">)</span></span></span>

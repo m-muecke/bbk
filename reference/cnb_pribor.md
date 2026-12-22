@@ -94,13 +94,13 @@ Other data:
 cnb_pribor()
 #>          date      period pribor
 #>        <Date>      <char>  <num>
-#> 1: 2026-12-14     ONE_DAY   4.00
-#> 2: 2026-12-14    ONE_WEEK   4.02
-#> 3: 2026-12-14   TWO_WEEKS   4.04
-#> 4: 2026-12-14   ONE_MONTH   4.07
-#> 5: 2026-12-14 THREE_MONTH   4.11
-#> 6: 2026-12-14   SIX_MONTH   4.19
-#> 7: 2026-12-14    ONE_YEAR   4.36
+#> 1: 2026-12-15     ONE_DAY   4.00
+#> 2: 2026-12-15    ONE_WEEK   4.02
+#> 3: 2026-12-15   TWO_WEEKS   4.04
+#> 4: 2026-12-15   ONE_MONTH   4.07
+#> 5: 2026-12-15 THREE_MONTH   4.10
+#> 6: 2026-12-15   SIX_MONTH   4.19
+#> 7: 2026-12-15    ONE_YEAR   4.36
 
 # all rates for a given year
 cnb_pribor(year = 2024L)

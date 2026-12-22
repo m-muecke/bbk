@@ -56,6 +56,19 @@ test_that("boc_data returns an empty table for a window without observations", {
   expect_double(dt$value)
 })
 
+test_that("boc_obs returns one row per observed value", {
+  observations = list(
+    list(d = "2024-01-02", FXUSDCAD = list(v = "1.33"), FXEURCAD = list(v = "1.46")),
+    list(d = "2024-01-03", FXEURCAD = list(v = "1.47"))
+  )
+  expected = data.table(
+    date = c("2024-01-02", "2024-01-02", "2024-01-03"),
+    name = c("FXUSDCAD", "FXEURCAD", "FXEURCAD"),
+    value = c("1.33", "1.46", "1.47")
+  )
+  expect_equal(boc_obs(observations), expected)
+})
+
 test_that("boc_metadata works for a series", {
   series_details = list(
     name = "FXUSDCAD",

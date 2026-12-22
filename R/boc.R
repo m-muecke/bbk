@@ -157,16 +157,7 @@ boc_obs = function(observations) {
     return(data.table(date = character(), name = character(), value = character()))
   }
   observations |>
-    map_dtr(
-      function(x) {
-        nms = names(x)
-        x |>
-          unlist(recursive = FALSE, use.names = FALSE) |>
-          setDT() |>
-          setnames(nms)
-      },
-      .fill = TRUE
-    ) |>
+    map_dtr(map, 1L, .fill = TRUE) |>
     setnames("d", "date") |>
     melt(id.vars = "date", variable.name = "name", value.name = "value", na.rm = TRUE, variable.factor = FALSE)
 }

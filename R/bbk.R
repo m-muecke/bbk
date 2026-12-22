@@ -140,8 +140,14 @@ bbk_series = function(key) {
 #' }
 bbk_metadata = function(type, id = NULL, lang = "en") {
   assert_choice(type, c("datastructure", "dataflow", "codelist", "concept"))
+  assert_string(id, min.chars = 1L, null.ok = TRUE)
+  assert_choice(lang, c("en", "de"))
+
   meta = sdmx_metadata_type(type, ns_prefix = "structure")
-  dt = fetch_bbk_metadata(meta$resource, meta$xpath, id, lang)
+  resource = paste(c("metadata", meta$resource, "BBK", toupper(id)), collapse = "/")
+  xml = bbk(resource)
+  entries = xml2::xml_find_all(xml, meta$xpath)
+  dt = sdmx_metadata(entries, lang, ns_prefix = "common")
   name = NULL
   dt[!nzchar(name), let(name = NA_character_)]
   dt[]
@@ -258,16 +264,6 @@ parse_bbk_series = function(body, key) {
   )]
   setcolorder(dt, col_order, skip_absent = TRUE)
   dt[]
-}
-
-fetch_bbk_metadata = function(resource, xpath, id = NULL, lang = "en") {
-  assert_choice(lang, c("en", "de"))
-  assert_string(id, min.chars = 1L, null.ok = TRUE)
-
-  resource = paste(c("metadata", resource, "BBK", toupper(id)), collapse = "/")
-  xml = bbk(resource)
-  entries = xml2::xml_find_all(xml, xpath)
-  sdmx_metadata(entries, lang, ns_prefix = "common")
 }
 
 bbk_base_url = "https://api.statistiken.bundesbank.de/rest"

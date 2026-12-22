@@ -143,8 +143,16 @@ ecb_euro_rates = ecb_fx_rates
 #' }
 ecb_metadata = function(type, agency = NULL, id = NULL) {
   assert_choice(type, c("datastructure", "dataflow", "codelist", "concept"))
+  assert_string(agency, min.chars = 1L, null.ok = TRUE)
+  assert_string(id, min.chars = 1L, null.ok = TRUE)
+
   meta = sdmx_metadata_type(type)
-  fetch_ecb_metadata(meta$resource, meta$xpath, agency, id)
+  agency = if (is.null(agency)) "all" else toupper(agency)
+  id = if (is.null(id)) "all" else toupper(id)
+  resource = paste(meta$resource, agency, id, sep = "/")
+  xml = ecb(resource)
+  entries = xml2::xml_find_all(xml, meta$xpath)
+  parse_ecb_metadata(entries)
 }
 
 #' Fetch European Central Bank (ECB) dimensions
@@ -197,18 +205,6 @@ parse_ecb_fx_date = function(x) {
     return(as.Date(x))
   }
   with_time_locale("C", as.Date(x, "%d %B %Y"))
-}
-
-fetch_ecb_metadata = function(resource, xpath, agency = NULL, id = NULL) {
-  assert_string(agency, min.chars = 1L, null.ok = TRUE)
-  assert_string(id, min.chars = 1L, null.ok = TRUE)
-
-  agency = if (is.null(agency)) "all" else toupper(agency)
-  id = if (is.null(id)) "all" else toupper(id)
-  resource = paste(resource, agency, id, sep = "/")
-  xml = ecb(resource)
-  entries = xml2::xml_find_all(xml, xpath)
-  parse_ecb_metadata(entries)
 }
 
 parse_ecb_metadata = function(entries) {

@@ -101,11 +101,11 @@ boe_data("IUDBEDR", "2015-01-01")
 #>    4: 2015-01-07 IUDBEDR   0.5 Official Bank Rate  daily Official Bank Rate
 #>    5: 2015-01-08 IUDBEDR   0.5 Official Bank Rate  daily Official Bank Rate
 #>   ---                                                                      
-#> 3020: 2026-12-11 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
-#> 3021: 2026-12-14 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
 #> 3022: 2026-12-15 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
 #> 3023: 2026-12-16 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
 #> 3024: 2026-12-17 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
+#> 3025: 2026-12-18 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
+#> 3026: 2026-12-21 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
 
 # SONIA daily rate
 boe_data("IUDSOIA", "2015-01-01")
@@ -117,11 +117,11 @@ boe_data("IUDSOIA", "2015-01-01")
 #>    4: 2015-01-07 IUDSOIA 0.4292
 #>    5: 2015-01-08 IUDSOIA 0.4339
 #>   ---                          
-#> 3019: 2026-12-10 IUDSOIA 3.9857
-#> 3020: 2026-12-11 IUDSOIA 3.9863
 #> 3021: 2026-12-14 IUDSOIA 3.9862
 #> 3022: 2026-12-15 IUDSOIA 3.9852
 #> 3023: 2026-12-16 IUDSOIA 3.9867
+#> 3024: 2026-12-17 IUDSOIA 3.9875
+#> 3025: 2026-12-18 IUDSOIA 3.9863
 #>                                               description   freq
 #>                                                    <char> <char>
 #>    1: Daily Sterling overnight index average (SONIA) rate  daily
@@ -130,11 +130,11 @@ boe_data("IUDSOIA", "2015-01-01")
 #>    4: Daily Sterling overnight index average (SONIA) rate  daily
 #>    5: Daily Sterling overnight index average (SONIA) rate  daily
 #>   ---                                                           
-#> 3019: Daily Sterling overnight index average (SONIA) rate  daily
-#> 3020: Daily Sterling overnight index average (SONIA) rate  daily
 #> 3021: Daily Sterling overnight index average (SONIA) rate  daily
 #> 3022: Daily Sterling overnight index average (SONIA) rate  daily
 #> 3023: Daily Sterling overnight index average (SONIA) rate  daily
+#> 3024: Daily Sterling overnight index average (SONIA) rate  daily
+#> 3025: Daily Sterling overnight index average (SONIA) rate  daily
 
 # 10-year nominal par yield
 boe_data("IUDMNPY", "2015-01-01")
@@ -146,11 +146,11 @@ boe_data("IUDMNPY", "2015-01-01")
 #>    4: 2015-01-07 IUDMNPY 1.6584
 #>    5: 2015-01-08 IUDMNPY 1.6970
 #>   ---                          
-#> 3019: 2026-12-10 IUDMNPY 5.0741
 #> 3020: 2026-12-11 IUDMNPY 4.9878
 #> 3021: 2026-12-14 IUDMNPY 4.9753
 #> 3022: 2026-12-15 IUDMNPY 4.9374
 #> 3023: 2026-12-16 IUDMNPY 4.9287
+#> 3024: 2026-12-17 IUDMNPY 5.0000
 #>                                                               description
 #>                                                                    <char>
 #>    1: Yield from British Government Securities, 10 year Nominal Par Yield
@@ -159,11 +159,11 @@ boe_data("IUDMNPY", "2015-01-01")
 #>    4: Yield from British Government Securities, 10 year Nominal Par Yield
 #>    5: Yield from British Government Securities, 10 year Nominal Par Yield
 #>   ---                                                                    
-#> 3019: Yield from British Government Securities, 10 year Nominal Par Yield
 #> 3020: Yield from British Government Securities, 10 year Nominal Par Yield
 #> 3021: Yield from British Government Securities, 10 year Nominal Par Yield
 #> 3022: Yield from British Government Securities, 10 year Nominal Par Yield
 #> 3023: Yield from British Government Securities, 10 year Nominal Par Yield
+#> 3024: Yield from British Government Securities, 10 year Nominal Par Yield
 #>         freq     seasonal_adjustment   type output_in instrument_currency
 #>       <char>                  <char> <char>    <char>              <char>
 #>    1:  daily Not seasonally adjusted  Yield   Percent            Sterling
@@ -172,11 +172,11 @@ boe_data("IUDMNPY", "2015-01-01")
 #>    4:  daily Not seasonally adjusted  Yield   Percent            Sterling
 #>    5:  daily Not seasonally adjusted  Yield   Percent            Sterling
 #>   ---                                                                    
-#> 3019:  daily Not seasonally adjusted  Yield   Percent            Sterling
 #> 3020:  daily Not seasonally adjusted  Yield   Percent            Sterling
 #> 3021:  daily Not seasonally adjusted  Yield   Percent            Sterling
 #> 3022:  daily Not seasonally adjusted  Yield   Percent            Sterling
 #> 3023:  daily Not seasonally adjusted  Yield   Percent            Sterling
+#> 3024:  daily Not seasonally adjusted  Yield   Percent            Sterling
 #>                      instruments
 #>                           <char>
 #>    1: Nominal par yield, 10 year
@@ -185,11 +185,11 @@ boe_data("IUDMNPY", "2015-01-01")
 #>    4: Nominal par yield, 10 year
 #>    5: Nominal par yield, 10 year
 #>   ---                           
-#> 3019: Nominal par yield, 10 year
 #> 3020: Nominal par yield, 10 year
 #> 3021: Nominal par yield, 10 year
 #> 3022: Nominal par yield, 10 year
 #> 3023: Nominal par yield, 10 year
+#> 3024: Nominal par yield, 10 year
 
 # multiple series
 boe_data(c("IUMABEDR", "IUALBEDR"), "2015-01-01")

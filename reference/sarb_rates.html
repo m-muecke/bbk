@@ -140,17 +140,17 @@ The <code>key</code> column holds the series key that <code><a href="sarb_data.h
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;Date&gt;   &lt;char&gt;   &lt;num&gt;                              &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  1: 2026-11-30 CPI1000F  5.4000                                 CPI</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2: 2026-11-30 PPI1000F  7.9304                                 PPI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3: 2026-12-18 MMRD002A  7.2500                    SARB Policy Rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4: 2026-12-18 MMRD000A 10.7500                  Prime lending rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5: 2026-12-17 MMRD708A  7.7900 8.00% 2030 (R2030) (closing yields)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6: 2026-12-17 MMRD709A  8.5900  6.25% 2036 (R209) (closing yields)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7: 2026-12-17 MMRD851A  7.2420                               Sabor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8: 2026-12-17 MMRD855A  7.1080                             Zaronia</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9: 2026-12-18 EXCX135D 17.7141                  Rand per US Dollar</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10: 2026-12-18 EXCZ001D 22.6608              Rand per British Pound</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11: 2026-12-18 EXCZ002D 18.9957                       Rand per Euro</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12: 2026-12-18 EXCZ120D  0.1098               Rand per Japanese Yen</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13: 2026-12-18 EER5504A 95.2101     Nominal effective exchange rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3: 2026-12-22 MMRD002A  7.2500                    SARB Policy Rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4: 2026-12-22 MMRD000A 10.7500                  Prime lending rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5: 2026-12-21 MMRD708A  7.8000 8.00% 2030 (R2030) (closing yields)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6: 2026-12-21 MMRD709A  8.5900  6.25% 2036 (R209) (closing yields)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7: 2026-12-21 MMRD851A  7.2210                               Sabor</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8: 2026-12-21 MMRD855A  7.1030                             Zaronia</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9: 2026-12-22 EXCX135D 17.7698                  Rand per US Dollar</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10: 2026-12-22 EXCZ001D 22.7009              Rand per British Pound</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11: 2026-12-22 EXCZ002D 19.0252                       Rand per Euro</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12: 2026-12-22 EXCZ120D  0.1101               Rand per Japanese Yen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13: 2026-12-22 EER5504A 95.0052     Nominal effective exchange rate</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               section</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  1:   Inflation rates</span>
@@ -170,40 +170,40 @@ The <code>key</code> column holds the series key that <code><a href="sarb_data.h
 <span class="r-in"><span><span class="fu">sarb_rates</span><span class="op">(</span><span class="st">"fx_daily"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           date      key   value                                       title</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;Date&gt;   &lt;char&gt;   &lt;num&gt;                                      &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1: 2026-12-18 EXCX135D 17.7141                          Rand per US Dollar</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2: 2026-12-18 EXCZ001D 22.6608                      Rand per British Pound</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3: 2026-12-18 EXCZ002D 18.9957                               Rand per Euro</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4: 2026-12-18 EXCB080D  0.0872                  Australia: Dollar per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5: 2026-12-18 EXCB051D  0.8128                     Botswana: Pula per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6: 2026-12-18 EXCB036D  0.3200                       Brazil: Real per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7: 2026-12-18 EXCB031D  0.0814                     Canada: Dollar per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8: 2026-12-18 EXCB121D  0.3784                        China: Yuan per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9: 2026-12-18 EXCB003D  0.3936                     Denmark: Krone per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10: 2026-12-18 EXCB122D  0.4423                  Hong Kong: Dollar per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11: 2026-12-18 EXCB123D  5.2165                       India: Rupee per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12: 2026-12-18 EXCB094D  0.1876                     Israel: Shekel per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13: 2026-12-18 EXCB120D  9.1049                         Japan: Yen per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14: 2026-12-18 EXCB059D  7.3642                   Kenya: Schilling per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15: 2026-12-18 EXCB063D 97.8885                     Malawi: Kwacha per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16: 2026-12-18 EXCB065D  3.6064                Mozambique: Metical per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17: 2026-12-18 EXCB081D  0.1054                New Zealand: Dollar per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18: 2026-12-18 EXCB013D  0.5639                      Norway: Krone per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19: 2026-12-18 EXCB110D  4.6951                     Russia: Rouble per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20: 2026-12-18 EXCB118D 75.9072                   South Korea: Won per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21: 2026-12-18 EXCB015D  0.5949                      Sweden: Krona per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22: 2026-12-18 EXCB016D  0.0489                 Switzerland: Franc per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23: 2026-12-18 EXCB126D  1.8701                  Taiwan: NT Dollar per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24: 2026-12-18 EXCB115D  1.9287                     Thailand: Baht per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25: 2026-12-18 EXCB071D  1.2417                     Zambia: Kwacha per Rand</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26: 2026-12-18 EER5504A 95.2101             Nominal effective exchange rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27: 2026-12-18 EXCX010D  0.9325              Euro per US dollar Middle rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28: 2026-12-18 EXCX001D  1.2792    US dollar per pound sterling Middle rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29: 2026-12-18 EXCX080D  0.6473 US dollar per Australian dollar Middle rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30: 2026-12-18 EXCX016D  0.8663       Swiss franc per US dollar Middle rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31: 2026-12-18 MMRD002A  7.2500                            SARB Policy Rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 32: 2026-12-18 MMRD000A 10.7500                          Prime lending rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 33: 2026-12-18 MMRD950A  5.7500                              Interbank rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 34: 2026-12-17 MMRD203A  7.1700      Treasury bills - 91 day (tender rates)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1: 2026-12-22 EXCX135D 17.7698                          Rand per US Dollar</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2: 2026-12-22 EXCZ001D 22.7009                      Rand per British Pound</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3: 2026-12-22 EXCZ002D 19.0252                               Rand per Euro</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4: 2026-12-22 EXCB080D  0.0867                  Australia: Dollar per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5: 2026-12-22 EXCB051D  0.8121                     Botswana: Pula per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6: 2026-12-22 EXCB036D  0.3175                       Brazil: Real per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7: 2026-12-22 EXCB031D  0.0808                     Canada: Dollar per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8: 2026-12-22 EXCB121D  0.3775                        China: Yuan per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9: 2026-12-22 EXCB003D  0.3929                     Denmark: Krone per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10: 2026-12-22 EXCB122D  0.4409                  Hong Kong: Dollar per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11: 2026-12-22 EXCB123D  5.2152                       India: Rupee per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12: 2026-12-22 EXCB094D  0.1875                     Israel: Shekel per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13: 2026-12-22 EXCB120D  9.0865                         Japan: Yen per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14: 2026-12-22 EXCB059D  7.3355                   Kenya: Schilling per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15: 2026-12-22 EXCB063D 97.5819                     Malawi: Kwacha per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16: 2026-12-22 EXCB065D  3.5951                Mozambique: Metical per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17: 2026-12-22 EXCB081D  0.1048                New Zealand: Dollar per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18: 2026-12-22 EXCB013D  0.5593                      Norway: Krone per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19: 2026-12-22 EXCB110D  4.6503                     Russia: Rouble per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20: 2026-12-22 EXCB118D 75.4370                   South Korea: Won per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21: 2026-12-22 EXCB015D  0.5906                      Sweden: Krona per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22: 2026-12-22 EXCB016D  0.0487                 Switzerland: Franc per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23: 2026-12-22 EXCB126D  1.8638                  Taiwan: NT Dollar per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24: 2026-12-22 EXCB115D  1.9198                     Thailand: Baht per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25: 2026-12-22 EXCB071D  1.2600                     Zambia: Kwacha per Rand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26: 2026-12-22 EER5504A 95.0052             Nominal effective exchange rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27: 2026-12-22 EXCX010D  0.9340              Euro per US dollar Middle rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28: 2026-12-22 EXCX001D  1.2775    US dollar per pound sterling Middle rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29: 2026-12-22 EXCX080D  0.6492 US dollar per Australian dollar Middle rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30: 2026-12-22 EXCX016D  0.8655       Swiss franc per US dollar Middle rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31: 2026-12-22 MMRD002A  7.2500                            SARB Policy Rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32: 2026-12-22 MMRD000A 10.7500                          Prime lending rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33: 2026-12-22 MMRD950A  5.7500                              Interbank rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34: 2026-12-21 MMRD203A  7.1400      Treasury bills - 91 day (tender rates)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           date      key   value                                       title</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;Date&gt;   &lt;char&gt;   &lt;num&gt;                                      &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                 section</span>

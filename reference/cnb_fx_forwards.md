@@ -95,10 +95,10 @@ Other data:
 cnb_fx_forwards()
 #>          date currency_pair    maturity forward_points
 #>        <Date>        <char>      <char>          <num>
-#> 1: 2026-12-18    EUR_TO_CZK THREE_MONTH          52.65
-#> 2: 2026-12-18    EUR_TO_CZK   SIX_MONTH         126.50
-#> 3: 2026-12-18    USD_TO_CZK THREE_MONTH         -40.45
-#> 4: 2026-12-18    USD_TO_CZK   SIX_MONTH         -86.00
+#> 1: 2026-12-21    EUR_TO_CZK THREE_MONTH          54.34
+#> 2: 2026-12-21    EUR_TO_CZK   SIX_MONTH         110.35
+#> 3: 2026-12-21    USD_TO_CZK THREE_MONTH         -38.15
+#> 4: 2026-12-21    USD_TO_CZK   SIX_MONTH         -86.05
 
 # all forward points for a given year
 cnb_fx_forwards(year = 2024L)

@@ -112,8 +112,8 @@ Other data:
 ``` r
 # \donttest{
 nbp_fx_rates("a", "eur")
-#>          date   code currency   mid
-#>        <Date> <char>   <char> <num>
-#> 1: 2026-12-18    EUR     euro 4.447
+#>          date   code currency    mid
+#>        <Date> <char>   <char>  <num>
+#> 1: 2026-12-22    EUR     euro 4.4316
 # }
 ```

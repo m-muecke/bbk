@@ -109,11 +109,11 @@ sarb_data("MMRD002A", start_date = "2024-01-01")
 #>   4: 2024-01-05 MMRD002A  8.25 SARB Policy Rate
 #>   5: 2024-01-08 MMRD002A  8.25 SARB Policy Rate
 #>  ---                                           
-#> 738: 2026-12-11 MMRD002A  7.25 SARB Policy Rate
-#> 739: 2026-12-14 MMRD002A  7.25 SARB Policy Rate
 #> 740: 2026-12-15 MMRD002A  7.25 SARB Policy Rate
 #> 741: 2026-12-17 MMRD002A  7.25 SARB Policy Rate
 #> 742: 2026-12-18 MMRD002A  7.25 SARB Policy Rate
+#> 743: 2026-12-21 MMRD002A  7.25 SARB Policy Rate
+#> 744: 2026-12-22 MMRD002A  7.25 SARB Policy Rate
 #>                                                                                                                      description
 #>                                                                                                                           <char>
 #>   1: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
@@ -122,11 +122,11 @@ sarb_data("MMRD002A", start_date = "2024-01-01")
 #>   4: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
 #>   5: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
 #>  ---                                                                                                                            
-#> 738: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
-#> 739: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
 #> 740: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
 #> 741: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
 #> 742: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
+#> 743: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
+#> 744: The SARB Policy Rate (SPR) is the interest rate set by the Monetary Policy Committee (MPC) to achieve the inflation target.
 
 # fetch the rand per US dollar and per euro exchange rates
 sarb_data(c("EXCX135D", "EXCZ002D"), start_date = "2024-01-01", end_date = "2024-01-31")

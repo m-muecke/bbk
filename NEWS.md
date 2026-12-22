@@ -1,5 +1,7 @@
 # bbk (development version)
 
+* `ecb_fx_rates()` now uses the cache enabled with `options(bbk.cache = TRUE)` and retries when the ECB is temporarily unavailable, like the other functions.
+
 # bbk 0.15.0
 
 * bbk now requires xml2 1.2.0 or later. Earlier versions fail on the node sets that the OeNB and SDMX parsers pass to `xml_length()` and `xml_find_first()`.

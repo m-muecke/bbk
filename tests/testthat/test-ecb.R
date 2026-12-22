@@ -172,6 +172,19 @@ test_that("parse_ecb_fx_date does not depend on the session locale", {
   expect_identical(Sys.getlocale("LC_TIME"), "de_DE.UTF-8")
 })
 
+test_that("ecb_fx_rates reads the downloaded file and drops missing rates", {
+  url = NULL
+  local_mocked_bindings(req_perform = function(req, path) {
+    url <<- req$url
+    writeLines(c("Date,USD,JPY,CYP,", "2026-07-29,1.1,160,N/A,", "2026-07-28,1.2,161,N/A,"), path)
+  })
+  actual = ecb_fx_rates("history")
+  expect_identical(url, "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip")
+  expect_equal(actual$date, as.Date(c("2026-07-29", "2026-07-28", "2026-07-29", "2026-07-28")))
+  expect_identical(actual$currency, c("USD", "USD", "JPY", "JPY"))
+  expect_identical(actual$rate, c(1.1, 1.2, 160, 161))
+})
+
 test_that("ecb_fx_rates works", {
   skip_if_offline()
   skip_on_cran()

@@ -102,7 +102,7 @@ ecb_fx_rates = function(x = "latest") {
   )
   tf = tempfile()
   on.exit(unlink(tf), add = TRUE)
-  curl::curl_download(url, tf)
+  base_request(url) |> req_perform(path = tf)
   dt = fread(file = tf, sep = ",", na.strings = c("NA", "N/A"))
   Date = NULL
   dt[, let(Date = parse_ecb_fx_date(Date))]

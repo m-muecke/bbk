@@ -81,8 +81,20 @@ test_that("parse_boj_metadata handles empty response", {
   expect_data_table(actual, nrows = 0L)
 })
 
+test_that("parse_boj_data handles weekly series", {
+  series = list(
+    SERIES_CODE = "A",
+    FREQUENCY = "WEEKLY(MONDAY)",
+    VALUES = list(SURVEY_DATES = list(20250106L, 20250113L), VALUES = list(1, 2))
+  )
+  actual = parse_boj_data(list(series))
+  expect_equal(actual$date, as.Date(c("2025-01-06", "2025-01-13")))
+  expect_identical(actual$freq, c("weekly", "weekly"))
+})
+
 test_that("parse_boj_date handles different frequencies", {
   expect_identical(parse_boj_date(20250115, "daily"), as.Date("2025-01-15"))
+  expect_identical(parse_boj_date(20250113, "weekly"), as.Date("2025-01-13"))
   expect_identical(parse_boj_date(202501, "monthly"), as.Date("2025-01-01"))
   expect_identical(parse_boj_date(202501, "quarterly"), as.Date("2025-01-01"))
   expect_identical(parse_boj_date(202503, "quarterly"), as.Date("2025-07-01"))
@@ -102,7 +114,7 @@ test_that("boj_freq maps correctly", {
   expect_identical(boj_freq("annual"), "annual")
   expect_identical(boj_freq("annual(mar)"), "annual")
   expect_identical(boj_freq("semiannual"), "semi-annual")
-  expect_identical(boj_freq("weekly(monday)"), "weekly")
+  expect_identical(boj_freq("weekly"), "weekly")
 })
 
 test_that("assert_boj_date works", {

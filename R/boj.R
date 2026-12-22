@@ -102,7 +102,7 @@ parse_boj_data = function(series) {
   dt = map_dtr(series, function(x) {
     dates = unlist(x$VALUES$SURVEY_DATES)
     values = map_dbl(x$VALUES$VALUES, \(v) v %||% NA_real_)
-    freq = tolower(x$FREQUENCY)
+    freq = sub("^weekly\\(.+\\)$", "weekly", tolower(x$FREQUENCY))
 
     dt = as.data.table(list(
       date = parse_boj_date(dates, freq),
@@ -121,15 +121,7 @@ parse_boj_date = function(dates, freq) {
   switch(
     freq,
     daily = ,
-    `weekly(monday)` = ,
-    `weekly(tuesday)` = ,
-    `weekly(wednesday)` = ,
-    `weekly(thursday)` = ,
-    `weekly(friday)` = ,
-    `weekly(saturday)` = ,
-    `weekly(sunday)` = {
-      as.Date(as.character(dates), format = "%Y%m%d")
-    },
+    weekly = as.Date(as.character(dates), format = "%Y%m%d"),
     monthly = parse_period(dates, 1L),
     quarterly = parse_period(dates, 3L),
     semiannual = parse_period(dates, 6L),
@@ -143,24 +135,7 @@ parse_boj_date = function(dates, freq) {
 }
 
 boj_freq = function(freq) {
-  switch(
-    freq,
-    daily = "daily",
-    monthly = "monthly",
-    quarterly = "quarterly",
-    semiannual = ,
-    `semiannual(sep)` = "semi-annual",
-    annual = ,
-    `annual(mar)` = "annual",
-    `weekly(monday)` = ,
-    `weekly(tuesday)` = ,
-    `weekly(wednesday)` = ,
-    `weekly(thursday)` = ,
-    `weekly(friday)` = ,
-    `weekly(saturday)` = ,
-    `weekly(sunday)` = "weekly",
-    freq
-  )
+  switch(freq, semiannual = , `semiannual(sep)` = "semi-annual", `annual(mar)` = "annual", freq)
 }
 
 parse_boj_metadata = function(series) {

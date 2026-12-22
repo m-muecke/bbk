@@ -32,7 +32,7 @@ around 14:10 CET. The reference rates are published for information purposes onl
 Using the rates for transaction purposes is strongly discouraged.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 ecb_fx_rates()
 }

@@ -15,7 +15,7 @@
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch the SARB policy rate
 #' sarb_data("MMRD002A", start_date = "2024-01-01")
@@ -56,7 +56,7 @@ sarb_data = function(key, start_date = NULL, end_date = NULL) {
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' sarb_rates()
 #'
@@ -91,7 +91,7 @@ sarb_rates = function(type = "home") {
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' sarb_indicators()
 #'
@@ -129,7 +129,7 @@ sarb_indicators = function(type = "real") {
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' sarb_releases()
 #' }
@@ -151,7 +151,7 @@ sarb_releases = function() {
 #' @source <https://custom.resbank.co.za/SarbWebApi/swagger/index.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # money and banking
 #' sarb_release_data("MRDMA")

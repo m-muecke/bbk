@@ -43,7 +43,7 @@ Retrieve the Swedish krona Short Term Rate (SWESTR), its compounded averages, or
 SWESTR API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch the SWESTR rate
 srb_swestr(start_date = "2024-01-01", end_date = "2024-01-31")

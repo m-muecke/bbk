@@ -32,7 +32,7 @@ Retrieve the securities that the Federal Reserve holds in its System Open Market
 API of the Federal Reserve Bank of New York. The holdings are published weekly as of each Wednesday.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # weekly totals by security type
 nyfed_soma()

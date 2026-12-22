@@ -27,7 +27,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with dimensions 
 Retrieve the list of dimensions for a given domain, or the categories within a single dimension.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bdp_dimension(54L)
 }

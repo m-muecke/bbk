@@ -61,7 +61,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the request
 Retrieve time series data from the BIS SDMX Web Service.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch Swiss central bank policy rate
 bis_data("WS_CBPOL", "M.CH", last_n = 5L)

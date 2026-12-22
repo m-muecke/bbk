@@ -32,7 +32,7 @@ Daily series require a date range and the API limits the query window to at most
 optionally \code{end_date}) when querying such series.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch USD/BRL exchange rate
 bcb_data(1, start_date = "2024-01-01", end_date = "2024-01-31")

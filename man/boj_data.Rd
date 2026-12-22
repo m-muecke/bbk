@@ -36,7 +36,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the request
 Retrieve time series data from the Bank of Japan Statistics API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch USD/JPY exchange rate
 boj_data("FM08", "FXERD01", start_date = "202401")

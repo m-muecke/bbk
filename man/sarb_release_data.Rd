@@ -24,7 +24,7 @@ Retrieve the latest values of a data set in the monthly release of selected data
 web API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # money and banking
 sarb_release_data("MRDMA")

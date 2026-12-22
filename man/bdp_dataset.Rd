@@ -23,7 +23,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with available d
 Retrieve the list of datasets for a given domain from the BPstat API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bdp_dataset(54L)
 }

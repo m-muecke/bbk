@@ -23,7 +23,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the latest 
 Retrieve the most recently published value for one or more series from the BdE statistics API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bde_latest("D_1NBAF472")
 bde_latest(c("D_1NBAF472", "DTNPDE2010_P0000P_PS_APU"))

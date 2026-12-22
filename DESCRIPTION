@@ -31,7 +31,6 @@ Imports:
     utils,
     xml2 (>= 1.2.0)
 Suggests:
-    curl,
     ggplot2 (>= 3.4.0),
     knitr,
     scales (>= 1.1.0),

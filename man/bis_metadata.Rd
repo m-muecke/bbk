@@ -23,7 +23,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the request
 Retrieve metadata from the BIS SDMX Web Service.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bis_metadata("dataflow")
 bis_metadata("datastructure", "BIS_CBPOL")

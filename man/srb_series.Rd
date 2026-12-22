@@ -26,7 +26,7 @@ Retrieve available series or group metadata from the Sveriges Riksbank SWEA API,
 data API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 srb_series()
 

@@ -20,7 +20,7 @@
 #' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch all reference rates
 #' nyfed_rates(start_date = "2024-01-01", end_date = "2024-01-31")
@@ -55,7 +55,7 @@ nyfed_rates = function(rate = NULL, start_date = NULL, end_date = NULL) {
 #' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' nyfed_repo(start_date = "2024-01-01", end_date = "2024-01-31")
 #' }
@@ -86,7 +86,7 @@ nyfed_repo = function(start_date = NULL, end_date = NULL) {
 #' @source <https://markets.newyorkfed.org/static/docs/markets-api.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # weekly totals by security type
 #' nyfed_soma()

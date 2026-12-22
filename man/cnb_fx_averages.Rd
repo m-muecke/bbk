@@ -31,7 +31,7 @@ or of the last month of a cumulative period.
 Retrieve the monthly, cumulative, or quarterly averages of the central bank exchange rate fixing from the CNB API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # monthly averages of all currencies in a given year
 cnb_fx_averages(year = 2024L)

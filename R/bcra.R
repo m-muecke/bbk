@@ -13,7 +13,7 @@
 #' @source <https://www.bcra.gob.ar/en/central-bank-api-catalog/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch the international reserves
 #' bcra_data(1, start_date = "2024-01-01", end_date = "2024-01-31")
@@ -48,7 +48,7 @@ bcra_data = function(key, start_date = NULL, end_date = NULL) {
 #' @source <https://www.bcra.gob.ar/en/central-bank-api-catalog/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bcra_series()
 #' }
@@ -79,7 +79,7 @@ bcra_series = function() {
 #' @source <https://www.bcra.gob.ar/en/central-bank-api-catalog/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # latest rates for all currencies
 #' bcra_fx_rates()
@@ -125,7 +125,7 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
 #' @source <https://www.bcra.gob.ar/en/central-bank-api-catalog/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bcra_currencies()
 #' }

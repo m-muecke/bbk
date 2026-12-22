@@ -31,7 +31,7 @@ A single-row \code{\link[data.table:data.table]{data.table::data.table()}} with 
 Retrieve cube-level metadata (title, frequency, source, publication date) from the SNB data portal.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 snb_metadata("rendopar")
 }

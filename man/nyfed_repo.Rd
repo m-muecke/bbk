@@ -28,7 +28,7 @@ Retrieve the results of the repo and reverse repo operations that the Federal Re
 its Markets Data API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 nyfed_repo(start_date = "2024-01-01", end_date = "2024-01-31")
 }

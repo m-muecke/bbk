@@ -28,7 +28,7 @@ Riksbank monetary policy data API. Each policy round has its own vintage of a se
 at the time and the forecast made from them.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # GDP growth forecast of one policy round
 srb_forecasts("SEQGDPNAYCA", policy_round = "2024:3")

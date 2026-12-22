@@ -26,7 +26,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the request
 Retrieve metadata from the National Bank of Belgium SDMX Web Service.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 nbb_metadata("dataflow")
 nbb_metadata("datastructure", "DSD_EXR")

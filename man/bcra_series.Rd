@@ -17,7 +17,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with one row per
 Retrieve the series available from the monetary statistics API of the Banco Central de la República Argentina.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bcra_series()
 }

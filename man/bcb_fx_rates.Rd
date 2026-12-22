@@ -31,7 +31,7 @@ Retrieve PTAX foreign exchange reference rates from the Banco Central do Brasil 
 Rates are published only on business days, so weekends and holidays return no rows.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch USD/BRL closing rates
 bcb_fx_rates("USD", start_date = "2024-01-01", end_date = "2024-01-31")

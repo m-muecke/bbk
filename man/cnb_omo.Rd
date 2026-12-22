@@ -27,7 +27,7 @@ Retrieve the results of the open market operations of the Czech National Bank, s
 facility, from the CNB API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # latest operations
 cnb_omo()

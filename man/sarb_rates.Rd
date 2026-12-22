@@ -32,7 +32,7 @@ Retrieve the latest value of selected interest rates, exchange rates, and price 
 Reserve Bank web API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 sarb_rates()
 

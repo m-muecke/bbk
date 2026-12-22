@@ -23,7 +23,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with available d
 Retrieve the list of available statistical domains from the BPstat API, or details for a single domain.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bdp_domain()
 }

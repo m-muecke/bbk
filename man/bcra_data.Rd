@@ -27,7 +27,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the request
 Retrieve time series data from the monetary statistics API of the Banco Central de la República Argentina.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch the international reserves
 bcra_data(1, start_date = "2024-01-01", end_date = "2024-01-31")

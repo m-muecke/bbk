@@ -23,7 +23,7 @@
 #' @source <https://www.boi.org.il/en/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch GBP/ILS exchange rate
 #' boi_data("EXR", "RER_GBP_ILS", last_n = 5L)
@@ -73,7 +73,7 @@ boi_data = function(
 #' @source <https://www.boi.org.il/en/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' boi_metadata("dataflow")
 #' boi_metadata("datastructure")
@@ -104,7 +104,7 @@ boi_metadata = function(type, id = NULL, lang = "en") {
 #' @source <https://www.boi.org.il/en/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' boi_dimension("EXR")
 #' }

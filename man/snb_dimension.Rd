@@ -23,7 +23,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the dimensi
 Retrieve the dimension structure for a given cube from the SNB data portal.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 snb_dimension("rendopar")
 }

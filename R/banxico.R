@@ -23,7 +23,7 @@
 #' @source <https://www.banxico.org.mx/SieAPIRest/service/v1/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet() && nzchar(Sys.getenv("BANXICO_KEY"))
+#' @examplesIf httr2::is_online() && nzchar(Sys.getenv("BANXICO_KEY"))
 #' \donttest{
 #' # fetch the FIX peso/US dollar exchange rate
 #' banxico_data("SF43718", start_date = "2024-01-01", end_date = "2024-01-31")
@@ -58,7 +58,7 @@ banxico_data = function(series, start_date = NULL, end_date = NULL, api_key = ba
 #' @source <https://www.banxico.org.mx/SieAPIRest/service/v1/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet() && nzchar(Sys.getenv("BANXICO_KEY"))
+#' @examplesIf httr2::is_online() && nzchar(Sys.getenv("BANXICO_KEY"))
 #' \donttest{
 #' banxico_metadata("SF43718")
 #' }

@@ -24,7 +24,7 @@ Retrieve metadata for one or more series from the BPstat API. This is useful to 
 \code{dataset_id} needed for \code{\link[=bdp_data]{bdp_data()}}.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bdp_series(12518356L)
 }

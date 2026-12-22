@@ -23,7 +23,7 @@
 #' @source <https://www.oenb.at/en/daten-und-forschung/individuelle-datenabfrage/webservice.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' onb_data(hier_id = 11, key = "VDBFKBSC217000")
 #'
@@ -76,7 +76,7 @@ onb_data = function(
 #' @inherit onb_data return
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' onb_metadata(hier_id = 11, key = "VDBFKBSC217000")
 #' }
@@ -95,7 +95,7 @@ onb_metadata = function(hier_id, key, ..., lang = "en") {
 #' @inherit onb_data return
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' onb_frequency(hier_id = 74, key = "VDBOSBHAGBSTIN")
 #' onb_frequency(hier_id = 11, key = "VDBFKBSC217000")
@@ -115,7 +115,7 @@ onb_frequency = function(hier_id, key, ..., lang = "en") {
 #' @inherit onb_data return
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' onb_toc()
 #' }
@@ -131,7 +131,7 @@ onb_toc = function(lang = "en") {
 #' @inherit onb_data return
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' onb_hierarchy(hier_id = 11)
 #' }
@@ -148,7 +148,7 @@ onb_hierarchy = function(hier_id, lang = "en") {
 #' @inherit onb_data return
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' onb_dimension(hier_id = 11, key = "VDBFKBSC217000")
 #' }

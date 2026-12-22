@@ -23,7 +23,7 @@ Retrieve the average prices of the securities registered in the Short-Term Bond 
 from the CNB API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 cnb_skd()
 }

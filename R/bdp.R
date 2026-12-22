@@ -29,7 +29,7 @@
 #' @source <https://bpstat.bportugal.pt/data/docs>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # Portuguese GDP (annual, current prices)
 #' bdp_data(54L, "ce3e4e50cda325537eff729ef64037cd", series_ids = 12518356L)
@@ -93,7 +93,7 @@ bdp_data = function(
 #' @source <https://bpstat.bportugal.pt/data/docs>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bdp_series(12518356L)
 #' }
@@ -114,7 +114,7 @@ bdp_series = function(series_ids, lang = "en") {
 #' @source <https://bpstat.bportugal.pt/data/docs>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bdp_dataset(54L)
 #' }
@@ -141,7 +141,7 @@ bdp_dataset = function(domain_id, lang = "en") {
 #' @source <https://bpstat.bportugal.pt/data/docs>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bdp_dimension(54L)
 #' }
@@ -173,7 +173,7 @@ bdp_dimension = function(domain_id, dimension_id = NULL, lang = "en") {
 #' @source <https://bpstat.bportugal.pt/data/docs>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bdp_domain()
 #' }

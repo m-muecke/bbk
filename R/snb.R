@@ -14,7 +14,7 @@
 #' @export
 #' @source <https://data.snb.ch/en>
 #' @family data
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' snb_data("rendopar")
 #'
@@ -40,7 +40,7 @@ snb_data = function(key, start_date = NULL, end_date = NULL, lang = "en") {
 #' @export
 #' @source <https://data.snb.ch/en>
 #' @family metadata
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' snb_dimension("rendopar")
 #' }
@@ -69,7 +69,7 @@ snb_dimension = function(key, lang = "en") {
 #' @export
 #' @source <https://data.snb.ch/en>
 #' @family metadata
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' snb_metadata("rendopar")
 #' }
@@ -104,7 +104,7 @@ snb_metadata = function(key, lang = "en") {
 #' @export
 #' @source <https://data.snb.ch/en>
 #' @family metadata
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' snb_toc()
 #' }

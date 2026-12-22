@@ -17,7 +17,7 @@
 #' @source <https://dadosabertos.bcb.gov.br/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch USD/BRL exchange rate
 #' bcb_data(1, start_date = "2024-01-01", end_date = "2024-01-31")
@@ -56,7 +56,7 @@ bcb_data = function(series, start_date = NULL, end_date = NULL) {
 #' @source <https://dadosabertos.bcb.gov.br/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch USD/BRL closing rates
 #' bcb_fx_rates("USD", start_date = "2024-01-01", end_date = "2024-01-31")
@@ -85,7 +85,7 @@ bcb_fx_rates = function(currency, start_date, end_date = NULL) {
 #' @source <https://dadosabertos.bcb.gov.br/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bcb_currencies()
 #' }
@@ -117,7 +117,7 @@ bcb_currencies = function() {
 #' @source <https://dadosabertos.bcb.gov.br/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # annual IPCA inflation expectations
 #' bcb_expectations("annual", "IPCA", start_date = "2024-01-01", end_date = "2024-01-31")
@@ -153,7 +153,7 @@ bcb_expectations = function(type = "annual", indicator = NULL, start_date = NULL
 #' @source <https://dadosabertos.bcb.gov.br/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # annual Top-5 IPCA inflation expectations
 #' bcb_top5("annual", "IPCA", start_date = "2024-01-01", end_date = "2024-01-31")
@@ -194,7 +194,7 @@ bcb_top5 = function(type = "annual", indicator = NULL, start_date = NULL, end_da
 #' @source <https://dadosabertos.bcb.gov.br/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # next-12-months IPCA inflation expectations
 #' bcb_inflation("12m", "IPCA", start_date = "2024-01-01", end_date = "2024-01-31")
@@ -231,7 +231,7 @@ bcb_inflation = function(horizon = "12m", indicator = NULL, start_date = NULL, e
 #' @source <https://dadosabertos.bcb.gov.br/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bcb_selic(start_date = "2024-01-01", end_date = "2024-01-31")
 #' }

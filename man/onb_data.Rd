@@ -50,7 +50,7 @@ A \code{key} can cover several series, such as one per partner country, which sh
 their \code{attr} columns. Group by \code{key} and the \code{attr} columns to separate them.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 onb_data(hier_id = 11, key = "VDBFKBSC217000")
 

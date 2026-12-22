@@ -16,7 +16,7 @@
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # latest fixing for all currencies
 #' cnb_fx_rates()
@@ -53,7 +53,7 @@ cnb_fx_rates = function(date = NULL, year = NULL, lang = "EN") {
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # latest rates for all maturities
 #' cnb_pribor()
@@ -84,7 +84,7 @@ cnb_pribor = function(date = NULL, year = NULL) {
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # latest rate
 #' cnb_czeonia()
@@ -122,7 +122,7 @@ cnb_czeonia = function(date = NULL, year = NULL) {
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # a specific month
 #' cnb_fx_other_rates(year_month = "2024-01")
@@ -163,7 +163,7 @@ cnb_fx_other_rates = function(year_month = NULL, year = NULL, lang = "EN") {
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # monthly averages of all currencies in a given year
 #' cnb_fx_averages(year = 2024L)
@@ -196,7 +196,7 @@ cnb_fx_averages = function(type = "monthly", currency = NULL, year = NULL) {
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # latest forward points
 #' cnb_fx_forwards()
@@ -236,7 +236,7 @@ cnb_fx_forwards = function(date = NULL, year = NULL) {
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # latest operations
 #' cnb_omo()
@@ -270,7 +270,7 @@ cnb_omo = function(date = NULL, year = NULL) {
 #' @source <https://api.cnb.cz/cnbapi/swagger-ui.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' cnb_skd()
 #' }

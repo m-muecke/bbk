@@ -44,7 +44,7 @@ Supply both \code{start_date} and \code{end_date} to restrict the period, or nei
 series. Supplying only one is an error.
 }
 \examples{
-\dontshow{if (curl::has_internet() && nzchar(Sys.getenv("BANXICO_KEY"))) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online() && nzchar(Sys.getenv("BANXICO_KEY"))) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch the FIX peso/US dollar exchange rate
 banxico_data("SF43718", start_date = "2024-01-01", end_date = "2024-01-31")

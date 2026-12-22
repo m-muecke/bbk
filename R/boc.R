@@ -69,7 +69,7 @@ boc_data = function(group_name = NULL, series_name = NULL, start_date = NULL, en
 #' @returns A [data.table::data.table()] with the exchange rates.
 #' @source <https://www.cbsa-asfc.gc.ca/eservices/api/er-tc-api-eng.html>
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch latest exchange rates
 #' boc_fx_rates()

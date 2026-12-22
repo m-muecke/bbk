@@ -24,7 +24,7 @@
 #' @source <https://www.norges-bank.no/en/topics/Statistics/open-data/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch USD/NOK exchange rate
 #' nob_data("EXR", "B.USD.NOK.SP", last_n = 5L)
@@ -76,7 +76,7 @@ nob_data = function(
 #' @source <https://www.norges-bank.no/en/topics/Statistics/open-data/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' nob_metadata("dataflow")
 #' nob_metadata("datastructure")
@@ -111,7 +111,7 @@ nob_metadata = function(type, id = NULL, lang = "en") {
 #' @source <https://www.norges-bank.no/en/topics/Statistics/open-data/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' nob_dimension("DSD_EXR")
 #' }

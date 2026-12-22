@@ -34,7 +34,7 @@ Secured Overnight Financing Rate (SOFR), the Effective Federal Funds Rate (EFFR)
 and index (SOFRAI).
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch all reference rates
 nyfed_rates(start_date = "2024-01-01", end_date = "2024-01-31")

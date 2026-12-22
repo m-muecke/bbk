@@ -35,7 +35,7 @@ API. The Top-5 ranking summarises the forecasts of the institutions with the mos
 indicator.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # annual Top-5 IPCA inflation expectations
 bcb_top5("annual", "IPCA", start_date = "2024-01-01", end_date = "2024-01-31")

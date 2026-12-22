@@ -24,7 +24,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with columns \co
 Retrieve series metadata from the Banco de México Sistema de Información Económica (SIE) API.
 }
 \examples{
-\dontshow{if (curl::has_internet() && nzchar(Sys.getenv("BANXICO_KEY"))) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online() && nzchar(Sys.getenv("BANXICO_KEY"))) withAutoprint(\{ # examplesIf}
 \donttest{
 banxico_metadata("SF43718")
 }

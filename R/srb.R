@@ -17,7 +17,7 @@
 #' @source <https://developer.api.riksbank.se/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch USD/SEK exchange rate
 #' srb_data("SEKUSDPMI", start_date = "2024-01-01")
@@ -51,7 +51,7 @@ srb_data = function(series, start_date = NULL, end_date = NULL, api_key = srb_ke
 #' @source <https://developer.api.riksbank.se/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' srb_series()
 #'
@@ -82,7 +82,7 @@ srb_series = function(type = "series", api_key = srb_key()) {
 #' @source <https://developer.api.riksbank.se/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # USD/EUR cross rate
 #' srb_cross_rates("SEKUSDPMI", "SEKEURPMI", start_date = "2024-01-01", end_date = "2024-01-31")
@@ -112,7 +112,7 @@ srb_cross_rates = function(series1, series2, start_date, end_date = NULL, api_ke
 #' @source <https://developer.api.riksbank.se/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' srb_calendar("2024-01-01", "2024-01-31")
 #' }
@@ -142,7 +142,7 @@ srb_calendar = function(start_date, end_date = NULL, api_key = srb_key()) {
 #' @source <https://developer.api.riksbank.se/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch the SWESTR rate
 #' srb_swestr(start_date = "2024-01-01", end_date = "2024-01-31")
@@ -196,7 +196,7 @@ srb_swestr = function(series = "SWESTR", start_date = NULL, end_date = NULL, api
 #' @source <https://developer.api.riksbank.se/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # GDP growth forecast of one policy round
 #' srb_forecasts("SEQGDPNAYCA", policy_round = "2024:3")

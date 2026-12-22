@@ -30,7 +30,7 @@ The \code{rate} is the amount of Czech koruna per \code{amount} units of the for
 Retrieve the central bank exchange rate fixing (Czech koruna against foreign currencies) from the CNB API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # latest fixing for all currencies
 cnb_fx_rates()

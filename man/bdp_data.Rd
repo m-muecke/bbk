@@ -57,7 +57,7 @@ The BPstat API uses a two-step workflow: first look up the series metadata with 
 You can browse available series at the \href{https://bpstat.bportugal.pt}{BPstat portal}.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # Portuguese GDP (annual, current prices)
 bdp_data(54L, "ce3e4e50cda325537eff729ef64037cd", series_ids = 12518356L)

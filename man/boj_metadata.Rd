@@ -23,7 +23,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the request
 Retrieve series metadata from the Bank of Japan Statistics API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 boj_metadata("FM08")
 }

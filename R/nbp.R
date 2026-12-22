@@ -18,7 +18,7 @@
 #' @source <https://api.nbp.pl/en.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' nbp_fx_rates("a", "eur")
 #' }
@@ -50,7 +50,7 @@ nbp_fx_rates = function(table, code = NULL, start_date = NULL, end_date = NULL, 
 #' @source <https://api.nbp.pl/en.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' nbp_gold(last_n = 10L)
 #' }

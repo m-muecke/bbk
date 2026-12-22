@@ -32,7 +32,7 @@ Retrieve the official exchange rates of the Argentine peso from the exchange rat
 de la República Argentina.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # latest rates for all currencies
 bcra_fx_rates()

@@ -27,7 +27,7 @@ Retrieve the publication topic tree from the SNB data portal, listing the cubes 
 topic.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 snb_toc()
 }

@@ -33,7 +33,7 @@
 #' @source <https://stats.bis.org/api-doc/v1/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch Swiss central bank policy rate
 #' bis_data("WS_CBPOL", "M.CH", last_n = 5L)
@@ -83,7 +83,7 @@ bis_data = function(
 #' @source <https://stats.bis.org/api-doc/v1/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bis_metadata("dataflow")
 #' bis_metadata("datastructure", "BIS_CBPOL")
@@ -117,7 +117,7 @@ bis_metadata = function(type, id = NULL) {
 #' @source <https://stats.bis.org/api-doc/v1/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bis_dimension("BIS_CBPOL")
 #' }

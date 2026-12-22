@@ -23,7 +23,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with columns:
 Retrieve the dimension structure for a given dataflow from the Norges Bank SDMX Web Service.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 nob_dimension("DSD_EXR")
 }

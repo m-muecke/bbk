@@ -42,7 +42,7 @@ As BoC publishes exchange rates every business day, it is recommended that excha
 basis. This retrieval should occur after 7 pm ET to ensure retrieval of the latest updates.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch latest exchange rates
 boc_fx_rates()

@@ -22,7 +22,7 @@
 #' @source <https://www.bde.es/webbe/en/estadisticas/recursos/api-estadisticas-bde.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bde_data("D_1NBAF472", time_range = "30M")
 #' bde_data(c("DTNPDE2010_P0000P_PS_APU", "DTNSEC2010_S0000P_APU_SUMAMOVIL"), time_range = "MAX")
@@ -46,7 +46,7 @@ bde_data = function(key, time_range = NULL, lang = "en") {
 #' @source <https://www.bde.es/webbe/en/estadisticas/recursos/api-estadisticas-bde.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bde_latest("D_1NBAF472")
 #' bde_latest(c("D_1NBAF472", "DTNPDE2010_P0000P_PS_APU"))

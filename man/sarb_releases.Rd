@@ -18,7 +18,7 @@ Retrieve the data sets of the monthly release of selected data from the South Af
 money and banking, international economic data, and credit aggregates.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 sarb_releases()
 }

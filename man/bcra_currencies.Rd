@@ -17,7 +17,7 @@ Retrieve the list of currencies available from the exchange rate statistics API 
 Argentina.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bcra_currencies()
 }

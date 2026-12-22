@@ -24,7 +24,7 @@
 #' @source <https://dataexplorer.nbb.be/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch daily EUR/USD reference rate
 #' nbb_data("DF_EXR", "D.USD", last_n = 5L)
@@ -76,7 +76,7 @@ nbb_data = function(
 #' @source <https://dataexplorer.nbb.be/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' nbb_metadata("dataflow")
 #' nbb_metadata("datastructure", "DSD_EXR")
@@ -108,7 +108,7 @@ nbb_metadata = function(type, id = NULL, lang = "en") {
 #' @source <https://dataexplorer.nbb.be/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' nbb_dimension("DSD_EXR")
 #' }

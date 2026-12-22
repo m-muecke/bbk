@@ -29,7 +29,7 @@ error.
 Retrieve time series data from the South African Reserve Bank web API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # fetch the SARB policy rate
 sarb_data("MMRD002A", start_date = "2024-01-01")

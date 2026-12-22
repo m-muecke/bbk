@@ -39,7 +39,7 @@ Retrieve the rolling 12- or 24-month inflation expectations from the Banco Centr
 Focus) via the Olinda API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # next-12-months IPCA inflation expectations
 bcb_inflation("12m", "IPCA", start_date = "2024-01-01", end_date = "2024-01-31")

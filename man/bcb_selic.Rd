@@ -28,7 +28,7 @@ Focus) via the Olinda API. Each row summarises the forecasts collected on a give
 meeting.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bcb_selic(start_date = "2024-01-01", end_date = "2024-01-31")
 }

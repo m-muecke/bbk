@@ -20,7 +20,7 @@
 #' @source <https://www.stat-search.boj.or.jp/index_en.html>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch USD/JPY exchange rate
 #' boj_data("FM08", "FXERD01", start_date = "202401")
@@ -60,7 +60,7 @@ boj_data = function(db, code, start_date = NULL, end_date = NULL, lang = "en") {
 #' @source <https://www.stat-search.boj.or.jp/index_en.html>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' boj_metadata("FM08")
 #' }

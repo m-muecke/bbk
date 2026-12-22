@@ -12,7 +12,7 @@
 #' @source <https://www.bankofengland.co.uk/boeapps/database>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # Bank Rate
 #' boe_data("IUDBEDR", "2015-01-01")

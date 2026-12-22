@@ -40,7 +40,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with exchange ra
 Retrieve foreign currency exchange rates from the NBP Web API.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 nbp_fx_rates("a", "eur")
 }

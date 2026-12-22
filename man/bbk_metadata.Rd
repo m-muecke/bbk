@@ -28,7 +28,7 @@ A \code{\link[data.table:data.table]{data.table::data.table()}} with the request
 Retrieve metadata from the Bundesbank time series database via the SDMX Web Service.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 bbk_metadata("datastructure")
 bbk_metadata("dataflow", "BBSIS")

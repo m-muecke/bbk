@@ -32,7 +32,7 @@
 #' @source <https://data.ecb.europa.eu/help/api/data>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch US dollar/Euro exchange rate
 #' ecb_data("EXR", "D.USD.EUR.SP00.A")
@@ -89,7 +89,7 @@ ecb_data = function(
 #' @returns A [data.table::data.table()] with the exchange rates.
 #' @source <https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html>
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' ecb_fx_rates()
 #' }
@@ -134,7 +134,7 @@ ecb_euro_rates = ecb_fx_rates
 #' @source <https://data.ecb.europa.eu/help/api/metadata>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' ecb_metadata("datastructure")
 #' ecb_metadata("datastructure", "ECB")
@@ -168,7 +168,7 @@ ecb_metadata = function(type, agency = NULL, id = NULL) {
 #' @source <https://data.ecb.europa.eu/help/api/metadata>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' ecb_dimension("ECB_EXR1")
 #' }

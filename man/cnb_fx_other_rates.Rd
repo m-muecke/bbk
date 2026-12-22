@@ -30,7 +30,7 @@ Retrieve the monthly exchange rate fixing for less commonly traded ("other") cur
 These currencies are not part of the daily fixing returned by \code{\link[=cnb_fx_rates]{cnb_fx_rates()}}.
 }
 \examples{
-\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}
 \donttest{
 # a specific month
 cnb_fx_other_rates(year_month = "2024-01")

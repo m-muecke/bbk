@@ -32,7 +32,7 @@
 #' @source <https://api.statistiken.bundesbank.de/>
 #' @family data
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' # fetch all data for a given flow and key
 #' data = bbk_data("BBSIS", "D.I.ZAR.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A")
@@ -97,7 +97,7 @@ bbk_data = function(
 #' @family data
 #' @seealso [bbk_data()] for an endpoint with more options.
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bbk_series("BBEX3.M.DKK.EUR.BB.AC.A01")
 #' bbk_series("BBAF3.Q.F41.S121.DE.S1.W0.LE.N._X.B")
@@ -131,7 +131,7 @@ bbk_series = function(key) {
 #' @source <https://api.statistiken.bundesbank.de/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bbk_metadata("datastructure")
 #' bbk_metadata("dataflow", "BBSIS")
@@ -166,7 +166,7 @@ bbk_metadata = function(type, id = NULL, lang = "en") {
 #' @source <https://api.statistiken.bundesbank.de/>
 #' @family metadata
 #' @export
-#' @examplesIf curl::has_internet()
+#' @examplesIf httr2::is_online()
 #' \donttest{
 #' bbk_dimension("BBK_ERX")
 #' }

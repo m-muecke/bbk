@@ -405,7 +405,7 @@ parse_cnb_omo = function(json) {
 
 parse_cnb_skd = function(json) {
   recs = json$skds
-  num = \(field) as.numeric(map_chr(recs, \(x) as.character(x[[field]] %||% NA)))
+  num = \(field) map_dbl(recs, \(x) as.numeric(x[[field]] %||% NA))
   data.table(
     date = as.Date(map_chr(recs, "settlementDate"), "%Y-%m-%d"),
     isin = pluck_chr(recs, "isin"),

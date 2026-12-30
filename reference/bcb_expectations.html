@@ -158,8 +158,32 @@ recommended.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># annual IPCA inflation expectations</span></span></span>
 <span class="r-in"><span><span class="fu">bcb_expectations</span><span class="op">(</span><span class="st">"annual"</span>, <span class="st">"IPCA"</span>, start_date <span class="op">=</span> <span class="st">"2024-01-01"</span>, end_date <span class="op">=</span> <span class="st">"2024-01-31"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in resp_body_json(req_perform(req_error(req_url_query(req_url_path_append(base_request(url),     resource), ..., `$format` = "json"), body = bcb_error_body))):</span> Unexpected content type "text/html".</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">•</span> Expecting type "application/json" or suffix "json".</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            date indicator detail reference   mean median     sd    min    max</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          &lt;Date&gt;    &lt;char&gt; &lt;char&gt;    &lt;char&gt;  &lt;num&gt;  &lt;num&gt;  &lt;num&gt;  &lt;num&gt;  &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1: 2024-01-02      IPCA   &lt;NA&gt;      2023 4.4689 4.4590 0.0767 4.2987 4.7148</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2: 2024-01-02      IPCA   &lt;NA&gt;      2024 3.8665 3.9000 0.3330 3.0198 5.2600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3: 2024-01-02      IPCA   &lt;NA&gt;      2025 3.5669 3.5000 0.4053 2.4000 5.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4: 2024-01-02      IPCA   &lt;NA&gt;      2026 3.5317 3.5000 0.4617 2.1000 5.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5: 2024-01-02      IPCA   &lt;NA&gt;      2027 3.5317 3.5000 0.4717 2.5000 5.0100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ---                                                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 216: 2024-01-31      IPCA   &lt;NA&gt;      2024 3.7777 3.8028 0.3256 2.9679 4.9475</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 217: 2024-01-31      IPCA   &lt;NA&gt;      2025 3.5937 3.5042 0.3766 3.0000 5.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 218: 2024-01-31      IPCA   &lt;NA&gt;      2026 3.4945 3.5000 0.4097 2.8000 5.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 219: 2024-01-31      IPCA   &lt;NA&gt;      2027 3.4743 3.5000 0.4389 2.8000 5.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 220: 2024-01-31      IPCA   &lt;NA&gt;      2028 3.4460 3.4900 0.4419 3.0000 5.0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      respondents  base</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            &lt;int&gt; &lt;int&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1:         149     0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2:         146     0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3:         135     0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4:         123     0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5:         116     0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ---                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 216:         107     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 217:         103     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 218:          90     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 219:          83     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 220:          60     1</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

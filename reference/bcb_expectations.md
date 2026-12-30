@@ -116,7 +116,31 @@ Other data:
 # \donttest{
 # annual IPCA inflation expectations
 bcb_expectations("annual", "IPCA", start_date = "2024-01-01", end_date = "2024-01-31")
-#> Error in resp_body_json(req_perform(req_error(req_url_query(req_url_path_append(base_request(url),     resource), ..., `$format` = "json"), body = bcb_error_body))): Unexpected content type "text/html".
-#> • Expecting type "application/json" or suffix "json".
+#>            date indicator detail reference   mean median     sd    min    max
+#>          <Date>    <char> <char>    <char>  <num>  <num>  <num>  <num>  <num>
+#>   1: 2024-01-02      IPCA   <NA>      2023 4.4689 4.4590 0.0767 4.2987 4.7148
+#>   2: 2024-01-02      IPCA   <NA>      2024 3.8665 3.9000 0.3330 3.0198 5.2600
+#>   3: 2024-01-02      IPCA   <NA>      2025 3.5669 3.5000 0.4053 2.4000 5.0000
+#>   4: 2024-01-02      IPCA   <NA>      2026 3.5317 3.5000 0.4617 2.1000 5.0000
+#>   5: 2024-01-02      IPCA   <NA>      2027 3.5317 3.5000 0.4717 2.5000 5.0100
+#>  ---                                                                         
+#> 216: 2024-01-31      IPCA   <NA>      2024 3.7777 3.8028 0.3256 2.9679 4.9475
+#> 217: 2024-01-31      IPCA   <NA>      2025 3.5937 3.5042 0.3766 3.0000 5.0000
+#> 218: 2024-01-31      IPCA   <NA>      2026 3.4945 3.5000 0.4097 2.8000 5.0000
+#> 219: 2024-01-31      IPCA   <NA>      2027 3.4743 3.5000 0.4389 2.8000 5.0000
+#> 220: 2024-01-31      IPCA   <NA>      2028 3.4460 3.4900 0.4419 3.0000 5.0000
+#>      respondents  base
+#>            <int> <int>
+#>   1:         149     0
+#>   2:         146     0
+#>   3:         135     0
+#>   4:         123     0
+#>   5:         116     0
+#>  ---                  
+#> 216:         107     1
+#> 217:         103     1
+#> 218:          90     1
+#> 219:          83     1
+#> 220:          60     1
 # }
 ```

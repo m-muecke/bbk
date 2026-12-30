@@ -88,7 +88,7 @@ nbb_metadata = function(type, id = NULL, lang = "en") {
   assert_string(id, min.chars = 1L, null.ok = TRUE)
   assert_choice(lang, c("en", "fr", "nl"))
 
-  meta = sdmx_metadata_type(type, ns_prefix = "structure")
+  meta = sdmx_metadata_spec(type, ns_prefix = "structure")
   resource = paste(c(meta$resource, "BE2", toupper(id)), collapse = "/")
   xml = nbb(resource)
   entries = xml2::xml_find_all(xml, meta$xpath)
@@ -120,5 +120,5 @@ nbb_dimension = function(id) {
 }
 
 nbb = function(resource, ..., accept = NULL) {
-  sdmx_request("https://nsidisseminate-stat.nbb.be/rest", resource, ..., accept = accept)
+  sdmx("https://nsidisseminate-stat.nbb.be/rest", resource, ..., accept = accept)
 }

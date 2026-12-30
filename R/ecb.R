@@ -146,7 +146,7 @@ ecb_metadata = function(type, agency = NULL, id = NULL) {
   assert_string(agency, min.chars = 1L, null.ok = TRUE)
   assert_string(id, min.chars = 1L, null.ok = TRUE)
 
-  meta = sdmx_metadata_type(type)
+  meta = sdmx_metadata_spec(type)
   agency = if (is.null(agency)) "all" else toupper(agency)
   id = if (is.null(id)) "all" else toupper(id)
   resource = paste(meta$resource, agency, id, sep = "/")
@@ -215,7 +215,7 @@ parse_ecb_metadata = function(entries) {
 }
 
 ecb = function(resource, ..., accept = NULL) {
-  sdmx_request("https://data-api.ecb.europa.eu/service/", resource, ..., accept = accept, error_body = ecb_error_body)
+  sdmx("https://data-api.ecb.europa.eu/service/", resource, ..., accept = accept, error_body = ecb_error_body)
 }
 
 ecb_error_body = function(resp) {

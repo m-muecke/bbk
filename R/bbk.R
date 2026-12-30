@@ -143,7 +143,7 @@ bbk_metadata = function(type, id = NULL, lang = "en") {
   assert_string(id, min.chars = 1L, null.ok = TRUE)
   assert_choice(lang, c("en", "de"))
 
-  meta = sdmx_metadata_type(type, ns_prefix = "structure")
+  meta = sdmx_metadata_spec(type, ns_prefix = "structure")
   resource = paste(c("metadata", meta$resource, "BBK", toupper(id)), collapse = "/")
   xml = bbk(resource)
   entries = xml2::xml_find_all(xml, meta$xpath)
@@ -237,16 +237,16 @@ parse_bbk_series = function(body, key) {
 
   metadata = lines[seq_len(data_start - 1L)]
   title = gsub("^[\",]+|[\",]+$", "", metadata[[2L]])
-  freq = extract_bbk_metadata(metadata, "^Time format code")
-  unit = extract_bbk_metadata(metadata, "^Unit \\(in english\\),")
+  freq = extract_bbk_field(metadata, "^Time format code")
+  unit = extract_bbk_field(metadata, "^Unit \\(in english\\),")
   if (is.na(unit)) {
-    unit = extract_bbk_metadata(metadata, "^unit,")
+    unit = extract_bbk_field(metadata, "^unit,")
   }
-  unit_mult = extract_bbk_metadata(metadata, "^unit multiplier,")
-  category = extract_bbk_metadata(metadata, "^category,")
-  last_update = extract_bbk_metadata(metadata, "^last update,")
-  comment = extract_bbk_metadata(metadata, "^Comment \\(in english\\),")
-  src = extract_bbk_metadata(metadata, "^Source \\(in english\\),")
+  unit_mult = extract_bbk_field(metadata, "^unit multiplier,")
+  category = extract_bbk_field(metadata, "^category,")
+  last_update = extract_bbk_field(metadata, "^last update,")
+  comment = extract_bbk_field(metadata, "^Comment \\(in english\\),")
+  src = extract_bbk_field(metadata, "^Source \\(in english\\),")
 
   freq = sdmx_freq(freq)
   dt[, let(
@@ -266,7 +266,7 @@ parse_bbk_series = function(body, key) {
   dt[]
 }
 
-extract_bbk_metadata = function(lines, pattern) {
+extract_bbk_field = function(lines, pattern) {
   x = grepv(pattern, lines)
   if (length(x) == 0L) {
     return(NA_character_)
@@ -278,7 +278,7 @@ extract_bbk_metadata = function(lines, pattern) {
 bbk_base_url = "https://api.statistiken.bundesbank.de/rest"
 
 bbk = function(resource, ..., accept = NULL) {
-  sdmx_request(bbk_base_url, resource, ..., accept = accept, error_body = bbk_error_body)
+  sdmx(bbk_base_url, resource, ..., accept = accept, error_body = bbk_error_body)
 }
 
 bbk_error_body = function(resp) {

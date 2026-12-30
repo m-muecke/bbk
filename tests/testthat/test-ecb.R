@@ -50,7 +50,7 @@ test_that("ecb_data passes updated_after as updatedAfter", {
   expect_match(captured$url, "updatedAfter=2024-06-01T00%3A00%3A00Z")
 })
 
-test_that("parse_bbk_data works", {
+test_that("parse_ecb_data works", {
   body = xml2::read_xml(test_path("fixtures", "ecb-data.xml"))
   actual = parse_ecb_data(body)
   expect_data_table(actual, min.rows = 1L)

@@ -84,7 +84,7 @@ boi_metadata = function(type, id = NULL, lang = "en") {
   assert_string(id, min.chars = 1L, null.ok = TRUE)
   assert_choice(lang, c("en", "he"))
 
-  meta = sdmx_metadata_type(type)
+  meta = sdmx_metadata_spec(type)
   resource = paste(c(meta$resource, "BOI.STATISTICS", toupper(id)), collapse = "/")
   xml = boi(resource)
   entries = xml2::xml_find_all(xml, meta$xpath)
@@ -137,5 +137,5 @@ parse_boi_data = function(xml) {
 }
 
 boi = function(resource, ..., accept = NULL) {
-  sdmx_request("https://edge.boi.gov.il/FusionEdgeServer/ws/public/sdmxapi/rest", resource, ..., accept = accept)
+  sdmx("https://edge.boi.gov.il/FusionEdgeServer/ws/public/sdmxapi/rest", resource, ..., accept = accept)
 }

@@ -5,13 +5,13 @@ test_that("sdmx_data_resource builds correct paths", {
   expect_identical(sdmx_data_resource("exr", NULL, default_key = "all"), "data/EXR/all")
 })
 
-test_that("sdmx_metadata_type maps types to resources and xpaths", {
-  expect_identical(sdmx_metadata_type("datastructure"), list(resource = "datastructure", xpath = "//str:DataStructure"))
-  expect_identical(sdmx_metadata_type("dataflow"), list(resource = "dataflow", xpath = "//str:Dataflow"))
-  expect_identical(sdmx_metadata_type("codelist"), list(resource = "codelist", xpath = "//str:Codelist"))
-  expect_identical(sdmx_metadata_type("concept"), list(resource = "conceptscheme", xpath = "//str:ConceptScheme"))
+test_that("sdmx_metadata_spec maps types to resources and xpaths", {
+  expect_identical(sdmx_metadata_spec("datastructure"), list(resource = "datastructure", xpath = "//str:DataStructure"))
+  expect_identical(sdmx_metadata_spec("dataflow"), list(resource = "dataflow", xpath = "//str:Dataflow"))
+  expect_identical(sdmx_metadata_spec("codelist"), list(resource = "codelist", xpath = "//str:Codelist"))
+  expect_identical(sdmx_metadata_spec("concept"), list(resource = "conceptscheme", xpath = "//str:ConceptScheme"))
   expect_identical(
-    sdmx_metadata_type("dataflow", ns_prefix = "structure"),
+    sdmx_metadata_spec("dataflow", ns_prefix = "structure"),
     list(resource = "dataflow", xpath = "//structure:Dataflow")
   )
 })

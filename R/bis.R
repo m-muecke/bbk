@@ -93,7 +93,7 @@ bis_metadata = function(type, id = NULL) {
   assert_choice(type, c("datastructure", "dataflow", "codelist", "concept"))
   assert_string(id, min.chars = 1L, null.ok = TRUE)
 
-  meta = sdmx_metadata_type(type)
+  meta = sdmx_metadata_spec(type)
   resource = if (is.null(id)) {
     meta$resource
   } else {
@@ -149,5 +149,5 @@ parse_bis_data = function(xml) {
 }
 
 bis = function(resource, ..., accept = NULL) {
-  sdmx_request("https://stats.bis.org/api/v1", resource, ..., accept = accept)
+  sdmx("https://stats.bis.org/api/v1", resource, ..., accept = accept)
 }

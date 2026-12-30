@@ -1,6 +1,6 @@
 sdmx_generic_type = "application/vnd.sdmx.genericdata+xml;version=2.1"
 
-sdmx_request = function(base_url, resource, ..., accept = NULL, error_body = sdmx_error_body) {
+sdmx = function(base_url, resource, ..., accept = NULL, error_body = sdmx_error_body) {
   base_request(base_url) |>
     req_headers(accept = accept) |>
     req_url_path_append(resource) |>
@@ -34,7 +34,7 @@ sdmx_data_resource = function(flow, key, default_key = NULL) {
   paste(c("data", flow, key), collapse = "/")
 }
 
-sdmx_metadata_type = function(type, ns_prefix = "str") {
+sdmx_metadata_spec = function(type, ns_prefix = "str") {
   meta = switch(
     type,
     datastructure = list(resource = "datastructure", xpath = "DataStructure"),

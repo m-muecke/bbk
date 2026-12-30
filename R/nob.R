@@ -87,7 +87,7 @@ nob_metadata = function(type, id = NULL, lang = "en") {
   assert_string(id, min.chars = 1L, null.ok = TRUE)
   assert_choice(lang, c("en", "no"))
 
-  meta = sdmx_metadata_type(type)
+  meta = sdmx_metadata_spec(type)
   resource = if (is.null(id)) {
     meta$resource
   } else {
@@ -123,5 +123,5 @@ nob_dimension = function(id) {
 }
 
 nob = function(resource, ..., accept = NULL) {
-  sdmx_request("https://data.norges-bank.no/api", resource, ..., accept = accept)
+  sdmx("https://data.norges-bank.no/api", resource, ..., accept = accept)
 }

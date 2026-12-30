@@ -92,7 +92,7 @@ nbb_metadata = function(type, id = NULL, lang = "en") {
   resource = paste(c(meta$resource, "BE2", toupper(id)), collapse = "/")
   xml = nbb(resource)
   entries = xml2::xml_find_all(xml, meta$xpath)
-  sdmx_metadata(entries, lang, ns_prefix = "common")
+  parse_sdmx_metadata(entries, lang, ns_prefix = "common")
 }
 
 #' Fetch National Bank of Belgium (NBB) dimensions
@@ -116,7 +116,7 @@ nbb_dimension = function(id) {
   assert_string(id, min.chars = 1L)
   resource = paste("datastructure", "BE2", toupper(id), sep = "/")
   xml = nbb(resource)
-  sdmx_dimension(xml, ns_prefix = "structure")
+  parse_sdmx_dimension(xml, ns_prefix = "structure")
 }
 
 nbb = function(resource, ..., accept = NULL) {

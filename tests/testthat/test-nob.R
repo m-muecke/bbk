@@ -38,10 +38,10 @@ test_that("nob_metadata input validation works", {
   expect_error(nob_metadata("dataflow", lang = "fr"))
 })
 
-test_that("sdmx_metadata works for nob", {
+test_that("parse_sdmx_metadata works for nob", {
   body = xml2::read_xml(test_path("fixtures", "nob-metadata.xml"))
   entries = xml2::xml_find_all(body, "//str:Dataflow")
-  actual = sdmx_metadata(entries)
+  actual = parse_sdmx_metadata(entries)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), must.include = c("id", "name"))
   expect_choice("EXR", actual$id)

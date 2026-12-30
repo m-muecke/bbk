@@ -1,8 +1,8 @@
-bbk_user_agent = function() {
+user_agent = function() {
   sprintf("bbk/%s", utils::packageVersion("bbk"))
 }
 
-bbk_progress = function() {
+show_progress = function() {
   isTRUE(getOption("bbk.progress", TRUE))
 }
 
@@ -16,11 +16,11 @@ resp_is_xml = function(resp) {
 
 base_request = function(url) {
   request(url) |>
-    req_user_agent(bbk_user_agent()) |>
+    req_user_agent(user_agent()) |>
     req_retry(max_tries = 3L) |>
     req_bbk_cache()
 }
 
 req_perform_pages = function(req, next_req) {
-  req_perform_iterative(req, next_req = next_req, max_reqs = Inf, progress = bbk_progress())
+  req_perform_iterative(req, next_req = next_req, max_reqs = Inf, progress = show_progress())
 }

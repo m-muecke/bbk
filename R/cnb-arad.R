@@ -57,12 +57,12 @@ cnb_data = function(
   end_period = assert_dateish(end_period, null.ok = TRUE)
   assert_character(snapshot_id, min.chars = 1L, min.len = 1L, any.missing = FALSE, null.ok = TRUE)
   assert_string(api_key, min.chars = 1L)
-  indicator_id_list = cnb_arad_scope(indicator_id, set_id, base_id, selection_id)
+  assert_one_of(indicator_id, set_id, base_id, selection_id)
 
   dt = cnb_arad(
     "data",
     api_key = api_key,
-    indicator_id_list = indicator_id_list,
+    indicator_id_list = indicator_id %&&% paste(indicator_id, collapse = ","),
     set_id = set_id,
     base_id = base_id,
     selection_id = selection_id,
@@ -180,11 +180,6 @@ cnb_snapshots = function(lang = "en", api_key = cnb_arad_key()) {
   cnb_arad("snapshots", api_key = api_key, lang = lang)
 }
 
-cnb_arad_scope = function(indicator_id, set_id, base_id, selection_id) {
-  assert_one_of(indicator_id, set_id, base_id, selection_id)
-  indicator_id %&&% paste(indicator_id, collapse = ",")
-}
-
 format_cnb_arad_date = function(date) {
   date %&&% format(date, "%Y%m%d")
 }
@@ -215,13 +210,13 @@ cnb_arad_metadata = function(resource, indicator_id, set_id, base_id, selection_
   assert_string(selection_id, min.chars = 1L, null.ok = TRUE)
   assert_choice(lang, c("en", "cs"))
   assert_string(api_key, min.chars = 1L)
-  indicator_id_list = cnb_arad_scope(indicator_id, set_id, base_id, selection_id)
+  assert_one_of(indicator_id, set_id, base_id, selection_id)
 
   cnb_arad(
     resource,
     api_key = api_key,
     lang = lang,
-    indicator_id_list = indicator_id_list,
+    indicator_id_list = indicator_id %&&% paste(indicator_id, collapse = ","),
     set_id = set_id,
     base_id = base_id,
     selection_id = selection_id

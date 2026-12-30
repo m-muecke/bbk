@@ -110,7 +110,7 @@ test_that("boi_dimension input validation works", {
 
 test_that("boi_dimension works", {
   body = xml2::read_xml(test_path("fixtures", "boi-dimension.xml"))
-  actual = sdmx_dimension(body)
+  actual = parse_sdmx_dimension(body)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), must.include = c("id", "position", "codelist"))
   expect_subset("FREQ", actual$id)
@@ -128,10 +128,10 @@ test_that("boi_metadata input validation works", {
   })
 })
 
-test_that("sdmx_metadata works for boi", {
+test_that("parse_sdmx_metadata works for boi", {
   body = xml2::read_xml(test_path("fixtures", "boi-metadata.xml"))
   entries = xml2::xml_find_all(body, "//str:Dataflow")
-  actual = sdmx_metadata(entries)
+  actual = parse_sdmx_metadata(entries)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), must.include = c("id", "name"))
   expect_subset("EXR", actual$id)

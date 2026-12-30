@@ -88,7 +88,7 @@ boi_metadata = function(type, id = NULL, lang = "en") {
   resource = paste(c(meta$resource, "BOI.STATISTICS", toupper(id)), collapse = "/")
   xml = boi(resource)
   entries = xml2::xml_find_all(xml, meta$xpath)
-  sdmx_metadata(entries, lang)
+  parse_sdmx_metadata(entries, lang)
 }
 
 #' Fetch Bank of Israel (BoI) dimensions
@@ -112,7 +112,7 @@ boi_dimension = function(id) {
   assert_string(id, min.chars = 1L)
   resource = paste("datastructure", "BOI.STATISTICS", toupper(id), sep = "/")
   xml = boi(resource)
-  sdmx_dimension(xml)
+  parse_sdmx_dimension(xml)
 }
 
 parse_boi_data = function(xml) {
@@ -124,7 +124,7 @@ parse_boi_data = function(xml) {
       dims = sdmx_values(x, "SeriesKey", ns)
       key = paste(dims, collapse = ".")
       freq = sdmx_freq(dims[["freq"]])
-      obs = sdmx_obs(x, freq, ns)
+      obs = parse_sdmx_obs(x, freq, ns)
 
       extra = dims[names(dims) != "freq"]
       data = c(list(date = obs$date, key = key, value = obs$value, freq = freq), extra)

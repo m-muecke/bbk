@@ -101,7 +101,7 @@ bis_metadata = function(type, id = NULL) {
   }
   xml = bis(resource)
   entries = xml2::xml_find_all(xml, meta$xpath)
-  sdmx_metadata(entries)
+  parse_sdmx_metadata(entries)
 }
 
 #' Fetch Bank for International Settlements (BIS) dimensions
@@ -125,7 +125,7 @@ bis_dimension = function(id) {
   assert_string(id, min.chars = 1L)
   resource = paste("datastructure", "BIS", toupper(id), sep = "/")
   xml = bis(resource)
-  sdmx_dimension(xml)
+  parse_sdmx_dimension(xml)
 }
 
 parse_bis_data = function(xml) {
@@ -139,7 +139,7 @@ parse_bis_data = function(xml) {
       data$key = paste(series_key, collapse = ".")
       data$freq = sdmx_freq(data[["freq"]])
       data$title = trimws(data[["title"]] %||% data[["title_ts"]] %||% NA_character_)
-      data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
+      data[c("date", "value")] = parse_sdmx_obs(x, data$freq, ns)
       as.data.table(data)
     },
     .fill = TRUE

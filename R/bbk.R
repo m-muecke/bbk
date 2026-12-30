@@ -147,7 +147,7 @@ bbk_metadata = function(type, id = NULL, lang = "en") {
   resource = paste(c("metadata", meta$resource, "BBK", toupper(id)), collapse = "/")
   xml = bbk(resource)
   entries = xml2::xml_find_all(xml, meta$xpath)
-  dt = sdmx_metadata(entries, lang, ns_prefix = "common")
+  dt = parse_sdmx_metadata(entries, lang, ns_prefix = "common")
   name = NULL
   dt[!nzchar(name), let(name = NA_character_)]
   dt[]
@@ -174,7 +174,7 @@ bbk_dimension = function(id) {
   assert_string(id, min.chars = 1L)
   resource = paste("metadata", "datastructure", "BBK", toupper(id), sep = "/")
   xml = bbk(resource)
-  sdmx_dimension(xml, ns_prefix = "structure")
+  parse_sdmx_dimension(xml, ns_prefix = "structure")
 }
 
 parse_bbk_data = function(xml) {
@@ -185,7 +185,7 @@ parse_bbk_data = function(xml) {
     function(x) {
       data = tidy_bbk_attrs(c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns)))
       data$freq = sdmx_freq(data$time_format)
-      data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
+      data[c("date", "value")] = parse_sdmx_obs(x, data$freq, ns)
       as.data.table(data)
     },
     .fill = TRUE

@@ -45,10 +45,10 @@ parse_period = function(date, months, start = 1L) {
 }
 
 parse_week = function(date) {
-  if (all(grepl("^\\d{4}-\\d{2}-\\d{2}$", date))) as.Date(date) else parse_iso_week(date)
+  if (all(grepl("^\\d{4}-\\d{2}-\\d{2}$", date))) as.Date(date) else parse_isoweek(date)
 }
 
-parse_iso_week = function(date) {
+parse_isoweek = function(date) {
   jan4 = as.Date(sprintf("%s-01-04", substr(date, 1L, 4L)), format = "%Y-%m-%d")
   week1 = jan4 - (as.integer(format(jan4, "%u")) - 1L)
   week1 + (as.integer(sub("^\\d{4}\\D*", "", date)) - 1L) * 7L

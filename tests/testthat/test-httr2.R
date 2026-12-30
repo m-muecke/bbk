@@ -1,10 +1,10 @@
-test_that("bbk_progress respects the bbk.progress option", {
+test_that("show_progress respects the bbk.progress option", {
   withr::local_options(bbk.progress = NULL)
-  expect_identical(bbk_progress(), TRUE)
+  expect_identical(show_progress(), TRUE)
   withr::local_options(bbk.progress = FALSE)
-  expect_identical(bbk_progress(), FALSE)
+  expect_identical(show_progress(), FALSE)
   withr::local_options(bbk.progress = NA)
-  expect_identical(bbk_progress(), FALSE)
+  expect_identical(show_progress(), FALSE)
 })
 
 test_that("resp_is_json detects JSON responses", {

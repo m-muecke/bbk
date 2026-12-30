@@ -74,7 +74,7 @@ sdmx_freq = function(code) {
   )
 }
 
-sdmx_dimension = function(xml, ns_prefix = "str") {
+parse_sdmx_dimension = function(xml, ns_prefix = "str") {
   xpath = sprintf(".//%s:DimensionList/%s:Dimension", ns_prefix, ns_prefix)
   dims = xml2::xml_find_all(xml, xpath)
   codelist_xpath = sprintf(".//%s:Enumeration/Ref", ns_prefix)
@@ -85,7 +85,7 @@ sdmx_dimension = function(xml, ns_prefix = "str") {
   )
 }
 
-sdmx_metadata = function(entries, lang = "en", ns_prefix = "com") {
+parse_sdmx_metadata = function(entries, lang = "en", ns_prefix = "com") {
   xpath = sprintf("./%s:Name[@xml:lang='%s']", ns_prefix, lang)
   data.table(
     id = xml2::xml_attr(entries, "id"),
@@ -104,7 +104,7 @@ parse_sdmx_data = function(xml) {
       data = data[names(data) %nin% c("collection", "calculated", "decimals", "unit_mult")]
       data$key = paste(series_key, collapse = ".")
       data$freq = sdmx_freq(data$freq)
-      data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
+      data[c("date", "value")] = parse_sdmx_obs(x, data$freq, ns)
 
       # some services return the last n observations newest first
       setorderv(as.data.table(data), "date")
@@ -120,7 +120,7 @@ sdmx_values = function(x, name, ns) {
   setNames(as.list(xml2::xml_attr(nodes, "value")), tolower(xml2::xml_attr(nodes, "id")))
 }
 
-sdmx_obs = function(x, freq, ns) {
+parse_sdmx_obs = function(x, freq, ns) {
   date = xml2::xml_find_all(x, "./generic:Obs[generic:ObsValue]/generic:ObsDimension", ns)
   value = xml2::xml_find_all(x, "./generic:Obs/generic:ObsValue", ns)
   list(

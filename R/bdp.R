@@ -220,7 +220,7 @@ parse_bdp_data = function(json) {
     key = rep(map_int(series, "id"), each = n_dates),
     value = bdp_cell_values(json$value, cells, "numeric"),
     title = rep(map_chr(series, "label"), each = n_dates),
-    freq = bdp_freq(dates)
+    freq = guess_bdp_freq(dates)
   ))
   if (!is.null(json$status)) {
     dt[, let(status = bdp_cell_values(json$status, cells, "character"))]
@@ -291,7 +291,7 @@ bdp_cell_values = function(x, cells, mode) {
   out
 }
 
-bdp_freq = function(dates) {
+guess_bdp_freq = function(dates) {
   if (length(dates) < 2L) {
     return(NA_character_)
   }

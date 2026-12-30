@@ -76,16 +76,16 @@ test_that("parse_date keeps weekly periods labelled with a calendar date", {
   expect_identical(parse_date(c("2026-08-19", "2026-08-26"), "weekly"), as.Date(c("2026-08-19", "2026-08-26")))
 })
 
-test_that("sdmx_metadata parses entries", {
+test_that("parse_sdmx_metadata parses entries", {
   body = xml2::read_xml(test_path("fixtures", "nob-metadata.xml"))
   entries = xml2::xml_find_all(body, "//str:Dataflow")
-  actual = sdmx_metadata(entries)
+  actual = parse_sdmx_metadata(entries)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), must.include = c("id", "name"))
   expect_choice("EXR", actual$id)
 })
 
-test_that("sdmx_metadata ignores names of nested codes", {
+test_that("parse_sdmx_metadata ignores names of nested codes", {
   xml = xml2::read_xml(
     '<str:Codelist id="CL_TEST"
       xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
@@ -95,7 +95,7 @@ test_that("sdmx_metadata ignores names of nested codes", {
       <str:Code id="B"><com:Name xml:lang="en">Beta</com:Name></str:Code>
     </str:Codelist>'
   )
-  actual = sdmx_metadata(xml)
+  actual = parse_sdmx_metadata(xml)
   expect_identical(actual, data.table(id = "CL_TEST", name = "Test codelist"))
 })
 
@@ -202,14 +202,14 @@ test_that("sdmx_values reads the series key and attributes", {
   expect_length(sdmx_values(x, "Missing", ns), 0L)
 })
 
-test_that("sdmx_obs reads dates and values", {
+test_that("parse_sdmx_obs reads dates and values", {
   xml = xml2::read_xml(test_path("fixtures", "nob-data.xml"))
   ns = xml2::xml_ns(xml)
   x = xml2::xml_find_first(xml, ".//generic:Series")
-  actual = sdmx_obs(x, "daily", ns)
+  actual = parse_sdmx_obs(x, "daily", ns)
   expect_identical(actual$date, as.Date(c("2026-08-20", "2026-08-21")))
   expect_double(actual$value, len = 2L, any.missing = FALSE)
-  expect_identical(sdmx_obs(x, NA_character_, ns)$date, c("2026-08-20", "2026-08-21"))
+  expect_identical(parse_sdmx_obs(x, NA_character_, ns)$date, c("2026-08-20", "2026-08-21"))
 })
 
 test_that("sdmx_error_body extracts the message from an SDMX error response", {

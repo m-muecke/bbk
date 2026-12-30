@@ -95,7 +95,7 @@ nob_metadata = function(type, id = NULL, lang = "en") {
   }
   xml = nob(resource)
   entries = xml2::xml_find_all(xml, meta$xpath)
-  sdmx_metadata(entries, lang)
+  parse_sdmx_metadata(entries, lang)
 }
 
 #' Fetch Norges Bank (NoB) dimensions
@@ -119,7 +119,7 @@ nob_dimension = function(id) {
   assert_string(id, min.chars = 1L)
   resource = paste("datastructure", "NB", toupper(id), sep = "/")
   xml = nob(resource)
-  sdmx_dimension(xml)
+  parse_sdmx_dimension(xml)
 }
 
 nob = function(resource, ..., accept = NULL) {

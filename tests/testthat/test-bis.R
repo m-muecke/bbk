@@ -164,10 +164,10 @@ test_that("bis_data returns rows from the live endpoint", {
   expect_names(names(x), must.include = c("date", "key", "value", "freq"))
 })
 
-test_that("sdmx_metadata works for bis", {
+test_that("parse_sdmx_metadata works for bis", {
   body = xml2::read_xml(test_path("fixtures", "bis-metadata.xml"))
   entries = xml2::xml_find_all(body, "//str:Dataflow")
-  actual = sdmx_metadata(entries)
+  actual = parse_sdmx_metadata(entries)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), must.include = c("id", "name"))
   expect_choice("WS_CBPOL", actual$id)

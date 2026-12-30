@@ -33,7 +33,7 @@ bcra_data = function(key, start_date = NULL, end_date = NULL) {
       hasta = end_date
     )
     json = req |>
-      bcra_pages(limit = 3000L) |>
+      req_perform_bcra_pages(limit = 3000L) |>
       resps_data(\(resp) resp_body_json(resp)$results[[1L]]$detalle)
     parse_bcra_data(json, x)
   })
@@ -54,7 +54,7 @@ bcra_data = function(key, start_date = NULL, end_date = NULL) {
 #' }
 bcra_series = function() {
   json = bcra_request("estadisticas/v4.0/monetarias") |>
-    bcra_pages(limit = 3000L) |>
+    req_perform_bcra_pages(limit = 3000L) |>
     resps_data(\(resp) resp_body_json(resp)$results)
   parse_bcra_series(json)
 }
@@ -111,7 +111,7 @@ bcra_fx_rates = function(currency = NULL, start_date = NULL, end_date = NULL) {
     fechahasta = end_date
   )
   json = req |>
-    bcra_pages(limit = 1000L) |>
+    req_perform_bcra_pages(limit = 1000L) |>
     resps_data(\(resp) resp_body_json(resp)$results)
   parse_bcra_fx_rates(json)
 }
@@ -197,7 +197,7 @@ bcra_request = function(path, ...) {
     req_error(body = bcra_error_body)
 }
 
-bcra_pages = function(req, limit) {
+req_perform_bcra_pages = function(req, limit) {
   req |>
     req_url_query(limit = limit) |>
     req_perform_pages(iterate_with_offset("offset", start = 0L, offset = limit, resp_pages = bcra_page_count))

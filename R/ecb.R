@@ -176,7 +176,7 @@ ecb_dimension = function(id) {
   assert_string(id, min.chars = 1L)
   resource = paste("datastructure", "ECB", toupper(id), sep = "/")
   xml = ecb(resource)
-  sdmx_dimension(xml)
+  parse_sdmx_dimension(xml)
 }
 
 parse_ecb_data = function(xml) {
@@ -191,7 +191,7 @@ parse_ecb_data = function(xml) {
       data = c(series_key, attrs)
       data$key = paste(series_key, collapse = ".")
       data$freq = sdmx_freq(data$freq)
-      data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
+      data[c("date", "value")] = parse_sdmx_obs(x, data$freq, ns)
       as.data.table(data)
     },
     .fill = TRUE
@@ -208,7 +208,7 @@ parse_ecb_fx_date = function(x) {
 }
 
 parse_ecb_metadata = function(entries) {
-  dt = sdmx_metadata(entries)
+  dt = parse_sdmx_metadata(entries)
   dt[, let(agency = xml2::xml_attr(entries, "agencyID"))]
   setcolorder(dt, c("agency", "id", "name"))
   dt[]

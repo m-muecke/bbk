@@ -35,7 +35,7 @@ cnb_fx_rates = function(date = NULL, year = NULL, lang = "EN") {
     return(parse_cnb_fx_rates(json))
   }
   dt = parse_cnb_fx_rates(cnb("exrates/daily-year", year = year))
-  cnb_fx_add_names(dt, lang)
+  add_cnb_fx_names(dt, lang)
 }
 
 #' Fetch Czech National Bank (CNB) PRIBOR rates
@@ -290,7 +290,7 @@ parse_cnb_fx_rates = function(json) {
   dt[, intersect(cols, names(dt)), with = FALSE]
 }
 
-cnb_fx_add_names = function(dt, lang) {
+add_cnb_fx_names = function(dt, lang) {
   if (nrow(dt) == 0L) {
     return(dt)
   }

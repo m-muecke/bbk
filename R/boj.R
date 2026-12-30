@@ -139,30 +139,15 @@ boj_freq = function(freq) {
 }
 
 parse_boj_metadata = function(series) {
-  if (length(series) == 0L) {
-    return(data.table(
-      code = character(),
-      name = character(),
-      unit = character(),
-      frequency = character(),
-      category = character()
-    ))
-  }
-
-  dt = map_dtr(series, function(x) {
-    code = x$SERIES_CODE
-    if (is.null(code) || !nzchar(code)) {
-      return()
-    }
-    data.table(
-      code = code,
-      name = x$NAME_OF_TIME_SERIES %||% x$NAME_OF_TIME_SERIES_J %||% NA_character_,
-      unit = x$UNIT %||% x$UNIT_J %||% NA_character_,
-      frequency = x$FREQUENCY %||% NA_character_,
-      category = x$CATEGORY %||% x$CATEGORY_J %||% NA_character_
-    )
-  })
-  dt[]
+  # the table headings are listed alongside the series, but without a code
+  series = series[map_lgl(series, \(x) !is.null(x$SERIES_CODE) && nzchar(x$SERIES_CODE))]
+  data.table(
+    code = map_chr(series, "SERIES_CODE"),
+    name = map_chr(series, \(x) x$NAME_OF_TIME_SERIES %||% x$NAME_OF_TIME_SERIES_J %||% NA_character_),
+    unit = map_chr(series, \(x) x$UNIT %||% x$UNIT_J %||% NA_character_),
+    frequency = pluck_chr(series, "FREQUENCY"),
+    category = map_chr(series, \(x) x$CATEGORY %||% x$CATEGORY_J %||% NA_character_)
+  )
 }
 
 boj = function(resource, ...) {

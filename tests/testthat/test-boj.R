@@ -81,6 +81,24 @@ test_that("parse_boj_metadata handles empty response", {
   expect_data_table(actual, nrows = 0L)
 })
 
+test_that("parse_boj_metadata drops the table headings", {
+  headings = list(list(SERIES_CODE = "", NAME_OF_TIME_SERIES = "Heading"), list(NAME_OF_TIME_SERIES = "Heading"))
+  expect_identical(parse_boj_metadata(headings), parse_boj_metadata(list()))
+})
+
+test_that("parse_boj_metadata falls back to the Japanese fields", {
+  series = list(SERIES_CODE = "A", NAME_OF_TIME_SERIES_J = "name", UNIT_J = "unit", CATEGORY_J = "category")
+  actual = parse_boj_metadata(list(series))
+  expected = data.table(
+    code = "A",
+    name = "name",
+    unit = "unit",
+    frequency = NA_character_,
+    category = "category"
+  )
+  expect_identical(actual, expected)
+})
+
 test_that("parse_boj_data handles weekly series", {
   series = list(
     SERIES_CODE = "A",

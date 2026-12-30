@@ -108,7 +108,7 @@ test_that("parse_bbk_data falls back to the untranslated attribute value", {
   expect_identical(actual$title, "Title")
 })
 
-test_that("tidy_bbk_attrs strips the prefixes and keeps one value per attribute", {
+test_that("clean_bbk_attrs strips the prefixes and keeps one value per attribute", {
   data = list(
     bbk_std_freq = "D",
     bbk_seis_item = "ZAR",
@@ -121,7 +121,7 @@ test_that("tidy_bbk_attrs strips the prefixes and keeps one value per attribute"
     bbk_comment_eng = NA_character_
   )
   expect_identical(
-    tidy_bbk_attrs(data),
+    clean_bbk_attrs(data),
     list(
       freq = "D",
       item = "ZAR",

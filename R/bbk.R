@@ -183,7 +183,7 @@ parse_bbk_data = function(xml) {
   dt = map_dtr(
     series,
     function(x) {
-      data = tidy_bbk_attrs(c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns)))
+      data = clean_bbk_attrs(c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns)))
       data$freq = sdmx_freq(data$time_format)
       data[c("date", "value")] = parse_sdmx_obs(x, data$freq, ns)
       as.data.table(data)
@@ -196,7 +196,7 @@ parse_bbk_data = function(xml) {
   dt[]
 }
 
-tidy_bbk_attrs = function(data) {
+clean_bbk_attrs = function(data) {
   nms = sub("^bbk_(seis_)?", "", names(data))
   names(data) = sub("^std_", "", nms)
   for (eng in grepv("_eng$", names(data))) {
@@ -266,8 +266,8 @@ parse_bbk_series = function(body, key) {
   dt[]
 }
 
-extract_bbk_metadata = function(string, pattern) {
-  x = grepv(pattern, string)
+extract_bbk_metadata = function(lines, pattern) {
+  x = grepv(pattern, lines)
   if (length(x) == 0L) {
     return(NA_character_)
   }

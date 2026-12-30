@@ -62,9 +62,9 @@ test_that("boc_obs returns one row per observed value", {
     list(d = "2024-01-03", FXEURCAD = list(v = "1.47"))
   )
   expected = data.table(
-    date = c("2024-01-02", "2024-01-02", "2024-01-03"),
+    date = as.Date(c("2024-01-02", "2024-01-02", "2024-01-03")),
     name = c("FXUSDCAD", "FXEURCAD", "FXEURCAD"),
-    value = c("1.33", "1.46", "1.47")
+    value = c(1.33, 1.46, 1.47)
   )
   expect_equal(boc_obs(observations), expected)
 })

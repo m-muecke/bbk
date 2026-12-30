@@ -145,21 +145,20 @@ boc_series_obs = function(name, start_date, end_date) {
   meta = map_dtr(json$seriesDetail, keep_scalars)
   meta[, let(name = names(json$seriesDetail))]
 
-  obs = boc_obs(json$observations)
-  obs = meta[obs, on = "name"]
-  value = NULL
-  obs[, let(date = as.Date(date), value = as.numeric(value))]
-  obs[]
+  meta[boc_obs(json$observations), on = "name"]
 }
 
 boc_obs = function(observations) {
   if (length(observations) == 0L) {
-    return(data.table(date = character(), name = character(), value = character()))
+    return(data.table(date = as.Date(character()), name = character(), value = numeric()))
   }
-  observations |>
+  value = NULL
+  dt = observations |>
     map_dtr(map, 1L, .fill = TRUE) |>
     setnames("d", "date") |>
     melt(id.vars = "date", variable.name = "name", value.name = "value", na.rm = TRUE, variable.factor = FALSE)
+  dt[, let(date = as.Date(date), value = as.numeric(value))]
+  dt[]
 }
 
 boc_group_obs = function(name = "FX_RATES_DAILY", start_date = NULL, end_date = NULL) {
@@ -171,8 +170,6 @@ boc_group_obs = function(name = "FX_RATES_DAILY", start_date = NULL, end_date = 
   setnames(meta, \(x) paste0("series_", x))
 
   obs = boc_obs(json$observations)
-  value = NULL
-  obs[, let(date = as.Date(date), value = as.numeric(value))]
   setnames(obs, "name", "series_name")
 
   obs = meta[obs, on = "series_name"]

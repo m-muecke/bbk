@@ -64,8 +64,8 @@ test_that("banxico_freq maps known and unknown codes", {
   expect_identical(banxico_freq("Otra"), "Otra")
 })
 
-test_that("banxico_as_numeric coerces N/E to NA", {
-  expect_identical(banxico_as_numeric(c("17.01", "N/E", "1,234.5")), c(17.01, NA, 1234.5))
+test_that("parse_banxico_number coerces N/E to NA", {
+  expect_identical(parse_banxico_number(c("17.01", "N/E", "1,234.5")), c(17.01, NA, 1234.5))
 })
 
 test_that("banxico_error_body returns detailed API errors", {

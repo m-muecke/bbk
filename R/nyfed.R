@@ -117,7 +117,7 @@ parse_nyfed_rates = function(json, rate = NULL) {
   }
   dt = json$refRates |>
     rbindlist(fill = TRUE) |>
-    setnames(nyfed_names) |>
+    setnames(clean_nyfed_names) |>
     setnames(
       c("effective_date", "type", "rate", "volume_in_billions"),
       c("date", "key", "value", "volume"),
@@ -125,7 +125,7 @@ parse_nyfed_rates = function(json, rate = NULL) {
     )
   dt[, let(date = as.Date(date, "%Y-%m-%d"))]
   cols = intersect(names(dt), names(empty)[map_lgl(empty, \(x) is.double(x) && !is.object(x))])
-  dt[, (cols) := map(.SD, nyfed_as_numeric), .SDcols = cols]
+  dt[, (cols) := map(.SD, parse_nyfed_number), .SDcols = cols]
   dt = fill_schema(dt, empty)
   setorderv(dt, c("date", "key"))
   dt[]
@@ -165,12 +165,12 @@ nyfed_rates_empty = function(rate = NULL) {
   dt[, cols, with = FALSE]
 }
 
-nyfed_names = function(x) {
+clean_nyfed_names = function(x) {
   sub("^percent_(?=.*(rate|percentile))", "", to_snake_case(x), perl = TRUE)
 }
 
 # the API marks missing numbers with "" or "NA"
-nyfed_as_numeric = function(x) {
+parse_nyfed_number = function(x) {
   if (is.character(x)) {
     x[x %in% c("", "NA")] = NA_character_
   }
@@ -189,7 +189,7 @@ parse_nyfed_repo = function(json) {
   ops = map_dtr(ops, keep_scalars, .fill = TRUE)
   details = rbindlist(unlist(details, recursive = FALSE), fill = TRUE)
   dt = cbind(ops[rep(seq_len(nrow(ops)), n)], details) |>
-    setnames(nyfed_names) |>
+    setnames(clean_nyfed_names) |>
     setnames(c("operation_date", "term_calender_days"), c("date", "term_days"))
   dt[, names(.SD) := map(.SD, as.Date, "%Y-%m-%d"), .SDcols = patterns("date$")]
   dt[, names(.SD) := map(.SD, as.numeric), .SDcols = patterns("amt|rate$|limit$")]
@@ -242,11 +242,11 @@ parse_nyfed_soma = function(json, type) {
   }
   dt = json |>
     rbindlist(fill = TRUE) |>
-    setnames(nyfed_names) |>
+    setnames(clean_nyfed_names) |>
     setnames("as_of_date", "date")
   dt[, names(.SD) := map(.SD, as.Date, "%Y-%m-%d"), .SDcols = patterns("date$")]
   cols = intersect(names(dt), names(empty)[map_lgl(empty, \(x) is.double(x) && !is.object(x))])
-  dt[, (cols) := map(.SD, nyfed_as_numeric), .SDcols = cols]
+  dt[, (cols) := map(.SD, parse_nyfed_number), .SDcols = cols]
   if ("is_aggregated" %in% names(dt)) {
     is_aggregated = NULL
     dt[, let(is_aggregated = is_aggregated %in% "Y")]

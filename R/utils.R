@@ -54,15 +54,6 @@ parse_iso_week = function(date) {
   week1 + (as.integer(sub("^\\d{4}\\D*", "", date)) - 1L) * 7L
 }
 
-extract_metadata = function(string, pattern) {
-  x = grepv(pattern, string)
-  if (length(x) == 0L) {
-    return(NA_character_)
-  }
-  fields = scan(text = x[[1L]], what = "", sep = ",", quote = "\"", quiet = TRUE, na.strings = character())
-  if (length(fields) < 2L) NA_character_ else fields[[2L]]
-}
-
 to_snake_case = function(x) {
   tolower(gsub("((?<=[a-z0-9])[A-Z]|(?!^)[A-Z](?=[a-z]))", "_\\1", x, perl = TRUE))
 }

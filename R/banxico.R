@@ -85,12 +85,12 @@ parse_banxico_data = function(json) {
     as.data.table(list(
       date = as.Date(map_chr(datos, "fecha"), "%d/%m/%Y"),
       key = s$idSerie,
-      value = banxico_as_numeric(map_chr(datos, "dato"))
+      value = parse_banxico_number(map_chr(datos, "dato"))
     ))
   })
 }
 
-banxico_as_numeric = function(x) {
+parse_banxico_number = function(x) {
   x[x == "N/E"] = NA_character_
   as.numeric(gsub(",", "", x, fixed = TRUE))
 }

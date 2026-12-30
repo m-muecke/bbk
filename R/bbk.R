@@ -183,7 +183,7 @@ parse_bbk_data = function(xml) {
   dt = map_dtr(
     series,
     function(x) {
-      data = bbk_attrs(c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns)))
+      data = tidy_bbk_attrs(c(sdmx_values(x, "SeriesKey", ns), sdmx_values(x, "Attributes", ns)))
       data$freq = sdmx_freq(data$time_format)
       data[c("date", "value")] = sdmx_obs(x, data$freq, ns)
       as.data.table(data)
@@ -196,7 +196,7 @@ parse_bbk_data = function(xml) {
   dt[]
 }
 
-bbk_attrs = function(data) {
+tidy_bbk_attrs = function(data) {
   nms = sub("^bbk_(seis_)?", "", names(data))
   names(data) = sub("^std_", "", nms)
   for (eng in grepv("_eng$", names(data))) {
@@ -237,16 +237,16 @@ parse_bbk_series = function(body, key) {
 
   metadata = lines[seq_len(data_start - 1L)]
   title = gsub("^[\",]+|[\",]+$", "", metadata[[2L]])
-  freq = extract_metadata(metadata, "^Time format code")
-  unit = extract_metadata(metadata, "^Unit \\(in english\\),")
+  freq = extract_bbk_metadata(metadata, "^Time format code")
+  unit = extract_bbk_metadata(metadata, "^Unit \\(in english\\),")
   if (is.na(unit)) {
-    unit = extract_metadata(metadata, "^unit,")
+    unit = extract_bbk_metadata(metadata, "^unit,")
   }
-  unit_mult = extract_metadata(metadata, "^unit multiplier,")
-  category = extract_metadata(metadata, "^category,")
-  last_update = extract_metadata(metadata, "^last update,")
-  comment = extract_metadata(metadata, "^Comment \\(in english\\),")
-  src = extract_metadata(metadata, "^Source \\(in english\\),")
+  unit_mult = extract_bbk_metadata(metadata, "^unit multiplier,")
+  category = extract_bbk_metadata(metadata, "^category,")
+  last_update = extract_bbk_metadata(metadata, "^last update,")
+  comment = extract_bbk_metadata(metadata, "^Comment \\(in english\\),")
+  src = extract_bbk_metadata(metadata, "^Source \\(in english\\),")
 
   freq = sdmx_freq(freq)
   dt[, let(
@@ -264,6 +264,15 @@ parse_bbk_series = function(body, key) {
   )]
   setcolorder(dt, col_order, skip_absent = TRUE)
   dt[]
+}
+
+extract_bbk_metadata = function(string, pattern) {
+  x = grepv(pattern, string)
+  if (length(x) == 0L) {
+    return(NA_character_)
+  }
+  fields = scan(text = x[[1L]], what = "", sep = ",", quote = "\"", quiet = TRUE, na.strings = character())
+  if (length(fields) < 2L) NA_character_ else fields[[2L]]
 }
 
 bbk_base_url = "https://api.statistiken.bundesbank.de/rest"

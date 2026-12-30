@@ -108,7 +108,7 @@ test_that("parse_bbk_data falls back to the untranslated attribute value", {
   expect_identical(actual$title, "Title")
 })
 
-test_that("bbk_attrs strips the prefixes and keeps one value per attribute", {
+test_that("tidy_bbk_attrs strips the prefixes and keeps one value per attribute", {
   data = list(
     bbk_std_freq = "D",
     bbk_seis_item = "ZAR",
@@ -121,7 +121,7 @@ test_that("bbk_attrs strips the prefixes and keeps one value per attribute", {
     bbk_comment_eng = NA_character_
   )
   expect_identical(
-    bbk_attrs(data),
+    tidy_bbk_attrs(data),
     list(
       freq = "D",
       item = "ZAR",
@@ -134,7 +134,7 @@ test_that("bbk_attrs strips the prefixes and keeps one value per attribute", {
   )
 })
 
-test_that("extract_metadata reads the whole csv field", {
+test_that("extract_bbk_metadata reads the whole csv field", {
   metadata = c(
     'Comment (in english),"The ECB publishes daily rates, which are calculated at 14.15.",',
     "unit,DKK,",
@@ -144,15 +144,15 @@ test_that("extract_metadata reads the whole csv field", {
     "lonely"
   )
   expect_identical(
-    extract_metadata(metadata, "^Comment \\(in english\\),"),
+    extract_bbk_metadata(metadata, "^Comment \\(in english\\),"),
     "The ECB publishes daily rates, which are calculated at 14.15."
   )
-  expect_identical(extract_metadata(metadata, "^unit,"), "DKK")
-  expect_identical(extract_metadata(metadata, "^category,"), "")
-  expect_identical(extract_metadata(metadata, "^note,"), "The bank's own rate")
-  expect_identical(extract_metadata(metadata, "^quoted,"), 'He said "hi", then left')
-  expect_identical(extract_metadata(metadata, "^lonely"), NA_character_)
-  expect_identical(extract_metadata(metadata, "^absent,"), NA_character_)
+  expect_identical(extract_bbk_metadata(metadata, "^unit,"), "DKK")
+  expect_identical(extract_bbk_metadata(metadata, "^category,"), "")
+  expect_identical(extract_bbk_metadata(metadata, "^note,"), "The bank's own rate")
+  expect_identical(extract_bbk_metadata(metadata, "^quoted,"), 'He said "hi", then left')
+  expect_identical(extract_bbk_metadata(metadata, "^lonely"), NA_character_)
+  expect_identical(extract_bbk_metadata(metadata, "^absent,"), NA_character_)
 })
 
 test_that("parse_bbk_series works", {

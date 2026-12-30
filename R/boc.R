@@ -108,7 +108,7 @@ boc_metadata = function(group_name = NULL, series_name = NULL) {
   assert_string(group_name, min.chars = 1L, null.ok = TRUE)
   assert_string(series_name, min.chars = 1L, null.ok = TRUE)
   assert_one_of(group_name, series_name)
-  if (is.null(group_name)) boc_details_series(series_name) else boc_details_group(group_name)
+  if (is.null(group_name)) boc_series_details(series_name) else boc_group_details(group_name)
 }
 
 #' Fetch Bank of Canada (BoC) available series or group
@@ -200,12 +200,12 @@ parse_boc_fx_rates = function(json) {
   dt[]
 }
 
-boc_details_series = function(name) {
+boc_series_details = function(name) {
   json = boc("series", name)
   setDT(keep_scalars(json$seriesDetails))
 }
 
-boc_details_group = function(name) {
+boc_group_details = function(name) {
   json = boc("groups", name)
   grp = json$groupDetail
   meta = setDT(keep_scalars(grp))

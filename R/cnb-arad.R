@@ -66,8 +66,8 @@ cnb_data = function(
     set_id = set_id,
     base_id = base_id,
     selection_id = selection_id,
-    period_from = cnb_arad_period(start_period),
-    period_to = cnb_arad_period(end_period),
+    period_from = format_cnb_arad_date(start_period),
+    period_to = format_cnb_arad_date(end_period),
     snapshot_id_list = snapshot_id %&&% paste(snapshot_id, collapse = ",")
   )
   parse_cnb_data(dt)
@@ -185,7 +185,7 @@ cnb_arad_scope = function(indicator_id, set_id, base_id, selection_id) {
   indicator_id %&&% paste(indicator_id, collapse = ",")
 }
 
-cnb_arad_period = function(date) {
+format_cnb_arad_date = function(date) {
   date %&&% format(date, "%Y%m%d")
 }
 

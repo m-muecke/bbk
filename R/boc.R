@@ -31,7 +31,7 @@
 boc_data = function(group_name = NULL, series_name = NULL, start_date = NULL, end_date = NULL) {
   assert_string(group_name, min.chars = 1L, null.ok = TRUE)
   assert_character(series_name, min.chars = 1L, min.len = 1L, any.missing = FALSE, null.ok = TRUE)
-  assert_one_of(group_name, series_name)
+  assert_exactly_one(group_name, series_name)
   start_date = assert_dateish(start_date, null.ok = TRUE)
   end_date = assert_dateish(end_date, null.ok = TRUE)
   if (is.null(group_name)) {
@@ -107,7 +107,7 @@ boc_fx_rates = function(start_date = NULL, end_date = NULL, limit = NULL, skip =
 boc_metadata = function(group_name = NULL, series_name = NULL) {
   assert_string(group_name, min.chars = 1L, null.ok = TRUE)
   assert_string(series_name, min.chars = 1L, null.ok = TRUE)
-  assert_one_of(group_name, series_name)
+  assert_exactly_one(group_name, series_name)
   if (is.null(group_name)) boc_series_details(series_name) else boc_group_details(group_name)
 }
 

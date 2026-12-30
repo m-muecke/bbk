@@ -50,7 +50,7 @@ boi_data = function(
   resource = sdmx_data_resource(flow_ref, key)
   xml = boi(
     resource,
-    accept = sdmx_generic_data,
+    accept = sdmx_generic_type,
     startPeriod = start_period,
     endPeriod = end_period,
     firstNObservations = first_n,

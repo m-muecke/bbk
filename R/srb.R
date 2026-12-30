@@ -292,7 +292,7 @@ parse_srb_calendar = function(json) {
 
 parse_srb_swestr = function(json, series) {
   if (length(json) == 0L) {
-    return(srb_swestr_empty(series))
+    return(empty_srb_swestr(series))
   }
   value = publication_time = alternative_calculation_reason = start_date = NULL
   dt = json |>
@@ -312,11 +312,11 @@ parse_srb_swestr = function(json, series) {
   } else if (series != "SWESTRINDEX") {
     dt[, let(start_date = as.Date(start_date))]
   }
-  setcolorder(dt, names(srb_swestr_empty(series)))
+  setcolorder(dt, names(empty_srb_swestr(series)))
   dt[]
 }
 
-srb_swestr_empty = function(series) {
+empty_srb_swestr = function(series) {
   dt = as.data.table(list(date = as.Date(character()), key = character(), value = numeric()))
   if (series == "SWESTR") {
     dt[, let(

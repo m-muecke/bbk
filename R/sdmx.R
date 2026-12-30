@@ -1,4 +1,4 @@
-sdmx_generic_data = "application/vnd.sdmx.genericdata+xml;version=2.1"
+sdmx_generic_type = "application/vnd.sdmx.genericdata+xml;version=2.1"
 
 sdmx_request = function(base_url, resource, ..., accept = NULL, error_body = sdmx_error_body) {
   base_request(base_url) |>

@@ -65,11 +65,11 @@ test_that("parse_nyfed_rates returns the columns of the rate", {
   rec = list(effectiveDate = "2024-01-02", type = "EFFR", percentRate = 5.33)
   actual = parse_nyfed_rates(list(refRates = list(rec)), "EFFR")
   expect_data_table(actual, nrows = 1L)
-  expect_identical(lapply(actual, class), lapply(nyfed_rates_empty("EFFR"), class))
+  expect_identical(lapply(actual, class), lapply(empty_nyfed_rates("EFFR"), class))
   expect_identical(actual$target_rate_from, NA_real_)
 
   expect_names(
-    names(nyfed_rates_empty("SOFR")),
+    names(empty_nyfed_rates("SOFR")),
     identical.to = c(
       "date",
       "key",
@@ -84,11 +84,11 @@ test_that("parse_nyfed_rates returns the columns of the rate", {
     )
   )
   expect_names(
-    names(nyfed_rates_empty("SOFRAI")),
+    names(empty_nyfed_rates("SOFRAI")),
     identical.to = c("date", "key", "average30day", "average90day", "average180day", "index", "revision_indicator")
   )
   expect_names(
-    names(nyfed_rates_empty("EFFR")),
+    names(empty_nyfed_rates("EFFR")),
     must.include = c("value", "target_rate_from", "std_deviation"),
     disjunct.from = "index"
   )
@@ -266,7 +266,7 @@ test_that("parse_nyfed_soma handles empty response", {
 test_that("parse_nyfed_soma returns the agency columns for agency debt alone", {
   rec = list(asOfDate = "2003-07-09", cusip = "31359MEY5", parValue = "10000000")
   actual = parse_nyfed_soma(list(rec), "agency")
-  expect_identical(lapply(actual, class), lapply(nyfed_soma_empty("agency"), class))
+  expect_identical(lapply(actual, class), lapply(empty_nyfed_soma("agency"), class))
   expect_identical(actual$is_aggregated, NA)
 })
 

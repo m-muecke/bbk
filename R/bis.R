@@ -61,7 +61,7 @@ bis_data = function(
   resource = sdmx_data_resource(flow, key)
   xml = bis(
     resource,
-    accept = sdmx_generic_data,
+    accept = sdmx_generic_type,
     startPeriod = start_period,
     endPeriod = end_period,
     firstNObservations = first_n,

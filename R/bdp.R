@@ -203,7 +203,7 @@ parse_bdp_data = function(json) {
   n_dates = length(dates)
   n_series = length(series)
   if (n_dates == 0L || n_series == 0L) {
-    return(bdp_data_empty())
+    return(empty_bdp_data())
   }
 
   dims = as.character(unlist(json$id, use.names = FALSE))
@@ -246,7 +246,7 @@ bdp_category_ids = function(dimension) {
   }
 }
 
-bdp_data_empty = function() {
+empty_bdp_data = function() {
   as.data.table(list(
     date = as.Date(character()),
     key = integer(),

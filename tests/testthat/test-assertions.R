@@ -20,12 +20,12 @@ test_that("assert_dateish rejects impossible dates", {
   expect_snapshot(assert_dateish(end_date, null.ok = TRUE), error = TRUE)
 })
 
-test_that("assert_one_of requires exactly one non-NULL argument", {
+test_that("assert_exactly_one requires exactly one non-NULL argument", {
   w = 1L
   x = 2L
   y = NULL
   z = NULL
-  expect_null(assert_one_of(w, y, z))
-  expect_snapshot(assert_one_of(y, z), error = TRUE)
-  expect_snapshot(assert_one_of(w, x, y), error = TRUE)
+  expect_null(assert_exactly_one(w, y, z))
+  expect_snapshot(assert_exactly_one(y, z), error = TRUE)
+  expect_snapshot(assert_exactly_one(w, x, y), error = TRUE)
 })

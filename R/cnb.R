@@ -128,7 +128,7 @@ cnb_fx_other_rates = function(year_month = NULL, year = NULL, lang = "EN") {
   assert_string(year_month, pattern = "^\\d{4}-(0[1-9]|1[0-2])$", null.ok = TRUE)
   year = assert_count(year, positive = TRUE, null.ok = TRUE, coerce = TRUE)
   assert_choice(lang, c("EN", "CZ"))
-  assert_one_of(year_month, year)
+  assert_exactly_one(year_month, year)
 
   resource = if (is.null(year)) "fxrates/daily-month" else "fxrates/daily-year"
   json = cnb(resource, yearMonth = year_month, year = year, lang = lang)

@@ -57,7 +57,7 @@ cnb_data = function(
   end_period = assert_dateish(end_period, null.ok = TRUE)
   assert_character(snapshot_id, min.chars = 1L, min.len = 1L, any.missing = FALSE, null.ok = TRUE)
   assert_string(api_key, min.chars = 1L)
-  assert_one_of(indicator_id, set_id, base_id, selection_id)
+  assert_exactly_one(indicator_id, set_id, base_id, selection_id)
 
   dt = cnb_arad(
     "data",
@@ -210,7 +210,7 @@ cnb_arad_metadata = function(resource, indicator_id, set_id, base_id, selection_
   assert_string(selection_id, min.chars = 1L, null.ok = TRUE)
   assert_choice(lang, c("en", "cs"))
   assert_string(api_key, min.chars = 1L)
-  assert_one_of(indicator_id, set_id, base_id, selection_id)
+  assert_exactly_one(indicator_id, set_id, base_id, selection_id)
 
   cnb_arad(
     resource,

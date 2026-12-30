@@ -75,7 +75,7 @@ assert_paired = function(x, y) {
   }
 }
 
-assert_one_of = function(...) {
+assert_exactly_one = function(...) {
   if (sum(!map_lgl(list(...), is.null)) != 1L) {
     nms = sprintf("`%s`", map_chr(as.list(substitute(list(...)))[-1L], deparse))
     n = length(nms)

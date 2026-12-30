@@ -111,7 +111,7 @@ nyfed_soma = function(type = "summary", date = NULL) {
 }
 
 parse_nyfed_rates = function(json, rate = NULL) {
-  empty = nyfed_rates_empty(rate)
+  empty = empty_nyfed_rates(rate)
   if (length(json$refRates) == 0L) {
     return(empty)
   }
@@ -131,7 +131,7 @@ parse_nyfed_rates = function(json, rate = NULL) {
   dt[]
 }
 
-nyfed_rates_empty = function(rate = NULL) {
+empty_nyfed_rates = function(rate = NULL) {
   dt = as.data.table(list(
     date = as.Date(character()),
     key = character(),
@@ -181,7 +181,7 @@ parse_nyfed_repo = function(json) {
   ops = json$repo$operations
   details = map(ops, "details")
   n = lengths(details)
-  empty = nyfed_repo_empty()
+  empty = empty_nyfed_repo()
   if (sum(n) == 0L) {
     return(empty)
   }
@@ -199,7 +199,7 @@ parse_nyfed_repo = function(json) {
   dt[]
 }
 
-nyfed_repo_empty = function() {
+empty_nyfed_repo = function() {
   data.table(
     date = as.Date(character()),
     operation_id = character(),
@@ -236,7 +236,7 @@ nyfed_repo_empty = function() {
 }
 
 parse_nyfed_soma = function(json, type) {
-  empty = nyfed_soma_empty(type)
+  empty = empty_nyfed_soma(type)
   if (length(json) == 0L) {
     return(empty)
   }
@@ -256,7 +256,7 @@ parse_nyfed_soma = function(json, type) {
   dt[]
 }
 
-nyfed_soma_empty = function(type) {
+empty_nyfed_soma = function(type) {
   if (type == "summary") {
     return(data.table(
       date = as.Date(character()),

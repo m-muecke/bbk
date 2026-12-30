@@ -304,16 +304,12 @@ cnb_fx_add_names = function(dt, lang) {
 }
 
 parse_cnb_pribor = function(json) {
-  if (length(json$pribs) == 0L) {
-    return(data.table(date = as.Date(character()), period = character(), pribor = numeric()))
-  }
-
-  dt = json$pribs |>
-    map_dtr(keep_scalars, .fill = TRUE) |>
-    setnames(to_snake_case) |>
-    setnames("valid_for", "date")
-  dt[, let(date = as.Date(date))]
-  dt[, c("date", "period", "pribor")]
+  recs = json$pribs
+  data.table(
+    date = as.Date(map_chr(recs, "validFor")),
+    period = map_chr(recs, "period"),
+    pribor = pluck_dbl(recs, "pribor")
+  )
 }
 
 parse_cnb_czeonia = function(json) {
@@ -321,15 +317,11 @@ parse_cnb_czeonia = function(json) {
   if (!is.null(recs$rate)) {
     recs = list(recs)
   }
-  if (length(recs) == 0L) {
-    return(data.table(date = as.Date(character()), czeonia = numeric(), volume = integer()))
-  }
-
-  dt = recs |>
-    map_dtr(keep_scalars, .fill = TRUE) |>
-    setnames(c("validFor", "rate", "volumeInCZKmio"), c("date", "czeonia", "volume"), skip_absent = TRUE)
-  dt[, let(date = as.Date(date))]
-  dt[, intersect(c("date", "czeonia", "volume"), names(dt)), with = FALSE]
+  data.table(
+    date = as.Date(map_chr(recs, "validFor")),
+    czeonia = pluck_dbl(recs, "rate"),
+    volume = pluck_int(recs, "volumeInCZKmio")
+  )
 }
 
 parse_cnb_fx_averages = function(json, type) {

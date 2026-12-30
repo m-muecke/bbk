@@ -219,18 +219,11 @@ srb_forecasts = function(series, policy_round = NULL) {
 }
 
 parse_srb_data = function(json, series) {
-  if (length(json) == 0L) {
-    return(as.data.table(list(date = as.Date(character()), key = character(), value = numeric())))
-  }
-  value = NULL
-  dt = rbindlist(json)
-  dt[, let(
-    date = as.Date(date),
+  as.data.table(list(
+    date = as.Date(map_chr(json, "date")),
     key = toupper(series),
-    value = as.numeric(value)
-  )]
-  setcolorder(dt, c("date", "key", "value"))
-  dt[]
+    value = pluck_dbl(json, "value")
+  ))
 }
 
 parse_srb_series = function(json) {
@@ -287,20 +280,14 @@ parse_srb_forecast_series = function(json) {
 }
 
 parse_srb_calendar = function(json) {
-  if (length(json) == 0L) {
-    return(data.table(
-      calendar_date = as.Date(character()),
-      swedish_bankday = logical(),
-      week_year = integer(),
-      week_number = integer(),
-      quarter_number = integer(),
-      ultimo = logical()
-    ))
-  }
-  dt = setnames(rbindlist(json), to_snake_case)
-  calendar_date = NULL
-  dt[, let(calendar_date = as.Date(calendar_date))]
-  dt[]
+  data.table(
+    calendar_date = as.Date(map_chr(json, "calendarDate")),
+    swedish_bankday = map_lgl(json, "swedishBankday"),
+    week_year = map_int(json, "weekYear"),
+    week_number = map_int(json, "weekNumber"),
+    quarter_number = map_int(json, "quarterNumber"),
+    ultimo = map_lgl(json, "ultimo")
+  )
 }
 
 parse_srb_swestr = function(json, series) {

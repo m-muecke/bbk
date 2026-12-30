@@ -142,7 +142,7 @@ parse_bdf_data = function(dt) {
 
 # the CSV export doubles the quotes of the JSON it embeds
 parse_bdf_json = function(x) {
-  map(gsub('""', '"', x, fixed = TRUE), jsonlite::fromJSON)
+  map(gsub('""', '"', x, fixed = TRUE), jsonlite::parse_json)
 }
 
 parse_bdf_dataset = function(dt) {

@@ -8,7 +8,7 @@ test_that("nyfed_rates input validation works", {
 })
 
 test_that("parse_nyfed_rates works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "nyfed-rates.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "nyfed-rates.json"))
   actual = parse_nyfed_rates(json)
   expect_data_table(actual, nrows = 10L)
   expect_names(
@@ -55,7 +55,7 @@ test_that("parse_nyfed_rates keeps fields outside its columns as they are", {
 })
 
 test_that("parse_nyfed_rates handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "nyfed-rates.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "nyfed-rates.json"))
   actual = parse_nyfed_rates(list(refRates = list()))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_nyfed_rates(json), class))
@@ -125,7 +125,7 @@ test_that("nyfed_repo input validation works", {
 })
 
 test_that("parse_nyfed_repo works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "nyfed-repo.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "nyfed-repo.json"))
   actual = parse_nyfed_repo(json)
   expect_data_table(actual, nrows = 7L)
   expect_names(
@@ -171,7 +171,7 @@ test_that("parse_nyfed_repo works", {
 })
 
 test_that("parse_nyfed_repo handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "nyfed-repo.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "nyfed-repo.json"))
   actual = parse_nyfed_repo(list(repo = list(operations = list())))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_nyfed_repo(json), class))
@@ -198,7 +198,7 @@ test_that("nyfed_soma input validation works", {
 })
 
 test_that("parse_nyfed_soma works for the summary", {
-  json = jsonlite::fromJSON(test_path("fixtures", "nyfed-soma-summary.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "nyfed-soma-summary.json"))
   actual = parse_nyfed_soma(json$soma$summary, "summary")
   expect_names(
     names(actual),
@@ -222,7 +222,7 @@ test_that("parse_nyfed_soma works for the summary", {
 })
 
 test_that("parse_nyfed_soma works for Treasury holdings", {
-  json = jsonlite::fromJSON(test_path("fixtures", "nyfed-soma-treasury.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "nyfed-soma-treasury.json"))
   actual = parse_nyfed_soma(json$soma$holdings, "treasury")
   expect_data_table(actual, nrows = 2L)
   expect_set_equal(actual$date, as.Date("2026-12-09"))
@@ -234,7 +234,7 @@ test_that("parse_nyfed_soma works for Treasury holdings", {
 })
 
 test_that("parse_nyfed_soma works for agency holdings", {
-  json = jsonlite::fromJSON(test_path("fixtures", "nyfed-soma-agency.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "nyfed-soma-agency.json"))
   actual = parse_nyfed_soma(json$soma$holdings, "agency")
   expect_data_table(actual, nrows = 4L)
   expect_identical(actual$security_type, c("Agency Debts", "MBS", "MBS", "CMBS"))
@@ -256,7 +256,7 @@ test_that("parse_nyfed_soma handles empty response", {
   fixtures = c(summary = "summary", treasury = "holdings", agency = "holdings")
   for (type in names(fixtures)) {
     file = sprintf("nyfed-soma-%s.json", type)
-    json = jsonlite::fromJSON(test_path("fixtures", file), simplifyVector = FALSE)
+    json = jsonlite::read_json(test_path("fixtures", file))
     actual = parse_nyfed_soma(list(), type)
     expect_data_table(actual, nrows = 0L)
     expect_identical(lapply(actual, class), lapply(parse_nyfed_soma(json$soma[[fixtures[[type]]]], type), class))

@@ -20,7 +20,7 @@ test_that("boj_data input validation works", {
 })
 
 test_that("parse_boj_data works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "boj-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "boj-data.json"))
   actual = parse_boj_data(json$RESULTSET)
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -68,7 +68,7 @@ test_that("boj_metadata input validation works", {
 })
 
 test_that("parse_boj_metadata works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "boj-metadata.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "boj-metadata.json"))
   actual = parse_boj_metadata(json$RESULTSET)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), must.include = c("code", "name", "unit", "frequency", "category"))

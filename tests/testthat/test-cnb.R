@@ -142,7 +142,7 @@ test_that("cnb_fx_averages input validation works", {
 })
 
 test_that("parse_cnb_fx_averages works for monthly averages", {
-  json = jsonlite::fromJSON(test_path("fixtures", "cnb-fx-averages.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "cnb-fx-averages.json"))
   actual = parse_cnb_fx_averages(json, "monthly")
   expect_names(
     names(actual),
@@ -157,7 +157,7 @@ test_that("parse_cnb_fx_averages works for monthly averages", {
 
 test_that("parse_cnb_fx_averages dates quarters at their start and cumulative periods at their end", {
   file = test_path("fixtures", "cnb-fx-averages-quarterly.json")
-  actual = parse_cnb_fx_averages(jsonlite::fromJSON(file, simplifyVector = FALSE), "quarterly")
+  actual = parse_cnb_fx_averages(jsonlite::read_json(file), "quarterly")
   expect_identical(
     actual$date,
     as.Date(c("2025-01-01", "2025-04-01", "2025-07-01", "2025-10-01"))
@@ -166,13 +166,13 @@ test_that("parse_cnb_fx_averages dates quarters at their start and cumulative pe
   expect_identical(actual$rate[[1L]], 25.082)
 
   file = test_path("fixtures", "cnb-fx-averages-cumulative.json")
-  actual = parse_cnb_fx_averages(jsonlite::fromJSON(file, simplifyVector = FALSE), "cumulative")
+  actual = parse_cnb_fx_averages(jsonlite::read_json(file), "cumulative")
   expect_identical(actual$date, as.Date(c("2025-01-01", "2025-02-01", "2025-12-01")))
   expect_identical(actual$period, c("JAN", "JAN_TO_FEB", "JAN_TO_DEC"))
 })
 
 test_that("parse_cnb_fx_averages handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "cnb-fx-averages.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "cnb-fx-averages.json"))
   actual = parse_cnb_fx_averages(list(averages = list()), "monthly")
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_cnb_fx_averages(json, "monthly"), class))
@@ -190,7 +190,7 @@ test_that("cnb_fx_forwards, cnb_omo, and cnb_skd input validation works", {
 })
 
 test_that("parse_cnb_fx_forwards works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "cnb-fx-forwards.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "cnb-fx-forwards.json"))
   actual = parse_cnb_fx_forwards(json)
   expect_names(names(actual), identical.to = c("date", "currency_pair", "maturity", "forward_points"))
   expect_set_equal(actual$date, as.Date("2026-12-10"))
@@ -200,7 +200,7 @@ test_that("parse_cnb_fx_forwards works", {
 })
 
 test_that("parse_cnb_fx_forwards handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "cnb-fx-forwards.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "cnb-fx-forwards.json"))
   actual = parse_cnb_fx_forwards(list(forwardPoints = list()))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_cnb_fx_forwards(json), class))
@@ -227,7 +227,7 @@ test_that("cnb_fx_forwards with year drops the fixing that precedes the year", {
 })
 
 test_that("parse_cnb_omo works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "cnb-omo.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "cnb-omo.json"))
   actual = parse_cnb_omo(json)
   expect_data_table(actual, nrows = 4L, ncols = 17L)
   expect_names(
@@ -259,7 +259,7 @@ test_that("parse_cnb_omo works", {
 })
 
 test_that("parse_cnb_omo handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "cnb-omo.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "cnb-omo.json"))
   actual = parse_cnb_omo(list(operations = list()))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_cnb_omo(json), class))
@@ -277,7 +277,7 @@ test_that("parse_cnb_omo handles operations without rates and volumes", {
 })
 
 test_that("parse_cnb_skd works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "cnb-skd.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "cnb-skd.json"))
   actual = parse_cnb_skd(json)
   expect_names(
     names(actual),
@@ -301,7 +301,7 @@ test_that("parse_cnb_skd works", {
 })
 
 test_that("parse_cnb_skd handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "cnb-skd.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "cnb-skd.json"))
   actual = parse_cnb_skd(list(skds = list()))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_cnb_skd(json), class))

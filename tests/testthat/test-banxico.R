@@ -20,7 +20,7 @@ test_that("banxico_data requires both or neither date", {
 })
 
 test_that("parse_banxico_data works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "banxico-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "banxico-data.json"))
   actual = parse_banxico_data(json)
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -42,7 +42,7 @@ test_that("banxico_metadata input validation works", {
 })
 
 test_that("parse_banxico_metadata works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "banxico-metadata.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "banxico-metadata.json"))
   actual = parse_banxico_metadata(json)
   expect_data_table(actual, nrows = 1L)
   expect_names(names(actual), permutation.of = c("id", "title", "freq", "unit", "start", "end"))
@@ -53,7 +53,7 @@ test_that("parse_banxico_metadata works", {
 })
 
 test_that("parse_banxico_metadata handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "banxico-metadata.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "banxico-metadata.json"))
   actual = parse_banxico_metadata(list(bmx = list(series = list())))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_banxico_metadata(json), class))

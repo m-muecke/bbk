@@ -14,7 +14,7 @@ test_that("bcb_data input validation works", {
 })
 
 test_that("parse_bcb_data works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-data.json"))
   actual = parse_bcb_data(json, 1L)
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -43,7 +43,7 @@ test_that("bcb_fx_rates requires three-character currency codes", {
 })
 
 test_that("parse_bcb_fx_rates works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-fx-rates.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-fx-rates.json"))
   actual = parse_bcb_fx_rates(json, "USD")
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -54,14 +54,14 @@ test_that("parse_bcb_fx_rates works", {
 })
 
 test_that("parse_bcb_fx_rates handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-fx-rates.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-fx-rates.json"))
   actual = parse_bcb_fx_rates(list(value = list()), "USD")
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_bcb_fx_rates(json, "USD"), class))
 })
 
 test_that("parse_bcb_currencies works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-currencies.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-currencies.json"))
   actual = parse_bcb_currencies(json)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), permutation.of = c("code", "name", "type"))
@@ -77,7 +77,7 @@ test_that("bcb_expectations input validation works", {
 })
 
 test_that("parse_bcb_expectations works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-expectations.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-expectations.json"))
   actual = parse_bcb_expectations(json)
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -103,7 +103,7 @@ test_that("parse_bcb_expectations works", {
 })
 
 test_that("parse_bcb_expectations handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-expectations.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-expectations.json"))
   actual = parse_bcb_expectations(list(value = list()))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_bcb_expectations(json), class))
@@ -118,7 +118,7 @@ test_that("bcb_top5 input validation works", {
 })
 
 test_that("parse_bcb_top5 works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-top5.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-top5.json"))
   actual = parse_bcb_top5(json)
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -131,7 +131,7 @@ test_that("parse_bcb_top5 works", {
 })
 
 test_that("parse_bcb_top5 handles the Selic resource's lower-case schema", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-top5-selic.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-top5-selic.json"))
   actual = parse_bcb_top5(json)
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -149,7 +149,7 @@ test_that("parse_bcb_top5 handles a missing mean or median", {
 })
 
 test_that("parse_bcb_top5 handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-top5.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-top5.json"))
   actual = parse_bcb_top5(list(value = list()))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_bcb_top5(json), class))
@@ -164,7 +164,7 @@ test_that("bcb_inflation input validation works", {
 })
 
 test_that("parse_bcb_inflation works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-inflation.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-inflation.json"))
   actual = parse_bcb_inflation(json)
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -178,7 +178,7 @@ test_that("parse_bcb_inflation works", {
 })
 
 test_that("parse_bcb_inflation handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-inflation.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-inflation.json"))
   actual = parse_bcb_inflation(list(value = list()))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_bcb_inflation(json), class))
@@ -190,7 +190,7 @@ test_that("bcb_selic input validation works", {
 })
 
 test_that("parse_bcb_selic works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-selic.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-selic.json"))
   actual = parse_bcb_selic(json)
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -203,7 +203,7 @@ test_that("parse_bcb_selic works", {
 })
 
 test_that("parse_bcb_selic handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcb-selic.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcb-selic.json"))
   actual = parse_bcb_selic(list(value = list()))
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_bcb_selic(json), class))

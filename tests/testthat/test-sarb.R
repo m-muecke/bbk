@@ -9,7 +9,7 @@ test_that("sarb_data input validation works", {
 })
 
 test_that("parse_sarb_data works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-data.json"))
   actual = parse_sarb_data(json, "MMRD002A")
   expect_names(names(actual), identical.to = c("date", "key", "value", "title", "description"))
   expect_identical(actual$date, as.Date(c("2024-01-02", "2024-01-03", "2024-01-04")))
@@ -19,7 +19,7 @@ test_that("parse_sarb_data works", {
 })
 
 test_that("parse_sarb_data handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-data.json"))
   actual = parse_sarb_data(list(), "MMRD002A")
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_sarb_data(json, "MMRD002A"), class))
@@ -57,7 +57,7 @@ test_that("sarb_rates input validation works", {
 })
 
 test_that("parse_sarb_rates works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-rates.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-rates.json"))
   actual = parse_sarb_rates(json)
   expect_names(names(actual), identical.to = c("date", "key", "value", "title", "section"))
   expect_identical(actual$date, as.Date(c("2026-11-30", "2026-09-30", "2026-10-31")))
@@ -67,7 +67,7 @@ test_that("parse_sarb_rates works", {
 })
 
 test_that("parse_sarb_rates handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-rates.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-rates.json"))
   actual = parse_sarb_rates(list())
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_sarb_rates(json), class))
@@ -96,7 +96,7 @@ test_that("sarb_indicators input validation works", {
 })
 
 test_that("parse_sarb_indicators works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-indicators.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-indicators.json"))
   actual = parse_sarb_indicators(json)
   expect_names(names(actual), identical.to = c("date", "key", "value", "title", "section", "unit", "source"))
   expect_data_table(actual, nrows = 4L)
@@ -122,14 +122,14 @@ test_that("parse_sarb_indicators handles indicators without a unit or source", {
 })
 
 test_that("parse_sarb_indicators handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-indicators.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-indicators.json"))
   actual = parse_sarb_indicators(list())
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_sarb_indicators(json), class))
 })
 
 test_that("parse_sarb_releases works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-releases.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-releases.json"))
   actual = parse_sarb_releases(json)
   expect_names(names(actual), identical.to = c("type", "title", "date", "updated"))
   expect_identical(actual$type, c("MRDMA", "MRDBM", "MRDIE", "CDACSQ"))
@@ -139,7 +139,7 @@ test_that("parse_sarb_releases works", {
 })
 
 test_that("parse_sarb_releases handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-releases.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-releases.json"))
   actual = parse_sarb_releases(list())
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_sarb_releases(json), class))
@@ -153,7 +153,7 @@ test_that("sarb_release_data input validation works", {
 })
 
 test_that("parse_sarb_release_data works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-release-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-release-data.json"))
   actual = parse_sarb_release_data(json)
   expect_names(names(actual), identical.to = c("date", "key", "value", "title", "section", "description"))
   expect_data_table(actual, nrows = 5L)
@@ -168,7 +168,7 @@ test_that("parse_sarb_release_data works", {
 })
 
 test_that("parse_sarb_release_data handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "sarb-release-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "sarb-release-data.json"))
   actual = parse_sarb_release_data(list())
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_sarb_release_data(json), class))

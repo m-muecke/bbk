@@ -10,7 +10,7 @@ test_that("bcra_data input validation works", {
 })
 
 test_that("parse_bcra_data works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcra-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcra-data.json"))
   actual = parse_bcra_data(json$results[[1L]]$detalle, 1L)
   expect_names(names(actual), identical.to = c("date", "key", "value"))
   expect_identical(actual$date, as.Date(c("2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-09")))
@@ -19,7 +19,7 @@ test_that("parse_bcra_data works", {
 })
 
 test_that("parse_bcra_data handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcra-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcra-data.json"))
   actual = parse_bcra_data(list(), 1L)
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_bcra_data(json$results[[1L]]$detalle, 1L), class))
@@ -83,7 +83,7 @@ test_that("bcra_error_body reads the messages of the API", {
 })
 
 test_that("parse_bcra_series works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcra-series.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcra-series.json"))
   actual = parse_bcra_series(json$results)
   expect_names(
     names(actual),
@@ -109,7 +109,7 @@ test_that("parse_bcra_series works", {
 })
 
 test_that("parse_bcra_series handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcra-series.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcra-series.json"))
   actual = parse_bcra_series(list())
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_bcra_series(json$results), class))
@@ -125,7 +125,7 @@ test_that("bcra_fx_rates input validation works", {
 })
 
 test_that("parse_bcra_fx_rates works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcra-fx-rates.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcra-fx-rates.json"))
   actual = parse_bcra_fx_rates(json$results)
   expect_names(names(actual), identical.to = c("date", "currency", "name", "rate", "usd_rate"))
   expect_identical(actual$date, as.Date(c("2026-12-09", "2026-12-10")))
@@ -134,7 +134,7 @@ test_that("parse_bcra_fx_rates works", {
 })
 
 test_that("parse_bcra_fx_rates works for all currencies of a day", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcra-fx-rates-all.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcra-fx-rates-all.json"))
   actual = parse_bcra_fx_rates(list(json$results))
   expect_data_table(actual, nrows = 3L)
   expect_set_equal(actual$date, as.Date("2026-12-10"))
@@ -150,7 +150,7 @@ test_that("parse_bcra_fx_rates drops repeated quotations", {
 })
 
 test_that("parse_bcra_fx_rates handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcra-fx-rates.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcra-fx-rates.json"))
   empty = list(list(fecha = NULL, detalle = list()))
   for (x in list(list(), empty)) {
     actual = parse_bcra_fx_rates(x)
@@ -187,7 +187,7 @@ test_that("bcra_fx_rates builds the request", {
 })
 
 test_that("parse_bcra_currencies works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "bcra-currencies.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "bcra-currencies.json"))
   actual = parse_bcra_currencies(json$results)
   expect_names(names(actual), identical.to = c("code", "name"))
   expect_identical(actual$code, c("ARS", "ATS", "AUD"))

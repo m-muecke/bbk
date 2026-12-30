@@ -53,7 +53,7 @@ test_that("srb_data sends one request and only appends end_date when supplied", 
 })
 
 test_that("parse_srb_data works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-data.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-data.json"))
   actual = parse_srb_data(json, "SEKUSDPMI")
   expect_data_table(actual, min.rows = 1L)
   expect_date(actual$date)
@@ -140,7 +140,7 @@ test_that("srb_series input validation works", {
 })
 
 test_that("parse_srb_series works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-series.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-series.json"))
   actual = parse_srb_series(json)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), must.include = c("series_id", "source", "long_description"))
@@ -148,7 +148,7 @@ test_that("parse_srb_series works", {
 })
 
 test_that("parse_srb_forecast_series works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecast-series.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-forecast-series.json"))
   actual = parse_srb_forecast_series(json)
   expect_names(
     names(actual),
@@ -160,7 +160,7 @@ test_that("parse_srb_forecast_series works", {
 })
 
 test_that("parse_srb_forecast_series handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecast-series.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-forecast-series.json"))
   actual = parse_srb_forecast_series(list())
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_srb_forecast_series(json), class))
@@ -183,7 +183,7 @@ test_that("parse_srb_groups handles a single root group and nested children", {
 })
 
 test_that("parse_srb_groups works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-groups.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-groups.json"))
   actual = parse_srb_groups(json)
   expect_data_table(actual, min.rows = 1L)
   expect_names(names(actual), must.include = c("group_id", "name"))
@@ -199,7 +199,7 @@ test_that("srb_swestr input validation works", {
 })
 
 test_that("parse_srb_swestr works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-swestr.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-swestr.json"))
   actual = parse_srb_swestr(json, "SWESTR")
   expect_data_table(actual, nrows = 4L)
   expect_identical(actual$date[[1L]], as.Date("2024-01-02"))
@@ -235,7 +235,7 @@ test_that("parse_srb_swestr keeps column types for an alternative calculation", 
 })
 
 test_that("parse_srb_swestr works for compounded averages", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-swestr-avg.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-swestr-avg.json"))
   actual = parse_srb_swestr(json, "SWESTRAVG3M")
   expect_names(
     names(actual),
@@ -246,7 +246,7 @@ test_that("parse_srb_swestr works for compounded averages", {
 })
 
 test_that("parse_srb_swestr works for the index", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-swestr-index.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-swestr-index.json"))
   actual = parse_srb_swestr(json, "SWESTRINDEX")
   expect_names(names(actual), identical.to = c("date", "key", "value", "publication_time", "republication"))
   expect_identical(actual$value[[1L]], 103.87101153)
@@ -256,7 +256,7 @@ test_that("parse_srb_swestr returns the same columns for an empty response", {
   fixtures = c(SWESTR = "srb-swestr", SWESTRAVG3M = "srb-swestr-avg", SWESTRINDEX = "srb-swestr-index")
   for (series in names(fixtures)) {
     file = test_path("fixtures", paste0(fixtures[[series]], ".json"))
-    actual = parse_srb_swestr(jsonlite::fromJSON(file, simplifyVector = FALSE), series)
+    actual = parse_srb_swestr(jsonlite::read_json(file), series)
     empty = parse_srb_swestr(list(), series)
     expect_data_table(empty, nrows = 0L)
     expect_identical(lapply(empty, class), lapply(actual, class))
@@ -322,7 +322,7 @@ test_that("srb_forecasts input validation works", {
 })
 
 test_that("parse_srb_forecasts works", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecasts.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-forecasts.json"))
   actual = parse_srb_forecasts(json)
   expect_names(
     names(actual),
@@ -351,7 +351,7 @@ test_that("parse_srb_forecasts works", {
 })
 
 test_that("parse_srb_forecasts handles a single policy round", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecasts.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-forecasts.json"))
   json$data[[1L]]$vintages = json$data[[1L]]$vintages[[1L]]
   actual = parse_srb_forecasts(json)
   expect_data_table(actual, nrows = 5L)
@@ -360,7 +360,7 @@ test_that("parse_srb_forecasts handles a single policy round", {
 })
 
 test_that("parse_srb_forecasts handles empty response", {
-  json = jsonlite::fromJSON(test_path("fixtures", "srb-forecasts.json"), simplifyVector = FALSE)
+  json = jsonlite::read_json(test_path("fixtures", "srb-forecasts.json"))
   actual = parse_srb_forecasts(list())
   expect_data_table(actual, nrows = 0L)
   expect_identical(lapply(actual, class), lapply(parse_srb_forecasts(json), class))

@@ -94,18 +94,7 @@ Other data:
 ``` r
 # \donttest{
 bcb_selic(start_date = "2024-01-01", end_date = "2024-01-31")
-#>            date meeting    mean median     sd   min   max respondents  base
-#>          <Date>  <char>   <num>  <num>  <num> <num> <num>       <int> <int>
-#>   1: 2024-01-02 R1/2024 11.2500  11.25 0.0000 11.25 11.25          30     1
-#>   2: 2024-01-02 R1/2024 11.2390  11.25 0.0669 10.75 11.25         136     0
-#>   3: 2024-01-02 R2/2024 10.7417  10.75 0.0449 10.50 10.75          30     1
-#>   4: 2024-01-02 R2/2024 10.7188  10.75 0.1069 10.25 11.00         136     0
-#>   5: 2024-01-02 R3/2024 10.2500  10.25 0.1291  9.75 10.50          30     1
-#>  ---                                                                       
-#> 700: 2024-01-31 R6/2025  8.6100   8.50 0.5681  7.00 10.00         129     0
-#> 701: 2024-01-31 R7/2025  8.5417   8.50 0.5889  7.00 10.00          78     1
-#> 702: 2024-01-31 R7/2025  8.5870   8.50 0.5737  7.00 10.00         129     0
-#> 703: 2024-01-31 R8/2025  8.5549   8.50 0.6649  7.00 10.50          82     1
-#> 704: 2024-01-31 R8/2025  8.5702   8.50 0.6175  7.00 10.50         139     0
+#> Error in resp_body_json(req_perform(req_error(req_url_query(req_url_path_append(base_request(url),     resource), ..., `$format` = "json"), body = bcb_error_body))): Unexpected content type "text/html".
+#> • Expecting type "application/json" or suffix "json".
 # }
 ```

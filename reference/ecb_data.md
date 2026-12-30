@@ -150,11 +150,11 @@ ecb_data("EXR", "D.USD.EUR.SP00.A")
 #>    4: 1999-01-07 D.USD.EUR.SP00.A 1.1632  daily
 #>    5: 1999-01-08 D.USD.EUR.SP00.A 1.1659  daily
 #>   ---                                          
-#> 7220: 2026-12-15 D.USD.EUR.SP00.A 1.0733  daily
-#> 7221: 2026-12-16 D.USD.EUR.SP00.A 1.0704  daily
-#> 7222: 2026-12-17 D.USD.EUR.SP00.A 1.0711  daily
-#> 7223: 2026-12-18 D.USD.EUR.SP00.A 1.0704  daily
-#> 7224: 2026-12-21 D.USD.EUR.SP00.A 1.0707  daily
+#> 7226: 2026-12-23 D.USD.EUR.SP00.A 1.0678  daily
+#> 7227: 2026-12-24 D.USD.EUR.SP00.A 1.0695  daily
+#> 7228: 2026-12-28 D.USD.EUR.SP00.A 1.0677  daily
+#> 7229: 2026-12-29 D.USD.EUR.SP00.A 1.0662  daily
+#> 7230: 2026-12-30 D.USD.EUR.SP00.A 1.0597  daily
 #>                                            title
 #>                                           <char>
 #>    1: US dollar/Euro ECB reference exchange rate
@@ -163,11 +163,11 @@ ecb_data("EXR", "D.USD.EUR.SP00.A")
 #>    4: US dollar/Euro ECB reference exchange rate
 #>    5: US dollar/Euro ECB reference exchange rate
 #>   ---                                           
-#> 7220: US dollar/Euro ECB reference exchange rate
-#> 7221: US dollar/Euro ECB reference exchange rate
-#> 7222: US dollar/Euro ECB reference exchange rate
-#> 7223: US dollar/Euro ECB reference exchange rate
-#> 7224: US dollar/Euro ECB reference exchange rate
+#> 7226: US dollar/Euro ECB reference exchange rate
+#> 7227: US dollar/Euro ECB reference exchange rate
+#> 7228: US dollar/Euro ECB reference exchange rate
+#> 7229: US dollar/Euro ECB reference exchange rate
+#> 7230: US dollar/Euro ECB reference exchange rate
 #>                                                         description currency
 #>                                                              <char>   <char>
 #>    1: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
@@ -176,41 +176,104 @@ ecb_data("EXR", "D.USD.EUR.SP00.A")
 #>    4: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
 #>    5: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
 #>   ---                                                                       
-#> 7220: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
-#> 7221: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
-#> 7222: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
-#> 7223: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
-#> 7224: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
-#>       currency_denom exr_type exr_suffix decimals time_format unit_index_base
-#>               <char>   <char>     <char>   <char>      <char>          <char>
-#>    1:            EUR     SP00          A        4         P1D        99Q1=100
-#>    2:            EUR     SP00          A        4         P1D        99Q1=100
-#>    3:            EUR     SP00          A        4         P1D        99Q1=100
-#>    4:            EUR     SP00          A        4         P1D        99Q1=100
-#>    5:            EUR     SP00          A        4         P1D        99Q1=100
+#> 7226: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
+#> 7227: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
+#> 7228: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
+#> 7229: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
+#> 7230: ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)      USD
+#>       currency_denom exr_type exr_suffix   unit unit_index_base source_agency
+#>               <char>   <char>     <char> <char>          <char>        <char>
+#>    1:            EUR     SP00          A    USD        99Q1=100           4F0
+#>    2:            EUR     SP00          A    USD        99Q1=100           4F0
+#>    3:            EUR     SP00          A    USD        99Q1=100           4F0
+#>    4:            EUR     SP00          A    USD        99Q1=100           4F0
+#>    5:            EUR     SP00          A    USD        99Q1=100           4F0
 #>   ---                                                                        
-#> 7220:            EUR     SP00          A        4         P1D        99Q1=100
-#> 7221:            EUR     SP00          A        4         P1D        99Q1=100
-#> 7222:            EUR     SP00          A        4         P1D        99Q1=100
-#> 7223:            EUR     SP00          A        4         P1D        99Q1=100
-#> 7224:            EUR     SP00          A        4         P1D        99Q1=100
-#>       source_agency collection   unit unit_mult
-#>              <char>     <char> <char>    <char>
-#>    1:           4F0          A    USD         0
-#>    2:           4F0          A    USD         0
-#>    3:           4F0          A    USD         0
-#>    4:           4F0          A    USD         0
-#>    5:           4F0          A    USD         0
+#> 7226:            EUR     SP00          A    USD        99Q1=100           4F0
+#> 7227:            EUR     SP00          A    USD        99Q1=100           4F0
+#> 7228:            EUR     SP00          A    USD        99Q1=100           4F0
+#> 7229:            EUR     SP00          A    USD        99Q1=100           4F0
+#> 7230:            EUR     SP00          A    USD        99Q1=100           4F0
+#>       collection time_format decimals unit_mult
+#>           <char>      <char>   <char>    <char>
+#>    1:          A         P1D        4         0
+#>    2:          A         P1D        4         0
+#>    3:          A         P1D        4         0
+#>    4:          A         P1D        4         0
+#>    5:          A         P1D        4         0
 #>   ---                                          
-#> 7220:           4F0          A    USD         0
-#> 7221:           4F0          A    USD         0
-#> 7222:           4F0          A    USD         0
-#> 7223:           4F0          A    USD         0
-#> 7224:           4F0          A    USD         0
+#> 7226:          A         P1D        4         0
+#> 7227:          A         P1D        4         0
+#> 7228:          A         P1D        4         0
+#> 7229:          A         P1D        4         0
+#> 7230:          A         P1D        4         0
 
 # fetch data for multiple keys
 ecb_data("EXR", c("D.USD", "JPY.EUR.SP00.A"))
-#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 500 Internal Server Error.
-#> ℹ See docs at <https://data.ecb.europa.eu/help/api/status-codes>
+#>              date              key    value   freq
+#>            <Date>           <char>    <num> <char>
+#>     1: 1999-01-04 D.JPY.EUR.SP00.A 133.7300  daily
+#>     2: 1999-01-05 D.JPY.EUR.SP00.A 130.9600  daily
+#>     3: 1999-01-06 D.JPY.EUR.SP00.A 131.4200  daily
+#>     4: 1999-01-07 D.JPY.EUR.SP00.A 129.4300  daily
+#>     5: 1999-01-08 D.JPY.EUR.SP00.A 130.0900  daily
+#>    ---                                            
+#> 14456: 2026-12-23 D.USD.EUR.SP00.A   1.0678  daily
+#> 14457: 2026-12-24 D.USD.EUR.SP00.A   1.0695  daily
+#> 14458: 2026-12-28 D.USD.EUR.SP00.A   1.0677  daily
+#> 14459: 2026-12-29 D.USD.EUR.SP00.A   1.0662  daily
+#> 14460: 2026-12-30 D.USD.EUR.SP00.A   1.0597  daily
+#>                                                title
+#>                                               <char>
+#>     1: Japanese yen/Euro ECB reference exchange rate
+#>     2: Japanese yen/Euro ECB reference exchange rate
+#>     3: Japanese yen/Euro ECB reference exchange rate
+#>     4: Japanese yen/Euro ECB reference exchange rate
+#>     5: Japanese yen/Euro ECB reference exchange rate
+#>    ---                                              
+#> 14456:    US dollar/Euro ECB reference exchange rate
+#> 14457:    US dollar/Euro ECB reference exchange rate
+#> 14458:    US dollar/Euro ECB reference exchange rate
+#> 14459:    US dollar/Euro ECB reference exchange rate
+#> 14460:    US dollar/Euro ECB reference exchange rate
+#>                                                             description
+#>                                                                  <char>
+#>     1: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>     2: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>     3: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>     4: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>     5: ECB reference exchange rate, Japanese yen/Euro, 2.15 pm (C.E.T.)
+#>    ---                                                                 
+#> 14456:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#> 14457:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#> 14458:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#> 14459:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#> 14460:    ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)
+#>        currency currency_denom exr_type exr_suffix unit_index_base unit_mult
+#>          <char>         <char>   <char>     <char>          <char>    <char>
+#>     1:      JPY            EUR     SP00          A        99Q1=100         0
+#>     2:      JPY            EUR     SP00          A        99Q1=100         0
+#>     3:      JPY            EUR     SP00          A        99Q1=100         0
+#>     4:      JPY            EUR     SP00          A        99Q1=100         0
+#>     5:      JPY            EUR     SP00          A        99Q1=100         0
+#>    ---                                                                      
+#> 14456:      USD            EUR     SP00          A        99Q1=100         0
+#> 14457:      USD            EUR     SP00          A        99Q1=100         0
+#> 14458:      USD            EUR     SP00          A        99Q1=100         0
+#> 14459:      USD            EUR     SP00          A        99Q1=100         0
+#> 14460:      USD            EUR     SP00          A        99Q1=100         0
+#>        time_format   unit collection decimals source_agency
+#>             <char> <char>     <char>   <char>        <char>
+#>     1:         P1D    JPY          A        2           4F0
+#>     2:         P1D    JPY          A        2           4F0
+#>     3:         P1D    JPY          A        2           4F0
+#>     4:         P1D    JPY          A        2           4F0
+#>     5:         P1D    JPY          A        2           4F0
+#>    ---                                                     
+#> 14456:         P1D    USD          A        4           4F0
+#> 14457:         P1D    USD          A        4           4F0
+#> 14458:         P1D    USD          A        4           4F0
+#> 14459:         P1D    USD          A        4           4F0
+#> 14460:         P1D    USD          A        4           4F0
 # }
 ```

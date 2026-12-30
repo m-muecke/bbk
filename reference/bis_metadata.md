@@ -76,49 +76,18 @@ Other metadata:
 ``` r
 # \donttest{
 bis_metadata("dataflow")
-#>                   id                                         name
-#>               <char>                                       <char>
-#>  1:      BIS_REL_CAL                         BIS_RELEASE_CALENDAR
-#>  2:         WS_CBPOL                    Central bank policy rates
-#>  3:       WS_CBS_PUB                         Consolidated banking
-#>  4:          WS_CBTA                    Central bank total assets
-#>  5: WS_CPMI_CASHLESS                       CPMI cashless payments
-#>  6:      WS_CPMI_CT1               CPMI comparative tables type 1
-#>  7:      WS_CPMI_CT2               CPMI comparative tables type 2
-#>  8:  WS_CPMI_DEVICES                         CPMI payment devices
-#>  9: WS_CPMI_INSTITUT                            CPMI institutions
-#> 10:    WS_CPMI_MACRO                                   CPMI macro
-#> 11: WS_CPMI_PARTICIP                            CPMI participants
-#> 12:  WS_CPMI_SYSTEMS                                 CPMI systems
-#> 13:           WS_CPP                   Commercial property prices
-#> 14:    WS_CREDIT_GAP                           Credit-to-GDP gaps
-#> 15: WS_DEBT_SEC2_PUB International debt securities (BIS-compiled)
-#> 16:   WS_DER_OTC_TOV                     OTC derivatives turnover
-#> 17:           WS_DPP         Detailed residential property prices
-#> 18:           WS_DSR                          Debt service ratios
-#> 19:           WS_EER                     Effective exchange rates
-#> 20:           WS_GLI                  Global liquidity indicators
-#> 21:     WS_LBS_D_PUB                           Locational banking
-#> 22:      WS_LONG_CPI                   Consumer prices statistics
-#> 23:     WS_NA_SEC_C3               BIS debt securities statistics
-#> 24:    WS_NA_SEC_DSS                   Debt securities statistics
-#> 25:    WS_OTC_DERIV2                  OTC derivatives outstanding
-#> 26:           WS_SPP         Selected residential property prices
-#> 27:            WS_TC                                 Total credit
-#> 28:           WS_XRU                     US dollar exchange rates
-#> 29:     WS_XTD_DERIV                  Exchange-traded derivatives
-#> 30:              CBS              Consolidated Banking Statistics
-#> 31:             LBSN Locational Banking Statistics by Nationality
-#> 32:             LBSR   Locational Banking Statistics by Residence
-#>                   id                                         name
-#>               <char>                                       <char>
+#> Waiting 4s for retry backoff ■■■■■■■■■                       
+#> Waiting 4s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■        
+#> Waiting 4s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 503 Service Unavailable.
 bis_metadata("datastructure", "BIS_CBPOL")
-#>           id                          name
-#>       <char>                        <char>
-#> 1: BIS_CBPOL BIS Central Bank Policy Rates
+#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■                 
+#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 503 Service Unavailable.
 bis_metadata("codelist", "CL_FREQ")
-#>         id                           name
-#>     <char>                         <char>
-#> 1: CL_FREQ Code list for Frequency (FREQ)
+#> Waiting 3s for retry backoff ■■■■■■■■■■■■■                   
+#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■     
+#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 503 Service Unavailable.
 # }
 ```

@@ -94,7 +94,7 @@ Other data:
 cnb_czeonia()
 #>          date czeonia volume
 #>        <Date>   <num>  <int>
-#> 1: 2026-12-21    3.07   5893
+#> 1: 2026-12-29    3.44  11283
 
 # all rates for a given year
 cnb_czeonia(year = 2024L)

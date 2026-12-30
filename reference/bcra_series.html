@@ -106,6 +106,8 @@
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="fu">bcra_series</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> iterating <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span>  50% | ETA:  1s</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> iterating <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span> 100% | ETA:  0s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         key</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;int&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    1:     1</span>
@@ -114,11 +116,11 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span>    4:     7</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    5:     8</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4033:  4056</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4034:  4057</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4035:  4058</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4036:  4059</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4037:  4060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4045:  4068</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4046:  4069</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4047:  4070</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4048:  4071</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4049:  4072</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                    title</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                   &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    1:                                                                                                           Reservas internacionales</span>
@@ -127,50 +129,50 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span>    4:                                                                                          Tasa de interés BADLAR de bancos privados</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    5:                                                                                           Tasa de interés TM20 de bancos privados </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---                                                                                                                                   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4033:                       Tasa de interés de adelantos en cuenta corriente otorgados a PyMEs a tasa fija distinta de cero, con acuerdo</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4034:                               Tasa de interés de adelantos en cuenta corriente otorgados a personas jurídicas no PyMEs a tasa fija</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4035:              Tasa de interés de adelantos en cuenta corriente otorgados a personas jurídicas no PyMEs a tasa fija distinta de cero</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4036: Tasa de interés de adelantos en cuenta corriente otorgados a personas jurídicas no PyMEs a tasa fija distinta de cero, sin acuerdo</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4037: Tasa de interés de adelantos en cuenta corriente otorgados a personas jurídicas no PyMEs a tasa fija distinta de cero, con acuerdo</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                            category            type    freq</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                              &lt;char&gt;          &lt;char&gt;  &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    1:         Principales Variables          Saldos   daily</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    2:         Principales Variables  Tipo de cambio   daily</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    3:         Principales Variables  Tipo de cambio   daily</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    4:         Principales Variables Tasa de interés   daily</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    5:         Principales Variables Tasa de interés   daily</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ---                                                      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4033: Tasas de interés de préstamos Tasa de interés monthly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4034: Tasas de interés de préstamos Tasa de interés monthly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4035: Tasas de interés de préstamos Tasa de interés monthly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4036: Tasas de interés de préstamos Tasa de interés monthly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4037: Tasas de interés de préstamos Tasa de interés monthly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4045:  Tasa de interés por depósitos a plazo fijo de prestadoras de servicios financieros, 45 a 59 días, USD 1 millón y más, a tasa fija</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4046:            Monto de depósitos a plazo fijo de prestadoras de servicios financieros, 60 días y más, ARS 1 millón y más, a tasa fija</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4047: Tasa de interés por depósitos a plazo fijo de prestadoras de servicios financieros, 60 días y más, ARS 1 millón y más, a tasa fija</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4048:            Monto de depósitos a plazo fijo de prestadoras de servicios financieros, 60 días y más, USD 1 millón y más, a tasa fija</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4049: Tasa de interés por depósitos a plazo fijo de prestadoras de servicios financieros, 60 días y más, USD 1 millón y más, a tasa fija</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                            category            type   freq</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                              &lt;char&gt;          &lt;char&gt; &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    1:         Principales Variables          Saldos  daily</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    2:         Principales Variables  Tipo de cambio  daily</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    3:         Principales Variables  Tipo de cambio  daily</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    4:         Principales Variables Tasa de interés  daily</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    5:         Principales Variables Tasa de interés  daily</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---                                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4045: Tasas de interés de depósitos Tasa de interés  daily</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4046: Tasas de interés de depósitos           Monto  daily</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4047: Tasas de interés de depósitos Tasa de interés  daily</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4048: Tasas de interés de depósitos           Monto  daily</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4049: Tasas de interés de depósitos Tasa de interés  daily</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                            unit currency first_date  last_date</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                          &lt;char&gt;   &lt;char&gt;     &lt;Date&gt;     &lt;Date&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    1:                        En millones de USD       ME 1996-01-03 2026-12-17</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    2: Pesos argentinos por dólar estadounidense       ML 2010-06-01 2026-12-21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    3: Pesos argentinos por dólar estadounidense       ML 2002-03-04 2026-12-21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    4:               En porcentaje nominal anual       ML 1999-01-04 2026-12-18</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    5:               En porcentaje nominal anual       ML 2017-01-02 2026-12-18</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    1:                        En millones de USD       ME 1996-01-03 2026-12-24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    2: Pesos argentinos por dólar estadounidense       ML 2010-06-01 2026-12-29</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    3: Pesos argentinos por dólar estadounidense       ML 2002-03-04 2026-12-29</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    4:               En porcentaje nominal anual       ML 1999-01-04 2026-12-28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    5:               En porcentaje nominal anual       ML 2017-01-02 2026-12-28</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---                                                                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4033:               En porcentaje nominal anual       ME 2010-07-31       &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4034:               En porcentaje nominal anual       ME 2010-07-31 2026-11-30</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4035:               En porcentaje nominal anual       ME 2010-07-31 2026-11-30</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4036:               En porcentaje nominal anual       ME 2010-07-31 2026-11-30</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4037:               En porcentaje nominal anual       ME 2010-07-31       &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       last_value</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    1: 51577.0000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    2:  1652.6000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    3:  1627.8935</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    4:    22.8125</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    5:    23.2500</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ---           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4033:         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4034:     5.2800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4035:    13.5100</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4036:    13.5100</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4037:         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4045:               En porcentaje nominal anual       ME 2010-04-14 2026-12-28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4046:                           En miles de ARS       ML 2010-01-04 2026-12-28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4047:               En porcentaje nominal anual       ML 2010-01-04 2026-12-28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4048:                           En miles de USD       ME 2010-06-16 2026-12-28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4049:               En porcentaje nominal anual       ME 2010-06-16 2026-12-28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        last_value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    1:   52978.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    2:    1656.250</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    3:    1629.972</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    4:      23.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    5:      23.500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4045:       1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4046: 4005000.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4047:      25.600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4048:   30000.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4049:       1.210</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

@@ -122,11 +122,11 @@ boj_data("FM08", "FXERD01", start_date = "202401")
 #>   4: 2024-01-10 FXERD01 144.43  daily
 #>   5: 2024-01-11 FXERD01 145.73  daily
 #>  ---                                 
-#> 718: 2026-12-14 FXERD01 161.42  daily
-#> 719: 2026-12-15 FXERD01 161.77  daily
-#> 720: 2026-12-16 FXERD01 161.79  daily
-#> 721: 2026-12-17 FXERD01 162.14  daily
-#> 722: 2026-12-18 FXERD01 161.47  daily
+#> 724: 2026-12-22 FXERD01 161.72  daily
+#> 725: 2026-12-23 FXERD01 161.62  daily
+#> 726: 2026-12-24 FXERD01 161.82  daily
+#> 727: 2026-12-25 FXERD01 161.96  daily
+#> 728: 2026-12-28 FXERD01 161.91  daily
 #>                                                      name                unit
 #>                                                    <char>              <char>
 #>   1: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
@@ -135,11 +135,11 @@ boj_data("FM08", "FXERD01", start_date = "202401")
 #>   4: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #>   5: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #>  ---                                                                         
-#> 718: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
-#> 719: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
-#> 720: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
-#> 721: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
-#> 722: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
+#> 724: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
+#> 725: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
+#> 726: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
+#> 727: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
+#> 728: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 
 # fetch multiple exchange rates
 boj_data("FM08", c("FXERD01", "FXERD02"), start_date = "202401")
@@ -151,11 +151,11 @@ boj_data("FM08", c("FXERD01", "FXERD02"), start_date = "202401")
 #>    4: 2024-01-10 FXERD01 144.43  daily
 #>    5: 2024-01-11 FXERD01 145.73  daily
 #>   ---                                 
-#> 1440: 2026-12-14 FXERD02 161.65  daily
-#> 1441: 2026-12-15 FXERD02 162.01  daily
-#> 1442: 2026-12-16 FXERD02 162.12  daily
-#> 1443: 2026-12-17 FXERD02 162.29  daily
-#> 1444: 2026-12-18 FXERD02 161.64  daily
+#> 1452: 2026-12-22 FXERD02 161.80  daily
+#> 1453: 2026-12-23 FXERD02 161.75  daily
+#> 1454: 2026-12-24 FXERD02 161.94  daily
+#> 1455: 2026-12-25 FXERD02 162.05  daily
+#> 1456: 2026-12-28 FXERD02 162.78  daily
 #>                                                       name                unit
 #>                                                     <char>              <char>
 #>    1: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
@@ -164,10 +164,10 @@ boj_data("FM08", c("FXERD01", "FXERD02"), start_date = "202401")
 #>    4: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #>    5: US.Dollar/Yen Spot Rate at 9:00 in JST, Tokyo Market Yen per U.S. Dollar
 #>   ---                                                                         
-#> 1440:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
-#> 1441:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
-#> 1442:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
-#> 1443:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
-#> 1444:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1452:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1453:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1454:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1455:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
+#> 1456:                  US.Dollar/Yen Highest, Tokyo Market Yen per U.S. Dollar
 # }
 ```

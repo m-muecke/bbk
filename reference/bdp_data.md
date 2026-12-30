@@ -308,11 +308,11 @@ bdp_data(19L, "0da378eb4c39011fb7fb371c6623af8f", series_ids = c(12558817L, 1255
 #>   4: 1997-12-31 12558817    -94.0 monthly
 #>   5: 1998-01-31 12558817    -64.0 monthly
 #>  ---                                     
-#> 696: 2026-06-30 12558819 155528.1 monthly
-#> 697: 2026-07-31 12558819 156417.3 monthly
-#> 698: 2026-08-31 12558819 156051.6 monthly
-#> 699: 2026-09-30 12558819 156726.4 monthly
-#> 700: 2026-10-31 12558819 158433.5 monthly
+#> 698: 2026-07-31 12558819 156417.3 monthly
+#> 699: 2026-08-31 12558819 156051.6 monthly
+#> 700: 2026-09-30 12558819 156726.4 monthly
+#> 701: 2026-10-31 12558819 158169.5 monthly
+#> 702: 2026-11-30 12558819 159115.5 monthly
 #>                                                                         title
 #>                                                                        <char>
 #>   1: PRT contribution for M3-Debt securities-Up to 2 years-Euro area-M€ (MFI)
@@ -321,11 +321,11 @@ bdp_data(19L, "0da378eb4c39011fb7fb371c6623af8f", series_ids = c(12558817L, 1255
 #>   4: PRT contribution for M3-Debt securities-Up to 2 years-Euro area-M€ (MFI)
 #>   5: PRT contribution for M3-Debt securities-Up to 2 years-Euro area-M€ (MFI)
 #>  ---                                                                         
-#> 696:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
-#> 697:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
 #> 698:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
 #> 699:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
 #> 700:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
+#> 701:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
+#> 702:         PRT contribution for M2-Oth dep-Up to 2 years-Euro area-M€ (MFI)
 #>      status
 #>      <char>
 #>   1:      F
@@ -334,10 +334,10 @@ bdp_data(19L, "0da378eb4c39011fb7fb371c6623af8f", series_ids = c(12558817L, 1255
 #>   4:      F
 #>   5:      F
 #>  ---       
-#> 696:      F
-#> 697:      F
 #> 698:      F
 #> 699:      F
 #> 700:      F
+#> 701:      F
+#> 702:      F
 # }
 ```

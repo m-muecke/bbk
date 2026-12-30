@@ -101,11 +101,11 @@ boe_data("IUDBEDR", "2015-01-01")
 #>    4: 2015-01-07 IUDBEDR   0.5 Official Bank Rate  daily Official Bank Rate
 #>    5: 2015-01-08 IUDBEDR   0.5 Official Bank Rate  daily Official Bank Rate
 #>   ---                                                                      
-#> 3022: 2026-12-15 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
-#> 3023: 2026-12-16 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
-#> 3024: 2026-12-17 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
-#> 3025: 2026-12-18 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
 #> 3026: 2026-12-21 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
+#> 3027: 2026-12-22 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
+#> 3028: 2026-12-23 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
+#> 3029: 2026-12-24 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
+#> 3030: 2026-12-29 IUDBEDR   4.0 Official Bank Rate  daily Official Bank Rate
 
 # SONIA daily rate
 boe_data("IUDSOIA", "2015-01-01")
@@ -117,11 +117,11 @@ boe_data("IUDSOIA", "2015-01-01")
 #>    4: 2015-01-07 IUDSOIA 0.4292
 #>    5: 2015-01-08 IUDSOIA 0.4339
 #>   ---                          
-#> 3021: 2026-12-14 IUDSOIA 3.9862
-#> 3022: 2026-12-15 IUDSOIA 3.9852
-#> 3023: 2026-12-16 IUDSOIA 3.9867
-#> 3024: 2026-12-17 IUDSOIA 3.9875
 #> 3025: 2026-12-18 IUDSOIA 3.9863
+#> 3026: 2026-12-21 IUDSOIA 3.9842
+#> 3027: 2026-12-22 IUDSOIA 3.9848
+#> 3028: 2026-12-23 IUDSOIA 3.9855
+#> 3029: 2026-12-24 IUDSOIA 3.9844
 #>                                               description   freq
 #>                                                    <char> <char>
 #>    1: Daily Sterling overnight index average (SONIA) rate  daily
@@ -130,11 +130,11 @@ boe_data("IUDSOIA", "2015-01-01")
 #>    4: Daily Sterling overnight index average (SONIA) rate  daily
 #>    5: Daily Sterling overnight index average (SONIA) rate  daily
 #>   ---                                                           
-#> 3021: Daily Sterling overnight index average (SONIA) rate  daily
-#> 3022: Daily Sterling overnight index average (SONIA) rate  daily
-#> 3023: Daily Sterling overnight index average (SONIA) rate  daily
-#> 3024: Daily Sterling overnight index average (SONIA) rate  daily
 #> 3025: Daily Sterling overnight index average (SONIA) rate  daily
+#> 3026: Daily Sterling overnight index average (SONIA) rate  daily
+#> 3027: Daily Sterling overnight index average (SONIA) rate  daily
+#> 3028: Daily Sterling overnight index average (SONIA) rate  daily
+#> 3029: Daily Sterling overnight index average (SONIA) rate  daily
 
 # 10-year nominal par yield
 boe_data("IUDMNPY", "2015-01-01")

@@ -106,17 +106,17 @@ sarb_rates()
 #>         <Date>   <char>   <num>                              <char>
 #>  1: 2026-11-30 CPI1000F  5.4000                                 CPI
 #>  2: 2026-11-30 PPI1000F  7.9304                                 PPI
-#>  3: 2026-12-22 MMRD002A  7.2500                    SARB Policy Rate
-#>  4: 2026-12-22 MMRD000A 10.7500                  Prime lending rate
-#>  5: 2026-12-21 MMRD708A  7.8000 8.00% 2030 (R2030) (closing yields)
-#>  6: 2026-12-21 MMRD709A  8.5900  6.25% 2036 (R209) (closing yields)
-#>  7: 2026-12-21 MMRD851A  7.2210                               Sabor
-#>  8: 2026-12-21 MMRD855A  7.1030                             Zaronia
-#>  9: 2026-12-22 EXCX135D 17.7698                  Rand per US Dollar
-#> 10: 2026-12-22 EXCZ001D 22.7009              Rand per British Pound
-#> 11: 2026-12-22 EXCZ002D 19.0252                       Rand per Euro
-#> 12: 2026-12-22 EXCZ120D  0.1101               Rand per Japanese Yen
-#> 13: 2026-12-22 EER5504A 95.0052     Nominal effective exchange rate
+#>  3: 2026-12-30 MMRD002A  7.2500                    SARB Policy Rate
+#>  4: 2026-12-30 MMRD000A 10.7500                  Prime lending rate
+#>  5: 2026-12-29 MMRD708A  7.9050 8.00% 2030 (R2030) (closing yields)
+#>  6: 2026-12-29 MMRD709A  8.6850  6.25% 2036 (R209) (closing yields)
+#>  7: 2026-12-29 MMRD851A  7.1600                               Sabor
+#>  8: 2026-12-29 MMRD855A  7.1070                             Zaronia
+#>  9: 2026-12-30 EXCX135D 17.9490                  Rand per US Dollar
+#> 10: 2026-12-30 EXCZ001D 22.8186              Rand per British Pound
+#> 11: 2026-12-30 EXCZ002D 19.0439                       Rand per Euro
+#> 12: 2026-12-30 EXCZ120D  0.1105               Rand per Japanese Yen
+#> 13: 2026-12-30 EER5504A 94.2496     Nominal effective exchange rate
 #>               section
 #>                <char>
 #>  1:   Inflation rates
@@ -136,40 +136,40 @@ sarb_rates()
 sarb_rates("fx_daily")
 #>           date      key   value                                       title
 #>         <Date>   <char>   <num>                                      <char>
-#>  1: 2026-12-22 EXCX135D 17.7698                          Rand per US Dollar
-#>  2: 2026-12-22 EXCZ001D 22.7009                      Rand per British Pound
-#>  3: 2026-12-22 EXCZ002D 19.0252                               Rand per Euro
-#>  4: 2026-12-22 EXCB080D  0.0867                  Australia: Dollar per Rand
-#>  5: 2026-12-22 EXCB051D  0.8121                     Botswana: Pula per Rand
-#>  6: 2026-12-22 EXCB036D  0.3175                       Brazil: Real per Rand
-#>  7: 2026-12-22 EXCB031D  0.0808                     Canada: Dollar per Rand
-#>  8: 2026-12-22 EXCB121D  0.3775                        China: Yuan per Rand
-#>  9: 2026-12-22 EXCB003D  0.3929                     Denmark: Krone per Rand
-#> 10: 2026-12-22 EXCB122D  0.4409                  Hong Kong: Dollar per Rand
-#> 11: 2026-12-22 EXCB123D  5.2152                       India: Rupee per Rand
-#> 12: 2026-12-22 EXCB094D  0.1875                     Israel: Shekel per Rand
-#> 13: 2026-12-22 EXCB120D  9.0865                         Japan: Yen per Rand
-#> 14: 2026-12-22 EXCB059D  7.3355                   Kenya: Schilling per Rand
-#> 15: 2026-12-22 EXCB063D 97.5819                     Malawi: Kwacha per Rand
-#> 16: 2026-12-22 EXCB065D  3.5951                Mozambique: Metical per Rand
-#> 17: 2026-12-22 EXCB081D  0.1048                New Zealand: Dollar per Rand
-#> 18: 2026-12-22 EXCB013D  0.5593                      Norway: Krone per Rand
-#> 19: 2026-12-22 EXCB110D  4.6503                     Russia: Rouble per Rand
-#> 20: 2026-12-22 EXCB118D 75.4370                   South Korea: Won per Rand
-#> 21: 2026-12-22 EXCB015D  0.5906                      Sweden: Krona per Rand
-#> 22: 2026-12-22 EXCB016D  0.0487                 Switzerland: Franc per Rand
-#> 23: 2026-12-22 EXCB126D  1.8638                  Taiwan: NT Dollar per Rand
-#> 24: 2026-12-22 EXCB115D  1.9198                     Thailand: Baht per Rand
-#> 25: 2026-12-22 EXCB071D  1.2600                     Zambia: Kwacha per Rand
-#> 26: 2026-12-22 EER5504A 95.0052             Nominal effective exchange rate
-#> 27: 2026-12-22 EXCX010D  0.9340              Euro per US dollar Middle rate
-#> 28: 2026-12-22 EXCX001D  1.2775    US dollar per pound sterling Middle rate
-#> 29: 2026-12-22 EXCX080D  0.6492 US dollar per Australian dollar Middle rate
-#> 30: 2026-12-22 EXCX016D  0.8655       Swiss franc per US dollar Middle rate
-#> 31: 2026-12-22 MMRD002A  7.2500                            SARB Policy Rate
-#> 32: 2026-12-22 MMRD000A 10.7500                          Prime lending rate
-#> 33: 2026-12-22 MMRD950A  5.7500                              Interbank rate
-#> 34: 2026-12-21 MMRD203A  7.1400      Treasury bills - 91 day (tender rates)
+#>  1: 2026-12-30 EXCX135D 17.9490                          Rand per US Dollar
+#>  2: 2026-12-30 EXCZ001D 22.8186                      Rand per British Pound
+#>  3: 2026-12-30 EXCZ002D 19.0439                               Rand per Euro
+#>  4: 2026-12-30 EXCB080D  0.0860                  Australia: Dollar per Rand
+#>  5: 2026-12-30 EXCB051D  0.8098                     Botswana: Pula per Rand
+#>  6: 2026-12-30 EXCB036D  0.3161                       Brazil: Real per Rand
+#>  7: 2026-12-30 EXCB031D  0.0804                     Canada: Dollar per Rand
+#>  8: 2026-12-30 EXCB121D  0.3712                        China: Yuan per Rand
+#>  9: 2026-12-30 EXCB003D  0.3926                     Denmark: Krone per Rand
+#> 10: 2026-12-30 EXCB122D  0.4369                  Hong Kong: Dollar per Rand
+#> 11: 2026-12-30 EXCB123D  5.2219                       India: Rupee per Rand
+#> 12: 2026-12-30 EXCB094D  0.1857                     Israel: Shekel per Rand
+#> 13: 2026-12-30 EXCB120D  9.0529                         Japan: Yen per Rand
+#> 14: 2026-12-30 EXCB059D  7.2427                   Kenya: Schilling per Rand
+#> 15: 2026-12-30 EXCB063D 96.6074                     Malawi: Kwacha per Rand
+#> 16: 2026-12-30 EXCB065D  3.5592                Mozambique: Metical per Rand
+#> 17: 2026-12-30 EXCB081D  0.1040                New Zealand: Dollar per Rand
+#> 18: 2026-12-30 EXCB013D  0.5586                      Norway: Krone per Rand
+#> 19: 2026-12-30 EXCB110D  4.6077                     Russia: Rouble per Rand
+#> 20: 2026-12-30 EXCB118D 74.1644                   South Korea: Won per Rand
+#> 21: 2026-12-30 EXCB015D  0.5903                      Sweden: Krona per Rand
+#> 22: 2026-12-30 EXCB016D  0.0484                 Switzerland: Franc per Rand
+#> 23: 2026-12-30 EXCB126D  1.8425                  Taiwan: NT Dollar per Rand
+#> 24: 2026-12-30 EXCB115D  1.8934                     Thailand: Baht per Rand
+#> 25: 2026-12-30 EXCB071D  1.2689                     Zambia: Kwacha per Rand
+#> 26: 2026-12-30 EER5504A 94.2496             Nominal effective exchange rate
+#> 27: 2026-12-30 EXCX010D  0.9425              Euro per US dollar Middle rate
+#> 28: 2026-12-30 EXCX001D  1.2713    US dollar per pound sterling Middle rate
+#> 29: 2026-12-30 EXCX080D  0.6481 US dollar per Australian dollar Middle rate
+#> 30: 2026-12-30 EXCX016D  0.8679       Swiss franc per US dollar Middle rate
+#> 31: 2026-12-30 MMRD002A  7.2500                            SARB Policy Rate
+#> 32: 2026-12-30 MMRD000A 10.7500                          Prime lending rate
+#> 33: 2026-12-30 MMRD950A  5.7500                              Interbank rate
+#> 34: 2026-12-29 MMRD203A  7.1200      Treasury bills - 91 day (tender rates)
 #>           date      key   value                                       title
 #>         <Date>   <char>   <num>                                      <char>
 #>                                 section

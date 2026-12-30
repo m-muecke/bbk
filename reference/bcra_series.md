@@ -66,6 +66,8 @@ Other metadata:
 ``` r
 # \donttest{
 bcra_series()
+#> iterating ■■■■■■■■■■■■■■■■                  50% | ETA:  1s
+#> iterating ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #>         key
 #>       <int>
 #>    1:     1
@@ -74,11 +76,11 @@ bcra_series()
 #>    4:     7
 #>    5:     8
 #>   ---      
-#> 4033:  4056
-#> 4034:  4057
-#> 4035:  4058
-#> 4036:  4059
-#> 4037:  4060
+#> 4045:  4068
+#> 4046:  4069
+#> 4047:  4070
+#> 4048:  4071
+#> 4049:  4072
 #>                                                                                                                                    title
 #>                                                                                                                                   <char>
 #>    1:                                                                                                           Reservas internacionales
@@ -87,49 +89,49 @@ bcra_series()
 #>    4:                                                                                          Tasa de interés BADLAR de bancos privados
 #>    5:                                                                                           Tasa de interés TM20 de bancos privados 
 #>   ---                                                                                                                                   
-#> 4033:                       Tasa de interés de adelantos en cuenta corriente otorgados a PyMEs a tasa fija distinta de cero, con acuerdo
-#> 4034:                               Tasa de interés de adelantos en cuenta corriente otorgados a personas jurídicas no PyMEs a tasa fija
-#> 4035:              Tasa de interés de adelantos en cuenta corriente otorgados a personas jurídicas no PyMEs a tasa fija distinta de cero
-#> 4036: Tasa de interés de adelantos en cuenta corriente otorgados a personas jurídicas no PyMEs a tasa fija distinta de cero, sin acuerdo
-#> 4037: Tasa de interés de adelantos en cuenta corriente otorgados a personas jurídicas no PyMEs a tasa fija distinta de cero, con acuerdo
-#>                            category            type    freq
-#>                              <char>          <char>  <char>
-#>    1:         Principales Variables          Saldos   daily
-#>    2:         Principales Variables  Tipo de cambio   daily
-#>    3:         Principales Variables  Tipo de cambio   daily
-#>    4:         Principales Variables Tasa de interés   daily
-#>    5:         Principales Variables Tasa de interés   daily
-#>   ---                                                      
-#> 4033: Tasas de interés de préstamos Tasa de interés monthly
-#> 4034: Tasas de interés de préstamos Tasa de interés monthly
-#> 4035: Tasas de interés de préstamos Tasa de interés monthly
-#> 4036: Tasas de interés de préstamos Tasa de interés monthly
-#> 4037: Tasas de interés de préstamos Tasa de interés monthly
+#> 4045:  Tasa de interés por depósitos a plazo fijo de prestadoras de servicios financieros, 45 a 59 días, USD 1 millón y más, a tasa fija
+#> 4046:            Monto de depósitos a plazo fijo de prestadoras de servicios financieros, 60 días y más, ARS 1 millón y más, a tasa fija
+#> 4047: Tasa de interés por depósitos a plazo fijo de prestadoras de servicios financieros, 60 días y más, ARS 1 millón y más, a tasa fija
+#> 4048:            Monto de depósitos a plazo fijo de prestadoras de servicios financieros, 60 días y más, USD 1 millón y más, a tasa fija
+#> 4049: Tasa de interés por depósitos a plazo fijo de prestadoras de servicios financieros, 60 días y más, USD 1 millón y más, a tasa fija
+#>                            category            type   freq
+#>                              <char>          <char> <char>
+#>    1:         Principales Variables          Saldos  daily
+#>    2:         Principales Variables  Tipo de cambio  daily
+#>    3:         Principales Variables  Tipo de cambio  daily
+#>    4:         Principales Variables Tasa de interés  daily
+#>    5:         Principales Variables Tasa de interés  daily
+#>   ---                                                     
+#> 4045: Tasas de interés de depósitos Tasa de interés  daily
+#> 4046: Tasas de interés de depósitos           Monto  daily
+#> 4047: Tasas de interés de depósitos Tasa de interés  daily
+#> 4048: Tasas de interés de depósitos           Monto  daily
+#> 4049: Tasas de interés de depósitos Tasa de interés  daily
 #>                                            unit currency first_date  last_date
 #>                                          <char>   <char>     <Date>     <Date>
-#>    1:                        En millones de USD       ME 1996-01-03 2026-12-17
-#>    2: Pesos argentinos por dólar estadounidense       ML 2010-06-01 2026-12-21
-#>    3: Pesos argentinos por dólar estadounidense       ML 2002-03-04 2026-12-21
-#>    4:               En porcentaje nominal anual       ML 1999-01-04 2026-12-18
-#>    5:               En porcentaje nominal anual       ML 2017-01-02 2026-12-18
+#>    1:                        En millones de USD       ME 1996-01-03 2026-12-24
+#>    2: Pesos argentinos por dólar estadounidense       ML 2010-06-01 2026-12-29
+#>    3: Pesos argentinos por dólar estadounidense       ML 2002-03-04 2026-12-29
+#>    4:               En porcentaje nominal anual       ML 1999-01-04 2026-12-28
+#>    5:               En porcentaje nominal anual       ML 2017-01-02 2026-12-28
 #>   ---                                                                         
-#> 4033:               En porcentaje nominal anual       ME 2010-07-31       <NA>
-#> 4034:               En porcentaje nominal anual       ME 2010-07-31 2026-11-30
-#> 4035:               En porcentaje nominal anual       ME 2010-07-31 2026-11-30
-#> 4036:               En porcentaje nominal anual       ME 2010-07-31 2026-11-30
-#> 4037:               En porcentaje nominal anual       ME 2010-07-31       <NA>
-#>       last_value
-#>            <num>
-#>    1: 51577.0000
-#>    2:  1652.6000
-#>    3:  1627.8935
-#>    4:    22.8125
-#>    5:    23.2500
-#>   ---           
-#> 4033:         NA
-#> 4034:     5.2800
-#> 4035:    13.5100
-#> 4036:    13.5100
-#> 4037:         NA
+#> 4045:               En porcentaje nominal anual       ME 2010-04-14 2026-12-28
+#> 4046:                           En miles de ARS       ML 2010-01-04 2026-12-28
+#> 4047:               En porcentaje nominal anual       ML 2010-01-04 2026-12-28
+#> 4048:                           En miles de USD       ME 2010-06-16 2026-12-28
+#> 4049:               En porcentaje nominal anual       ME 2010-06-16 2026-12-28
+#>        last_value
+#>             <num>
+#>    1:   52978.000
+#>    2:    1656.250
+#>    3:    1629.972
+#>    4:      23.000
+#>    5:      23.500
+#>   ---            
+#> 4045:       1.000
+#> 4046: 4005000.000
+#> 4047:      25.600
+#> 4048:   30000.000
+#> 4049:       1.210
 # }
 ```

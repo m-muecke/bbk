@@ -84,9 +84,8 @@ Other metadata:
 ``` r
 # \donttest{
 bis_dimension("BIS_CBPOL")
-#>          id position           codelist
-#>      <char>    <int>             <char>
-#> 1:     FREQ        1            CL_FREQ
-#> 2: REF_AREA        2 CL_BIS_GL_REF_AREA
+#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■                 
+#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Error in req_perform(req_error(req_url_query(req_url_path_append(req_headers(base_request(base_url),     accept = accept), resource), ...), body = error_body)): HTTP 503 Service Unavailable.
 # }
 ```

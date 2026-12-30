@@ -70,22 +70,22 @@ Other metadata:
 sarb_releases()
 #>       type                                     title       date    updated
 #>     <char>                                    <char>     <Date>     <Date>
-#>  1:  MRDMA                         Money and banking 2026-10-31 2026-12-07
-#>  2:  MRDBM                    Banks and mutual banks 2026-10-31 2026-11-30
+#>  1:  MRDMA                         Money and banking 2026-10-31 2026-12-24
+#>  2:  MRDBM                    Banks and mutual banks 2026-10-31 2026-12-28
 #>  3:  MRDIE               International economic data 2026-10-31 2026-12-07
-#>  4:  MRDFG               National government finance 2026-10-31 2026-11-30
+#>  4:  MRDFG               National government finance 2026-11-30 2026-12-30
 #>  5:  MRDCM                            Capital market 2026-10-31 2026-11-28
 #>  6:  MRDEI Economic indicators (seasonally adjusted) 2026-12-31 2026-12-22
-#>  7:  MRGMA                  Money and banking graphs 2026-10-31 2026-12-15
+#>  7:  MRGMA                  Money and banking graphs 2026-10-31 2026-12-24
 #>  8:  MRGIE        International economic data graphs 2026-10-31 2026-12-03
 #>  9:  MRGCM                     Capital market graphs 2026-10-31 2026-11-28
-#> 10:  MRGFG        National government finance graphs 2026-10-31 2026-11-30
+#> 10:  MRGFG        National government finance graphs 2026-11-30 2026-12-30
 #> 11:  MRGEI                Economic indicators graphs 2026-12-31 2026-12-22
-#> 12: CDACSQ                 Credit detail (Quarterly) 2026-09-30 2026-10-29
-#> 13: CDACSM                   Credit detail (Monthly) 2026-10-31 2026-11-30
-#> 14:  CDASA     Seasonally adjusted credit aggregates 2026-10-31 2026-11-30
-#> 15:  CDADS                            Deposit detail 2026-10-31 2026-11-30
-#> 16:  CDACA                            Securitisation 2026-10-31 2026-11-30
-#> 17: CDACM3               Counterparts of M3 (levels) 2026-10-31 2026-11-30
+#> 12: CDACSQ                 Credit detail (Quarterly) 2026-09-30 2026-12-24
+#> 13: CDACSM                   Credit detail (Monthly) 2026-10-31 2026-12-24
+#> 14:  CDASA     Seasonally adjusted credit aggregates 2026-10-31 2026-12-24
+#> 15:  CDADS                            Deposit detail 2026-10-31 2026-12-24
+#> 16:  CDACA                            Securitisation 2026-10-31 2026-12-24
+#> 17: CDACM3               Counterparts of M3 (levels) 2026-10-31 2026-12-24
 # }
 ```

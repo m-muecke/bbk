@@ -64,17 +64,7 @@ Other metadata:
 ``` r
 # \donttest{
 bcb_currencies()
-#>       code                     name   type
-#>     <char>                   <char> <char>
-#>  1:    AUD        Dólar australiano      B
-#>  2:    CAD          Dólar canadense      A
-#>  3:    CHF             Franco suíço      A
-#>  4:    DKK       Coroa dinamarquesa      A
-#>  5:    EUR                     Euro      B
-#>  6:    GBP          Libra Esterlina      B
-#>  7:    JPY                     Iene      A
-#>  8:    NOK         Coroa norueguesa      A
-#>  9:    SEK              Coroa sueca      A
-#> 10:    USD Dólar dos Estados Unidos      A
+#> Error in resp_body_json(req_perform(req_error(req_url_query(req_url_path_append(base_request(url),     resource), ..., `$format` = "json"), body = bcb_error_body))): Unexpected content type "text/html".
+#> • Expecting type "application/json" or suffix "json".
 # }
 ```

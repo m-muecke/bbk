@@ -66,11 +66,8 @@ cnb_pribor = function(date = NULL, year = NULL) {
   year = assert_count(year, positive = TRUE, null.ok = TRUE, coerce = TRUE)
   assert_exclusive(date, year)
 
-  json = if (is.null(year)) {
-    cnb("pribor/daily", date = date)
-  } else {
-    cnb("pribor/daily-year", year = year)
-  }
+  resource = if (is.null(year)) "pribor/daily" else "pribor/daily-year"
+  json = cnb(resource, date = date, year = year)
   parse_cnb_pribor(json)
 }
 
@@ -97,11 +94,8 @@ cnb_czeonia = function(date = NULL, year = NULL) {
   year = assert_count(year, positive = TRUE, null.ok = TRUE, coerce = TRUE)
   assert_exclusive(date, year)
 
-  json = if (is.null(year)) {
-    cnb("czeonia/daily", date = date)
-  } else {
-    cnb("czeonia/daily-year", year = year)
-  }
+  resource = if (is.null(year)) "czeonia/daily" else "czeonia/daily-year"
+  json = cnb(resource, date = date, year = year)
   parse_cnb_czeonia(json)
 }
 
@@ -136,11 +130,8 @@ cnb_fx_other_rates = function(year_month = NULL, year = NULL, lang = "EN") {
   assert_choice(lang, c("EN", "CZ"))
   assert_one_of(year_month, year)
 
-  json = if (is.null(year)) {
-    cnb("fxrates/daily-month", yearMonth = year_month, lang = lang)
-  } else {
-    cnb("fxrates/daily-year", year = year, lang = lang)
-  }
+  resource = if (is.null(year)) "fxrates/daily-month" else "fxrates/daily-year"
+  json = cnb(resource, yearMonth = year_month, year = year, lang = lang)
   parse_cnb_fx_rates(json)
 }
 
@@ -249,11 +240,8 @@ cnb_omo = function(date = NULL, year = NULL) {
   year = assert_count(year, positive = TRUE, null.ok = TRUE, coerce = TRUE)
   assert_exclusive(date, year)
 
-  json = if (is.null(year)) {
-    cnb("omo/daily", date = date)
-  } else {
-    cnb("omo/daily-year", year = year)
-  }
+  resource = if (is.null(year)) "omo/daily" else "omo/daily-year"
+  json = cnb(resource, date = date, year = year)
   parse_cnb_omo(json)
 }
 
